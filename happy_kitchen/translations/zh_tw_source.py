@@ -7,6 +7,8 @@
 # to list the strings that still need a translation here.
 
 ZH_TW = {
+	"Earlier Part-time Hourly Rate": "之前兼職時薪",
+	"Only for staff who moved from part-time to monthly: hours before the Date of Joining are paid at this rate.": "只適用於由兼職轉為月薪的員工：入職日期前的工時按此時薪計算。",
 	"A clear reason. A traceable change.": "原因清晰，更改可追查。",
 	"Adjust": "調整",
 	"Adjust leave balance": "調整假期餘額",

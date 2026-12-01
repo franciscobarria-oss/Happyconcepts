@@ -347,6 +347,7 @@ Due by,限時
 ERP buying price,系統採購價
 Each changed recipe is re-costed and gets a comment. Products with labels will need their label checked again.,每個已更改的食譜會重新計算成本並加上備註。有標籤的產品需要重新檢查標籤。
 Each recipe's quantity is multiplied by this. Keep 1 to use the same amount (e.g. 0.8 if the new product is stronger).,每個食譜的用量會乘以此數。保持 1 即用量不變（例如新產品味道較濃可用 0.8）。
+Earlier Part-time Hourly Rate,之前兼職時薪
 Email Order,電郵訂單
 Email Order Line,電郵訂單行
 Email Orders,電郵訂單
@@ -807,6 +808,7 @@ Only an email that is Needs review or Failed can be marked as entered by hand.,�
 Only an email that is Needs review or Failed can be marked as not an order.,只有「需檢查」或「失敗」的電郵才可標為非訂單。
 Only an email without a sales order that is Needs review or Failed can be read again.,只有沒有銷售訂單、且狀態為「需檢查」或「失敗」的電郵才能重新讀取。
 Only for staff who joined before the new contract. Years of service count from this day.,只適用於在新合約前已入職的員工。年資由此日起計算。
+Only for staff who moved from part-time to monthly: hours before the Date of Joining are paid at this rate.,只適用於由兼職轉為月薪的員工：入職日期前的工時按此時薪計算。
 Only ingredients with something to do,只顯示需要處理的材料
 Only mail under this label is read. Create the label in Gmail and apply it with a filter or by hand.,"只會讀取此標籤下的郵件。請在 Gmail 建立標籤,並用篩選器或手動套用。"
 "Only problems (missed, late, failed)",只顯示問題（錯過、遲、不合格）

@@ -10,7 +10,7 @@ from happy_kitchen.hk_operations import pay_sheet as rules
 from happy_kitchen.hk_operations.team import HOLIDAY_LIST, MANAGER_ROLES
 
 FIELDS = ["name", "employee_name", "hk_contract_type", "hk_monthly_base", "hk_hourly_rate",
-          "bank_name", "bank_ac_no", "date_of_joining", "relieving_date"]
+          "bank_name", "bank_ac_no", "date_of_joining", "relieving_date", "hk_prior_hourly_rate"]
 
 
 def _check():
@@ -20,31 +20,74 @@ def _check():
 
 def _employees(month, employee=None):
 	first, last = rules.month_bounds(month)
-	filters = {"employee": employee} if employee else {}
 	rows = frappe.get_all("Employee", filters={"name": employee} if employee else {}, fields=FIELDS,
 	                      order_by="employee_name")
-	return [e for e in rows if (not e.date_of_joining or getdate(e.date_of_joining) <= last)
+	# someone with an earlier part-time rate may have hours before their (new) joining date
+	return [e for e in rows if (e.get("hk_prior_hourly_rate") or not e.date_of_joining
+	                            or getdate(e.date_of_joining) <= last)
 	        and (not e.relieving_date or getdate(e.relieving_date) >= first)]
 
 
-def sheet_rows(month, employee=None) -> list[dict]:
+def _overtime(employee, first, last):
+	if first > last:
+		return 0, 0
+	return frappe.db.sql(
+		"select coalesce(sum(hours),0), coalesce(sum(amount),0) from `tabOvertime Entry` "
+		"where docstatus=1 and employee=%s and date between %s and %s", (employee, first, last))[0]
+
+
+def _month_rows(e, month) -> list[dict]:
 	first, last = rules.month_bounds(month)
+	# one extra day so an overnight shift that starts on the last day still finds its OUT
+	checkins = [(c.log_type, c.time) for c in frappe.get_all(
+		"Employee Checkin", filters={"employee": e.name, "time": ["between", [first, add_days(last, 1)]]},
+		fields=["log_type", "time"], order_by="time")]
+	joined = getdate(e.date_of_joining) if e.date_of_joining else None
+	relieving = getdate(e.relieving_date) if e.relieving_date else None
+	prior = rules.flt(e.get("hk_prior_hourly_rate"))
+	kind = rules.contract_type(e.hk_contract_type, e.hk_monthly_base, e.hk_hourly_rate)
+	out, own_first = [], first
+	if prior and joined and joined > first:
+		# the part-time line: hours and overtime before the monthly contract started
+		pt_last = min(last, getdate(add_days(joined, -1)))
+		hours = rules.worked_hours(checkins, first, pt_last)
+		ot = _overtime(e.name, first, pt_last)
+		if hours or ot[1]:
+			row = rules.pay_row(rules.HOURLY, hourly_rate=prior, hours=hours, ot_hours=ot[0], ot_amount=ot[1])
+			row["tag"] = "PT"
+			out.append(row)
+		own_first = joined
+	if not joined or joined <= last:
+		ot = _overtime(e.name, own_first, last)
+		days, month_days = rules.paid_days(first, last, joined, relieving)
+		row = rules.pay_row(kind, e.hk_monthly_base, e.hk_hourly_rate,
+		                    rules.worked_hours(checkins, own_first, last), ot[0], ot[1],
+		                    days=days, month_days=month_days)
+		row["tag"] = "FT" if prior else ""
+		if kind == rules.MONTHLY and days < month_days:
+			row["pro_rata"] = f"{days} of {month_days} days"
+		out.append(row)
+	if not out:
+		return []
+	if prior:
+		# the earlier employment started before the new joining date, so no free period is assumed
+		out = rules.month_mpf_on_last(out, check_note="Worked here before the new contract: check MPF")
+	else:
+		out = rules.month_mpf_on_last(out, joined, last)
+	return out
+
+
+def sheet_rows(month, employee=None) -> list[dict]:
 	out = []
 	for e in _employees(month, employee):
-		# one extra day so an overnight shift that starts on the last day still finds its OUT
-		checkins = [(c.log_type, c.time) for c in frappe.get_all(
-			"Employee Checkin", filters={"employee": e.name, "time": ["between", [first, add_days(last, 1)]]},
-			fields=["log_type", "time"], order_by="time")]
-		ot = frappe.db.sql(
-			"select coalesce(sum(hours),0), coalesce(sum(amount),0) from `tabOvertime Entry` "
-			"where docstatus=1 and employee=%s and date between %s and %s", (e.name, first, last))[0]
-		kind = rules.contract_type(e.hk_contract_type, e.hk_monthly_base, e.hk_hourly_rate)
-		row = rules.pay_row(kind, e.hk_monthly_base, e.hk_hourly_rate, rules.worked_hours(checkins, first, last),
-		                    ot[0], ot[1], getdate(e.date_of_joining) if e.date_of_joining else None, last)
-		row.update({"employee": e.name, "employee_name": e.employee_name, "bank_name": e.bank_name,
-		            "bank_ac_no": e.bank_ac_no})
-		row["problems"] = ", ".join(rules.problems(row))
-		out.append(row)
+		for row in _month_rows(e, month):
+			name = f"{e.employee_name} ({row['tag']})" if row.get("tag") else e.employee_name
+			row.update({"employee": e.name, "employee_name": name, "bank_name": e.bank_name,
+			            "bank_ac_no": e.bank_ac_no})
+			if row.get("pro_rata"):
+				row["employee_name"] += f" - {row['pro_rata']}"
+			row["problems"] = ", ".join(rules.problems(row))
+			out.append(row)
 	return out
 
 
@@ -77,7 +120,7 @@ def slip(employee, month):
 		frappe.throw(_("No such employee for that month."))
 	leave, holidays, balances = _extras(employee, month)
 	html = frappe.render_template("happy_kitchen/templates/pay_slip.html", {
-		"r": row[0], "month": month, "leave": leave, "holidays": holidays, "balances": balances,
+		"r": rules.combine(row), "month": month, "leave": leave, "holidays": holidays, "balances": balances,
 		"company": frappe.defaults.get_global_default("company") or "", "formatdate": formatdate})
 	from frappe.utils.pdf import get_pdf
 	frappe.local.response.filename = f"payment-slip-{employee}-{month}.pdf"
