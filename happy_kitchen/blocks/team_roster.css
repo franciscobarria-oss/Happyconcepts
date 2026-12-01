@@ -46,3 +46,15 @@
 .hk-roster.tablet .drow .cell { min-width: 180px; min-height: 52px; font-size: 16px; }
 .hk-roster.tablet .dbtn { min-height: 68px; }
 .hk-roster.tablet .dbtn b { font-size: 22px; }
+
+/* HR redesign colours (design of 2026-12-01) */
+.hk-roster { --hr-bg: #f6f5f1; --hr-card: #fff; --hr-line: #e9e7e2; --hr-ink: #22304a; --hr-muted: #6f7785; --hr-accent: #a5321f; --hr-tint: #f9ece7; --hr-soft: #f7f8f9; background: var(--hr-card); color: var(--hr-ink); border: 1px solid var(--hr-line); border-radius: 8px; padding: 16px; scroll-margin-top: 70px; }
+.hk-roster h4 { color: var(--hr-ink); font-weight: 700; }
+.hk-roster .btn-primary { background: var(--hr-accent); border-color: var(--hr-accent); color: #fff; }
+.hk-roster .dh.today, .hk-roster .dbtn.today small { color: var(--hr-accent); }
+.hk-roster .cell { border-radius: 6px; border-color: var(--hr-line); background: var(--hr-card); color: var(--hr-ink); }
+.hk-roster .cell.off { color: var(--hr-muted); font-size: 11px; }
+.hk-roster .cell.am { background: var(--hr-tint); border-color: var(--hr-accent); color: var(--hr-accent); font-weight: 600; }
+.hk-roster .cell.pm { background: var(--hr-ink); border-color: var(--hr-ink); color: #fff; font-weight: 600; }
+.hk-roster .cell.lv { background: var(--hr-soft); color: var(--hr-muted); }
+.hk-roster .dbtn.on { background: var(--hr-tint); border-color: var(--hr-accent); }

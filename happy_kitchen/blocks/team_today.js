@@ -77,15 +77,19 @@
 		const plannedWeek = shifts.filter((s) => emp[s.employee])
 			.reduce((t, s) => t + (SHIFT_HOURS[s.shift_type] || 9) * (emp[s.employee].hk_hourly_cost || 0), 0);
 
-		$(".metrics").innerHTML = `
-			<div class="m"><p class="l">On shift today 今日當值</p><p class="v">${todayShifts.length} <span>of ${emps.length}</span></p>
-				<p class="s">${off.size ? off.size + " on time off" : "&nbsp;"}</p></div>
-			<div class="m"><p class="l">Clocked in 已打卡</p><p class="v">${clockedIn}</p>
-				<p class="s ${late.length ? "warn" : ""}">${late.length ? late.map((s) => short(s.employee)).join(", ") + " not in yet" : "Everyone on time"}</p></div>
-			<div class="m"><p class="l">Labour today</p><p class="v">${money(plannedToday)}</p>
-				<p class="s">${hoursToday} hrs planned · ${money(actualToday)} so far</p></div>
-			<div class="m"><p class="l">Labour this week</p><p class="v">${money(plannedWeek)}</p>
-				<p class="s">Planned from the roster</p></div>`;
+		const card = (label, value, note, cls) =>
+			`<div class="card m"><p class="l">${label}</p><p class="v">${value}</p><p class="s ${cls || ""}">${note}</p></div>`;
+		$(".metrics").innerHTML =
+			card("Active staff", emps.length, "All employment types") +
+			card("On shift today 今日當值", `${todayShifts.length} <span>/ ${emps.length}</span>`,
+				off.size ? `${off.size} on time off` : todayShifts.length ? "From the roster" : "No shifts on the roster") +
+			card("Clocked in 已打卡", clockedIn,
+				late.length ? frappe.utils.escape_html(late.map((s) => short(s.employee)).join(", ")) + " not in yet"
+					: todayShifts.length ? "Everyone on time" : "No shifts to check", late.length ? "warn" : "") +
+			card("Awaiting approval", openLeave.length, openLeave.length ? "Time-off requests" : "You're all caught up");
+		$(".costs").innerHTML = `
+			<div class="line"><span>Today<small>${hoursToday} hrs planned · ${money(actualToday)} so far</small></span><b>${money(plannedToday)}</b></div>
+			<div class="line"><span>This week<small>Planned from the roster</small></span><b>${money(plannedWeek)}</b></div>`;
 
 		const items = [];
 		for (const l of openLeave) {
@@ -93,8 +97,8 @@
 				<div class="av">${frappe.utils.escape_html(short(l.employee).slice(0, 2).toUpperCase())}</div>
 				<div class="grow"><p>${frappe.utils.escape_html(short(l.employee))} · ${frappe.utils.escape_html(l.leave_type)}</p>
 				<p class="s">${frappe.datetime.str_to_user(l.from_date)} – ${frappe.datetime.str_to_user(l.to_date)} · ${l.total_leave_days} day(s)</p></div>
-				<button class="btn btn-xs btn-default" data-act="Approved">Approve</button>
-				<button class="btn btn-xs btn-default" data-act="Rejected">Decline</button></div>`);
+				<button class="small" data-act="Approved">Approve</button>
+				<button class="small" data-act="Rejected">Decline</button></div>`);
 		}
 		const soon = frappe.datetime.add_days(today, 30);
 		for (const e of emps.filter((e) => e.hk_cert_expiry && e.hk_cert_expiry <= soon)) {
@@ -102,9 +106,10 @@
 			items.push(`<div class="row"><div class="av warn">${frappe.utils.escape_html(short(e.name).slice(0, 2).toUpperCase())}</div>
 				<div class="grow"><p>${frappe.utils.escape_html(short(e.name))} · hygiene cert</p>
 				<p class="s ${days < 0 ? "warn" : ""}">${days < 0 ? "Expired " + -days + " days ago" : "Expires in " + days + " days"}</p></div>
-				<a class="btn btn-xs btn-default" href="/desk/employee/${encodeURIComponent(e.name)}">Update</a></div>`);
+				<a class="small" href="/desk/employee/${encodeURIComponent(e.name)}">Update</a></div>`);
 		}
-		$(".waiting").innerHTML = items.length ? items.join("") : `<p class="s">Nothing to approve. You're all caught up.</p>`;
+		$(".waiting-title").textContent = items.length ? "Waiting on you" : "Nothing waiting on you";
+		$(".waiting").innerHTML = items.length ? items.join("") : `<p class="s">No time-off requests to approve. New requests will appear here.</p>`;
 	}
 
 	root_element.addEventListener("click", async (ev) => {

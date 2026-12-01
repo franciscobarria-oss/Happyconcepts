@@ -1,19 +1,26 @@
-.hk-team { font-size: 14px; color: var(--text-color); }
-.hk-team .head { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; margin-bottom: 14px; }
-.hk-team .eyebrow { margin: 0; color: var(--text-muted); font-size: 12px; text-transform: uppercase; letter-spacing: .04em; }
-.hk-team h3 { margin: 2px 0 0; font-weight: 700; }
-.hk-team h4 { margin: 18px 0 8px; font-weight: 600; }
-.hk-team .metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
-.hk-team .m { border: 1px solid var(--border-color); border-radius: 12px; padding: 12px 14px; background: var(--card-bg); }
-.hk-team .m p { margin: 0; }
-.hk-team .l { color: var(--text-muted); font-size: 12px; }
-.hk-team .v { font-size: 26px; font-weight: 700; margin: 4px 0 !important; }
-.hk-team .v span { font-size: 14px; font-weight: 400; color: var(--text-muted); }
-.hk-team .s { color: var(--text-muted); font-size: 12px; margin: 0; }
-.hk-team .warn { color: var(--red-600, #c53030); }
-.hk-team .row { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--border-color); }
-.hk-team .row p { margin: 0; }
+/* HR Today (design of 2026-12-01). A block has its own shadow root, so the tokens of
+   public/css/hr_design.css are repeated here. */
+.hk-team { --hr-bg: #f6f5f1; --hr-card: #fff; --hr-line: #e9e7e2; --hr-ink: #22304a; --hr-muted: #6f7785; --hr-accent: #a5321f; --hr-tint: #f9ece7; --hr-soft: #f7f8f9; background: var(--hr-bg); color: var(--hr-ink); font-size: 14px; padding: 20px; border-radius: 8px; }
+.hk-team p { margin: 0; }
+.hk-team .head { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 12px; margin-bottom: 16px; }
+.hk-team .eyebrow { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--hr-muted); }
+.hk-team h3 { font-size: 24px; font-weight: 700; margin: 2px 0; color: var(--hr-ink); }
+.hk-team h4 { font-size: 15px; font-weight: 700; margin: 0 0 10px; color: var(--hr-ink); }
+.hk-team .primary { background: var(--hr-accent); color: #fff; border: 0; border-radius: 6px; padding: 9px 16px; min-height: 40px; font-weight: 600; }
+.hk-team .card { background: var(--hr-card); border: 1px solid var(--hr-line); border-radius: 8px; padding: 16px; }
+.hk-team .metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.hk-team .l, .hk-team .s, .hk-team small { color: var(--hr-muted); font-size: 12px; }
+.hk-team .v { font-size: 26px; font-weight: 700; margin: 6px 0; }
+.hk-team .v span { color: var(--hr-ink); }
+.hk-team .warn { color: var(--hr-accent); }
+.hk-team .panels { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 16px; margin-top: 16px; align-items: start; }
+.hk-team .more { display: inline-block; margin-top: 10px; color: var(--hr-accent); font-weight: 600; font-size: 13px; }
+.hk-team .line { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 8px 0; }
+.hk-team .line small { display: block; }
+.hk-team .row { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--hr-line); }
 .hk-team .grow { flex: 1; min-width: 0; }
-.hk-team .av { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 600;
-	background: var(--bg-light-gray); }
-.hk-team .av.warn { background: var(--red-50, #fff5f5); }
+.hk-team .av { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 600; background: var(--hr-soft); }
+.hk-team .av.warn { background: var(--hr-tint); }
+.hk-team .small { border: 1px solid var(--hr-line); background: var(--hr-card); color: var(--hr-ink); border-radius: 6px; padding: 5px 12px; min-height: 34px; font-size: 12px; font-weight: 600; }
+@media (max-width: 1199px) { .hk-team .panels { grid-template-columns: 1fr; } }
+@media (max-width: 767px) { .hk-team { padding: 12px; } .hk-team .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } }

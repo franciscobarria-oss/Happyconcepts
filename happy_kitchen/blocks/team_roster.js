@@ -65,7 +65,7 @@
 			const nm = `<span class="nm">${esc(e.hk_short_name || e.employee_name)}</span>`;
 			if (state.leave[k]) return `<div class="drow">${nm}<span class="cell lv">Time off</span></div>`;
 			const s = state.cells[k];
-			if (!s) return `<div class="drow">${nm}<button class="cell off" data-emp="${e.name}" data-date="${day}">Off</button></div>`;
+			if (!s) return `<div class="drow">${nm}<button class="cell off" data-emp="${e.name}" data-date="${day}">OFF</button></div>`;
 			return `<div class="drow">${nm}<button class="cell ${s.shift_type === "Early" ? "am" : "pm"}" data-emp="${e.name}" data-date="${day}">${s.shift_type}</button></div>`;
 		}).join("") || `<p class="muted">No staff yet</p>`;
 	}
@@ -92,7 +92,7 @@
 				const k = key(e.name, d);
 				if (state.leave[k]) return `<span class="cell lv" title="${frappe.utils.escape_html(state.leave[k])}">Time off</span>`;
 				const s = state.cells[k];
-				if (!s) return `<button class="cell off" data-emp="${e.name}" data-date="${d}">–</button>`;
+				if (!s) return `<button class="cell off" data-emp="${e.name}" data-date="${d}">OFF</button>`;
 				const h = SHIFT_HOURS[s.shift_type] || 9;
 				hrs += h;
 				dayTotals[i].h += h;
@@ -156,5 +156,13 @@
 		if (ev.target.closest(".copy")) return copyLastWeek();
 	});
 
+	// the menu's "Roster" link is /desk/team?section=roster
+	const jump = () => {
+		if (!new URLSearchParams(window.location.search).has("section")) return;
+		if (new URLSearchParams(window.location.search).get("section") === "roster") {
+			(root_element.host || root_element).scrollIntoView({ behavior: "smooth", block: "start" });
+		}
+	};
 	await load();
+	setTimeout(jump, 300);
 })();
