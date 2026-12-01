@@ -32,6 +32,7 @@ A sample sent to a customer: no price is needed and it is confirmed without a pe
 A signed checklist is an audit record and can't be cancelled.,已簽署的檢查表是審核記錄，不能取消。
 A time before the start means the next day (e.g. 22:00 to 01:00).,早於開始時間即表示翌日（例如 22:00 至 01:00）。
 A4 sheet (PDF),A4 工作表 (PDF)
+AL can book today,今天可申請的年假
 Accent Colour,強調色
 Accounting,會計
 Active Ingredients,啟用材料
@@ -53,6 +54,7 @@ Add line,新增行
 After Usage,使用後
 Agent version,程式版本
 All,全部
+All active staff,所有在職員工
 All arrived as ordered,全部按單收貨
 All clear.,全部處理完畢。
 All orders,全部訂單
@@ -98,6 +100,7 @@ Assumed price,假設價格
 Back to orders,返回採購單
 Back to the list,返回清單
 "Backup reader for photos of handwritten recipes (English / Chinese), used when Gemini (key in Gmail Settings) fails. Blank = no backup.",手寫食譜相片（中英文）的後備讀取，Gemini（金鑰在 Gmail 設定）失敗時使用。留空 = 不設後備。
+"Balances today, {0}. Click a figure to change it.",今天（{0}）的餘額。按數字可修改。
 Bank account,銀行戶口
 Base Unit,基本單位
 Based On,計算基礎
@@ -344,6 +347,7 @@ Email text,電郵內容
 Emails to read by hand,需人手處理的電郵
 Employee MPF,僱員強積金
 Employee Name,員工姓名
+Employee not found.,找不到該員工。
 Employer MPF,僱主強積金
 Enter a quantity,請輸入數量
 Enter how much was thrown away.,請輸入丟棄的數量。
@@ -470,6 +474,7 @@ In the UOM above. 0 = no minimum.,以上面的單位計。0 = 沒有最低數量
 In the company currency (HKD). A Purchase Order below it can be saved but not submitted. 0 = no minimum.,以公司貨幣（港幣）計。低於此金額的採購單可以儲存，但不能提交。0 = 沒有最低金額。
 "In the stock UOM, e.g. 12 for eggs by the dozen. Purchase Orders must use a whole multiple. 0 = any quantity.",以庫存單位計，例如雞蛋按打訂為 12。採購單數量必須是此數的整數倍。0 = 任何數量。
 Inactive rows are hidden on the count sheet.,停用的行不會在盤點表上顯示。
+Inactive staff,非在職員工
 Include Archived,包括已封存
 Include drafts,包括草稿
 Include items with no price,包括未有價格的物品
@@ -664,6 +669,7 @@ Net Qty,淨用量
 Net Qty Used,淨用量
 Net pay,實發薪酬
 Net weight per piece (g),每件淨重（克）
+New balance (days),新餘額（天）
 New cake,新蛋糕
 New count,新盤點
 "New customer {0} made from the original sender of a forwarded email: check it, or add the outlet's name under the customer's Names in order emails.",已按轉寄電郵的原寄件人建立新客戶 {0}：請檢查，或在客戶的「訂單電郵中的名稱」加入分店名稱。
@@ -708,6 +714,7 @@ No row in this log has a lot (only batch preparations and products do).,此紀�
 No sales in this range.,此期間沒有銷售。
 No selling price,未有售價
 No shifts on the roster today.,今日更表沒有人當值。
+No staff in this group.,此組別沒有員工。
 "No storage area set on these items, so nothing was taken out of stock.",這些物品未設定儲存位置，所以未有扣除庫存。
 No such employee for that month.,該月沒有此員工。
 No value,沒有金額
@@ -878,6 +885,7 @@ Pack unit,包裝單位
 Packaging,包裝
 Packaging Item Groups,包裝物品組別
 Packaging and Case Pack,包裝及箱規
+"Part-time (passed 468, was 418)",兼職（已達 468，舊制 418）
 Part-time / hourly staff only.,只適用於兼職／時薪員工。
 Part-timer close to 68 hours: {0},兼職員工接近 68 小時：{0}
 Part-timer counts as continuous: {0},兼職員工已符合連續性合約：{0}
@@ -909,6 +917,7 @@ Piece weight (g),每件重量 (克)
 Pieces,件數
 Pieces per label,每張標籤件數
 Planned Batches,計劃批數
+Please give a reason for the change.,請填寫更改原因。
 Please log in first.,請先登入。
 Prep fresh: {0},即日準備：{0}
 Price / Base Unit,每單位價格
@@ -1006,6 +1015,7 @@ Reading {0}... this can take up to a minute for long documents.,正在讀取 {0}
 Ready,已完成
 Reason,原因
 Reason (Chinese),原因（中文）
+Reason for the change,更改原因
 Receipt,收貨單
 Receive,收貨
 Receive Delivery,收貨
@@ -1088,6 +1098,7 @@ Row {0}: {1} is already on the sheet for {2},第 {0} 行：{1} 已在 {2} 的盤
 Run,記錄
 Run key,記錄鍵
 Run kitchen checks,進行廚房檢查
+SH is the statutory holidays still to come up to 31 March; earlier ones count as taken.,法定假期為至 3 月 31 日尚未到的假期；之前的視作已放。
 SKU,產品編號
 SKUs sold,已售產品編號
 Sales Order you made (optional),你建立的銷售訂單（可選）
@@ -1171,12 +1182,17 @@ Source must be one of {0},來源必須是 {0} 其中之一
 Specification,規格
 Square,方形
 Staff,員工
+Staff Leave,員工假期
 Staff PIN required to sign,簽署需要員工密碼
 Staff Role,職位
+Staff balances,員工假期餘額
 Start Stock Take,開始盤點
 Start a new count,開始新盤點
 Starts at,開始時間
 Status: {0},狀態:{0}
+Statutory Holiday Correction,法定假期更正
+Statutory Holiday Correction Year,法定假期更正年度
+Statutory holidays do not apply to this person yet.,此員工暫未適用法定假期。
 Steps,步驟
 Still to approve,待審批
 Stock,庫存
@@ -1241,6 +1257,7 @@ Testing...,測試中…
 The PIN must be exactly 4 digits.,密碼必須是 4 位數字。
 The Raspberry Pi has never connected.,Raspberry Pi 從未連線。
 The address the email came through (a Google Group or one of our own mailboxes) when the sender above is the original author.,當上方寄件人為原作者時，電郵經過的地址（Google 群組或我們自己的郵箱）。
+The balance cannot be below zero.,餘額不可低於零。
 The closing stock take must be after the opening one,期末盤點必須在期初盤點之後
 The customer's unit price on the PO (0 = none).,客戶採購單上的單價（0 = 沒有）。
 The email this order was picked up from.,建立此訂單的電郵。
@@ -1267,6 +1284,7 @@ The supplier's own product code. Our SKU is the item code the system gives it.,�
 The test failed: check the keys in Gmail Settings and Recipe Settings.,測試失敗：請檢查 Gmail 設定及食譜設定內的金鑰。
 The unit price on the customer's PO (orders picked up from email).,客戶採購單上的單價（由電郵讀取的訂單）。
 The user whose API key the Pi uses. It only needs the Label Printer role.,Pi 使用其 API 金鑰的用戶。只需要 Label Printer 角色。
+This balance is lower than the days carried forward allow. Edit the leave allocation itself.,此餘額低於結轉日數所容許的下限。請直接修改假期分配。
 This checklist is already signed.,此檢查表已簽署。
 This checklist is no longer scheduled.,此檢查表已不在時間表內。
 This count is waiting for approval and can't be changed. Ask an approver to reject it first.,此盤點正等候審批，不能修改。請先請審批人退回。
@@ -1435,6 +1453,7 @@ ZPL for Zebra and other thermal printers that speak ZPL. PNG sends a picture thr
 all SKUs,所有產品編號
 and {0} more,另有 {0} 張
 archived,已封存
+as of {0},截至 {0}
 assumed price,假設價格
 batch,批
 batch cost,每批成本
@@ -1481,6 +1500,7 @@ overdue,已逾期
 overheads,雜費
 part week,不完整的一週
 pcs,件
+pending {0},待批 {0}
 per 100 g,每100克
 per piece,每件
 per slice,每件
@@ -1492,6 +1512,7 @@ same,相同
 short {0},欠 {0}
 some already on order,部分已訂購
 suggested price,建議售價
+taken {0},已放 {0}
 target {0}%,目標 {0}%
 the system (auto-complete),系統（自動完成）
 today,今日

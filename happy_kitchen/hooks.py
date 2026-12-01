@@ -56,6 +56,7 @@ doctype_js = {
 doctype_list_js = {
 	"Item": "public/js/item_list.js",
 	"Sales Order": "public/js/sales_order_list.js",
+	"Leave Allocation": "public/js/leave_allocation_list.js",
 }
 
 jinja = {

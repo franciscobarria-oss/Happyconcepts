@@ -7,6 +7,27 @@
 # to list the strings that still need a translation here.
 
 ZH_TW = {
+	"AL can book today": "今天可申請的年假",
+	"All active staff": "所有在職員工",
+	"Balances today, {0}. Click a figure to change it.": "今天（{0}）的餘額。按數字可修改。",
+	"Employee not found.": "找不到該員工。",
+	"Inactive staff": "非在職員工",
+	"New balance (days)": "新餘額（天）",
+	"No staff in this group.": "此組別沒有員工。",
+	"Part-time (passed 468, was 418)": "兼職（已達 468，舊制 418）",
+	"Please give a reason for the change.": "請填寫更改原因。",
+	"Reason for the change": "更改原因",
+	"SH is the statutory holidays still to come up to 31 March; earlier ones count as taken.": "法定假期為至 3 月 31 日尚未到的假期；之前的視作已放。",
+	"Staff Leave": "員工假期",
+	"Staff balances": "員工假期餘額",
+	"Statutory Holiday Correction": "法定假期更正",
+	"Statutory Holiday Correction Year": "法定假期更正年度",
+	"Statutory holidays do not apply to this person yet.": "此員工暫未適用法定假期。",
+	"The balance cannot be below zero.": "餘額不可低於零。",
+	"This balance is lower than the days carried forward allow. Edit the leave allocation itself.": "此餘額低於結轉日數所容許的下限。請直接修改假期分配。",
+	"as of {0}": "截至 {0}",
+	"pending {0}": "待批 {0}",
+	"taken {0}": "已放 {0}",
 	"Original Starting Day": "最初入職日期",
 	"Original Starting Day cannot be after the Date of Joining.": "最初入職日期不可遲於入職日期。",
 	"Only for staff who joined before the new contract. Years of service count from this day.": "只適用於在新合約前已入職的員工。年資由此日起計算。",
@@ -1661,6 +1682,7 @@ ZH_TW = {
 # Left to Frappe / ERPNext's own translation, or never translated (unit symbols).
 # Overriding these would change them everywhere in ERPNext.
 LEAVE_AS_IS = {
+	"Edit", "Full-time", "Leave Allocations",
 	"ERP", "L",
 	"Attempts",
 	"Delete",
