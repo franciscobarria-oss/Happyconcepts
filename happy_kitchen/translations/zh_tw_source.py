@@ -7,9 +7,10 @@
 # to list the strings that still need a translation here.
 
 ZH_TW = {
-	"Original Start Date": "原入職日期",
-	"Only if the person worked here before the new contract. Years of service count from this date.": "僅適用於簽訂新合約前已在此工作的員工。服務年資由此日期起計。",
-	"Annual leave built up to {0} is {1} days; {2} are already applied for, so {3} more cannot be added.": "截至 {0} 累積的年假為 {1} 天；已申請 {2} 天，不能再加 {3} 天。",
+	"Original Starting Day": "最初入職日期",
+	"Original Starting Day cannot be after the Date of Joining.": "最初入職日期不可遲於入職日期。",
+	"Only for staff who joined before the new contract. Years of service count from this day.": "只適用於在新合約前已入職的員工。年資由此日起計算。",
+	"Not enough annual leave earned: by {0} the total is {1} days, but {2} days would be booked.": "已累積年假不足：截至 {0} 共 {1} 天，但預訂將達 {2} 天。",
 	"Accounting": "會計",
 	"Active recipes": "使用中的食譜",
 	"Books": "賬簿",

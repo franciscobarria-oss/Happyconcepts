@@ -78,22 +78,46 @@ def test_reminders():
 	assert "mpf" not in [x["kind"] for x in h.reminders(emp, today)]
 
 
-def test_company_leave_year_and_pro_rata():
-	assert h.leave_year(D(2026, 12, 1)) == (D(2026, 4, 1), D(2027, 3, 31))
+def test_leave_year():
+	assert h.leave_year(D(2027, 3, 31)) == (D(2026, 4, 1), D(2027, 3, 31))
 	assert h.leave_year(D(2027, 4, 1)) == (D(2027, 4, 1), D(2028, 3, 31))
-	assert h.policy_annual_leave(D(2026, 4, 1), D(2026, 12, 1)) == (D(2026, 4, 1), D(2027, 3, 31), 10)
-	assert h.policy_annual_leave(D(2026, 9, 7), D(2026, 12, 1))[2] == 5.5
-	assert h.policy_annual_leave(D(2026, 11, 1), D(2026, 12, 1))[2] == 4
-	assert h.policy_annual_leave(D(2026, 11, 10), D(2026, 12, 1))[2] == 4
-	assert h.policy_annual_leave(D(2026, 12, 1), D(2026, 12, 1))[2] == 3.5
-	assert h.policy_annual_leave(D(2010, 1, 1), D(2026, 12, 1))[2] == 14
 
 
-def test_round_half_day():
-	assert [h.round_half_day(x) for x in (3.25, 3.26, 3.75, 3.76)] == [3, 3.5, 3.5, 4]
+def test_company_annual_leave_pro_rata():
+	for joined, days in [(D(2026, 4, 1), 10), (D(2026, 9, 7), 5.5), (D(2026, 11, 1), 4),
+	                     (D(2026, 11, 10), 4), (D(2026, 12, 1), 3.5)]:
+		assert h.company_annual_leave(joined, D(2026, 12, 1)) == (joined, D(2027, 3, 31), days)
 
 
-def test_cap_to_leave_date_and_original_start():
-	assert h.policy_annual_leave(D(2026, 4, 1), D(2027, 2, 1), leave_on=D(2027, 2, 1))[2] == 8.5
-	# joined before the takeover: new contract 1/4/2026, original start 2018 -> legal scale 13 days
-	assert h.policy_annual_leave(D(2026, 4, 1), D(2026, 12, 1), D(2018, 5, 1))[2] == 13
+def test_company_annual_leave_later_years():
+	assert h.company_annual_leave(D(2026, 11, 10), D(2027, 4, 1)) == (D(2027, 4, 1), D(2028, 3, 31), 10)
+	assert h.company_annual_leave(D(2026, 4, 1), D(2036, 4, 1))[2] == 14  # never below the EO scale
+	assert h.company_annual_leave(D(2026, 12, 2), D(2026, 12, 1)) is None
+
+
+def test_round_half_days():
+	for x, want in [(3.25, 3), (3.26, 3.5), (3.5, 3.5), (3.75, 3.5), (3.76, 4), (5.644, 5.5), (3.89, 4)]:
+		assert h.round_half_days(x) == want
+
+
+def test_accrued_to_the_leave_date():
+	assert h.accrued_annual_leave(D(2026, 4, 1), D(2026, 12, 1)) == 6.5
+	assert h.accrued_annual_leave(D(2026, 4, 1), D(2027, 2, 1)) == 8.5
+	assert h.accrued_annual_leave(D(2026, 12, 1), D(2026, 11, 30)) == 0
+
+
+def test_accrual_shortfall():
+	joined, feb = D(2026, 4, 1), D(2027, 2, 1)
+	assert h.accrual_shortfall(joined, [(feb, 8.5)], feb) is None
+	assert h.accrual_shortfall(joined, [(feb, 9)], feb) == (feb, 8.5, 9)
+	dec = D(2026, 12, 1)
+	assert h.accrual_shortfall(joined, [(feb, 8), (dec, 1)], dec) == (feb, 8.5, 9)
+
+
+def test_original_start_day_counts_service():
+	joined, old = D(2026, 4, 1), D(2020, 6, 24)
+	assert h.service_start(joined) == joined and h.service_start(joined, old) == old
+	assert h.company_annual_leave(joined, D(2026, 12, 1), old) == (joined, D(2027, 3, 31), 11)
+	assert h.company_annual_leave(joined, D(2026, 12, 1))[2] == 10
+	lines = h.entitlements("Monthly", None, joined, D(2026, 5, 1), "Full-time", old)
+	assert "Sick days earned: 4 a month (up to 120)" in lines and "Statutory holiday pay: yes" in lines

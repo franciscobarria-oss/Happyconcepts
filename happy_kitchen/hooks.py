@@ -66,6 +66,7 @@ jinja = {
 }
 
 doc_events = {
+	"Leave Application": {"validate": "happy_kitchen.hk_operations.hr_api.leave_application_validate"},
 	"Item": {
 		"validate": [
 			"happy_kitchen.hk_operations.sku_api.item_validate",
@@ -86,7 +87,6 @@ doc_events = {
 		             "happy_kitchen.hk_operations.hr_api.employee_validate"],
 		"on_update": "happy_kitchen.hk_operations.team_api.employee_on_update",
 	},
-	"Leave Application": {"validate": "happy_kitchen.hk_operations.hr_api.validate_leave_application"},
 	"Sales Order": {
 		# one Label Job per line (see hk_operations/labels.py)
 		"on_submit": "happy_kitchen.hk_operations.labels.on_sales_order_submit",

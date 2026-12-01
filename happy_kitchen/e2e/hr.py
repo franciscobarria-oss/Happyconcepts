@@ -48,6 +48,22 @@ def run():
 		_check(part.hk_contract_type == "Hourly part-timer", "hourly contract type")
 		hr_api.allocate_leave()
 		_check(not frappe.db.count("Leave Allocation", {"employee": part.name}), "no leave before 468 is reached")
+		full = frappe.get_doc({"doctype": "Employee", "first_name": "E2E-HR-Full", "gender": "Prefer not to say",
+		                       "date_of_birth": "1990-01-01", "date_of_joining": "2026-12-01", "company": company,
+		                       "status": "Active", "employment_type": "Full-time",
+		                       "hk_hourly_rate": 80}).insert(set_name="E2E-HR-EMP-3")
+
+		def annual():
+			return [(str(a.from_date), str(a.to_date), a.new_leaves_allocated) for a in frappe.get_all(
+				"Leave Allocation", filters={"employee": full.name, "leave_type": "Annual Leave", "docstatus": 1},
+				fields=["from_date", "to_date", "new_leaves_allocated"], order_by="from_date")]
+
+		hr_api.allocate_leave("2026-12-01")
+		hr_api.allocate_leave("2027-03-31")
+		_check(annual() == [("2026-12-01", "2027-03-31", 3.5)], f"company leave first year {annual()}")
+		hr_api.allocate_leave("2027-04-01")
+		hr_api.allocate_leave("2027-04-02")
+		_check(annual()[1:] == [("2027-04-01", "2028-03-31", 10)], f"company leave next year {annual()}")
 		print("hr e2e: ok")
 	finally:
 		frappe.db.rollback()

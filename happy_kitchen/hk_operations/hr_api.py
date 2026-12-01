@@ -1,5 +1,5 @@
 """HR Phase 1 server side: Employee card fields, daily leave accrual (annual leave by years of
-service, sick days by month), Today "Waiting on you" lines. Rules: hr_rules.py."""
+service, sick days by month), Today "Waiting on you" lines. Full-time staff get the company annual leave (April to March). Rules: hr_rules.py."""
 
 import frappe
 from frappe import _
@@ -14,19 +14,45 @@ SICK = "Sick Leave"
 def employee_validate(doc, method=None):
 	"""Worked-out fields on the Employee card."""
 	joined = getdate(doc.date_of_joining) if doc.date_of_joining else None
+	original = _original(doc)
+	if original and joined and original > joined:
+		frappe.throw(_("Original Starting Day cannot be after the Date of Joining."))
 	doc.hk_mpf_enrol_due = rules.mpf_enrol_due(joined)
-	if doc.get("hk_original_start_date"):
-		# service counts from the original start date (staff who joined before the takeover)
-		joined = min(joined, getdate(doc.hk_original_start_date)) if joined else getdate(doc.hk_original_start_date)
 	if not doc.get("hk_contract_type") and (doc.get("hk_monthly_base") or doc.get("hk_hourly_rate")):
 		doc.hk_contract_type = rules.MONTHLY if doc.get("hk_monthly_base") else rules.HOURLY
 	doc.hk_entitlements = "\n".join(
-		rules.entitlements(doc.get("hk_contract_type"), doc.get("hk_continuous_status"), joined, getdate(nowdate())))
+		rules.entitlements(doc.get("hk_contract_type"), doc.get("hk_continuous_status"), joined, getdate(nowdate()),
+		                   doc.get("employment_type"), original))
+
+
+def leave_application_validate(doc, method=None):
+	"""Full-time annual leave: no more than is earned by the first day of the leave (hooks.py)."""
+	if doc.leave_type != ANNUAL_LEAVE or doc.status in ("Rejected", "Cancelled"):
+		return
+	emp = frappe.db.get_value("Employee", doc.employee, ["employment_type", "date_of_joining",
+	                                                     "hk_original_start_date"], as_dict=True)
+	if not emp or emp.employment_type != rules.FULL_TIME or not emp.date_of_joining:
+		return
+	start = getdate(doc.from_date)
+	others = frappe.get_all("Leave Application", filters={
+		"employee": doc.employee, "leave_type": ANNUAL_LEAVE, "name": ["!=", doc.name or ""],
+		"docstatus": ["<", 2], "status": ["not in", ["Rejected", "Cancelled"]],
+		"from_date": ["between", list(rules.leave_year(start))]}, fields=["from_date", "total_leave_days"])
+	bookings = [(getdate(a.from_date), a.total_leave_days) for a in others] + [(start, doc.total_leave_days)]
+	short = rules.accrual_shortfall(getdate(emp.date_of_joining), bookings, start, _original(emp))
+	if short:
+		frappe.throw(_("Not enough annual leave earned: by {0} the total is {1} days, but {2} days would be booked.").format(
+			frappe.format(short[0], "Date"), f"{short[1]:g}", f"{short[2]:g}"))
+
+
+def _original(e):
+	return getdate(e.get("hk_original_start_date")) if e.get("hk_original_start_date") else None
 
 
 def _staff():
 	return frappe.get_all("Employee", filters={"status": "Active"},
-	                      fields=["name", "date_of_joining", "employment_type", "hk_original_start_date", "hk_contract_type", "hk_continuous_status", "company"])
+	                      fields=["name", "date_of_joining", "hk_contract_type", "hk_continuous_status", "company", "employment_type",
+	                              "hk_original_start_date"])
 
 
 def _continuous(e) -> bool:
@@ -36,12 +62,8 @@ def _continuous(e) -> bool:
 def _allocate(employee, leave_type, days, start, end, note):
 	if days <= 0 or not frappe.db.exists("Leave Type", leave_type):
 		return None
-	if leave_type == ANNUAL_LEAVE:
-		if frappe.db.exists("Leave Allocation", {"employee": employee, "leave_type": leave_type, "docstatus": ["<", 2],
-		                                         "from_date": ["<=", end], "to_date": [">=", start]}):
-			return None
-	elif frappe.db.exists("Leave Allocation", {"employee": employee, "leave_type": leave_type, "from_date": start,
-	                                           "docstatus": ["<", 2]}):
+	if frappe.db.exists("Leave Allocation", {"employee": employee, "leave_type": leave_type, "from_date": start,
+	                                         "docstatus": ["<", 2]}):
 		return None
 	doc = frappe.get_doc({"doctype": "Leave Allocation", "employee": employee, "leave_type": leave_type,
 	                      "from_date": start, "to_date": end, "new_leaves_allocated": days,
@@ -51,39 +73,62 @@ def _allocate(employee, leave_type, days, start, end, note):
 	return doc.name
 
 
+def _has_annual_leave(employee, start, end) -> bool:
+	"""Any annual leave already covering part of the period (HRMS refuses overlaps)."""
+	return bool(frappe.db.exists("Leave Allocation", {"employee": employee, "leave_type": ANNUAL_LEAVE,
+	                                                  "docstatus": ["<", 2], "from_date": ["<=", end],
+	                                                  "to_date": [">=", start]}))
+
+
+def _annual_leave(e, joined, on):
+	if e.employment_type == rules.FULL_TIME:
+		period = rules.company_annual_leave(joined, on, _original(e))
+		if not period:
+			return None
+		start, end, days = period
+		note = "Company annual leave: 10 days, April to March, pro rata"
+	else:
+		service = rules.service_start(joined, _original(e))
+		years = rules.full_years(service, on)
+		if not _continuous(e) or years < 1:
+			return None
+		start, end = add_years(service, years), add_days(add_years(service, years + 1), -1)
+		if start < joined:
+			return None  # that leave year began before the new contract: enter it by hand
+		days = rules.annual_leave_entitlement(service, on)
+		note = "Employment Ordinance annual leave"
+	if _has_annual_leave(e.name, start, end):
+		return None
+	return _allocate(e.name, ANNUAL_LEAVE, days, start, end, note)
+
+
+def _sick_leave(e, joined, on):
+	first = get_first_day(on)
+	if not _continuous(e) or joined > on:
+		return None
+	return _allocate(e.name, SICK, rules.sick_days_to_add(rules.service_start(joined, _original(e)), on,
+	                                                      _sick_balance(e.name, add_days(first, -1))), first,
+	                 get_last_day(on), "Employment Ordinance sickness days")
+
+
 def allocate_leave(on=None) -> list[str]:
-	"""Idempotent. Annual leave on each service anniversary (EO scale); sick days once a month,
-	topped up to the cap. Only for staff on a continuous contract."""
+	"""Idempotent. Annual leave: full-time staff per company leave year, others on each service
+	anniversary (EO scale, continuous contract only). Sick days once a month, topped up to the cap,
+	continuous contract only. One failed allocation is logged and does not stop the others."""
 	on = getdate(on or nowdate())
 	made = []
 	for e in _staff():
-		if not e.date_of_joining or not _continuous(e):
+		if not e.date_of_joining:
 			continue
-		contract_start = getdate(e.date_of_joining)
-		joined = min(contract_start, getdate(e.hk_original_start_date)) if e.hk_original_start_date else contract_start
-		try:
-			if e.employment_type == rules.FULL_TIME:
-				if contract_start <= on:
-					start, end, days = rules.policy_annual_leave(contract_start, on, joined)
-					n = _allocate(e.name, ANNUAL_LEAVE, days, start, end, "Company annual leave (1 Apr - 31 Mar)")
-					if n:
-						made.append(n)
-			else:
-				years = rules.full_years(joined, on)
-				if years >= 1:
-					start = add_years(joined, years)
-					if start <= on:
-						n = _allocate(e.name, ANNUAL_LEAVE, rules.annual_leave_entitlement(joined, on), start,
-						              add_days(add_years(joined, years + 1), -1), "Employment Ordinance annual leave")
-						if n:
-							made.append(n)
-		except Exception:
-			frappe.log_error(f"Annual leave allocation failed for {e.name}")
-		first = get_first_day(on)
-		if joined <= on:
-			balance = _sick_balance(e.name, on)
-			n = _allocate(e.name, SICK, rules.sick_days_to_add(joined, on, balance), first, get_last_day(on),
-			              "Employment Ordinance sickness days")
+		joined = getdate(e.date_of_joining)
+		for allocate in (_annual_leave, _sick_leave):
+			frappe.db.savepoint("hk_leave")
+			try:
+				n = allocate(e, joined, on)
+			except Exception:
+				frappe.db.rollback(save_point="hk_leave")
+				frappe.log_error(title=f"Leave allocation failed: {e.name}")
+				continue
 			if n:
 				made.append(n)
 	return made
@@ -130,26 +175,3 @@ def waiting_lines() -> list[dict]:
 			out.append({"label": f"{_(r['label'])}: {r['name']}", "detail": f"{r['due']} ({when})",
 			            "route": f"Form/Employee/{r['employee']}", "tone": "warning" if r["days"] <= 7 else "info"})
 	return out
-
-
-def validate_leave_application(doc, method=None):
-	"""Full-time staff can only apply for annual leave up to what has built up to the first day of the leave
-	(10 days a year, to the half day), counting AL already applied for in the same leave year."""
-	if doc.leave_type != ANNUAL_LEAVE or doc.get("status") in ("Rejected", "Cancelled"):
-		return
-	emp = frappe.db.get_value("Employee", doc.employee, ["employment_type", "date_of_joining", "hk_original_start_date"], as_dict=True)
-	if not emp or emp.employment_type != rules.FULL_TIME or not emp.date_of_joining:
-		return
-	first = getdate(doc.from_date)
-	contract_start = getdate(emp.date_of_joining)
-	service = min(contract_start, getdate(emp.hk_original_start_date)) if emp.hk_original_start_date else contract_start
-	ys, ye = rules.leave_year(first)
-	_, _, cap = rules.policy_annual_leave(contract_start, first, service, leave_on=first)
-	used = frappe.db.sql(
-		"""select coalesce(sum(total_leave_days), 0) from `tabLeave Application`
-		where employee=%s and leave_type=%s and docstatus < 2 and status not in ('Rejected', 'Cancelled')
-		and name != %s and from_date between %s and %s""",
-		(doc.employee, ANNUAL_LEAVE, doc.name or "", ys, ye))[0][0]
-	if used + (doc.total_leave_days or 0) > cap:
-		frappe.throw(_("Annual leave built up to {0} is {1} days; {2} are already applied for, so {3} more cannot be added.")
-		             .format(first, cap, used, doc.total_leave_days))
