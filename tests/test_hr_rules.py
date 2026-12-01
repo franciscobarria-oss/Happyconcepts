@@ -112,3 +112,12 @@ def test_accrual_shortfall():
 	assert h.accrual_shortfall(joined, [(feb, 9)], feb) == (feb, 8.5, 9)
 	dec = D(2026, 12, 1)
 	assert h.accrual_shortfall(joined, [(feb, 8), (dec, 1)], dec) == (feb, 8.5, 9)
+
+
+def test_original_start_day_counts_service():
+	joined, old = D(2026, 4, 1), D(2020, 6, 24)
+	assert h.service_start(joined) == joined and h.service_start(joined, old) == old
+	assert h.company_annual_leave(joined, D(2026, 12, 1), old) == (joined, D(2027, 3, 31), 11)
+	assert h.company_annual_leave(joined, D(2026, 12, 1))[2] == 10
+	lines = h.entitlements("Monthly", None, joined, D(2026, 5, 1), "Full-time", old)
+	assert "Sick days earned: 4 a month (up to 120)" in lines and "Statutory holiday pay: yes" in lines

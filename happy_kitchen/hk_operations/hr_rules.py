@@ -69,42 +69,48 @@ def leave_year(on: date) -> tuple[date, date]:
 	return date(y, LEAVE_YEAR_START_MONTH, 1), date(y + 1, LEAVE_YEAR_START_MONTH, 1) - timedelta(days=1)
 
 
+def service_start(joined: date, original: date | None = None) -> date:
+	"""Years of service count from the original starting day (staff taken over from the earlier
+	business, whose service is honoured) when it is before the joining date."""
+	return original if original and original < joined else joined
+
+
 def round_half_days(days: float) -> float:
 	"""Nearest half day; only a remainder over 0.25 rounds up."""
 	down = math.floor(round(days * 2, 6)) / 2
 	return down + 0.5 if round(days - down, 6) > 0.25 else down
 
 
-def accrued_annual_leave(joined: date, on: date) -> float:
+def accrued_annual_leave(joined: date, on: date, original: date | None = None) -> float:
 	"""A full-timer's annual leave earned in the leave year of `on`, from its start up to and including `on`."""
 	first, last = leave_year(on)
 	start = max(first, joined)
 	if on < start:
 		return 0
-	yearly = max(COMPANY_AL_DAYS, annual_leave_days(joined, last))
+	yearly = max(COMPANY_AL_DAYS, annual_leave_days(service_start(joined, original), last))
 	return round_half_days(yearly * ((on - start).days + 1) / ((last - first).days + 1))
 
 
-def accrual_shortfall(joined: date, bookings: list[tuple[date, float]], new_from: date):
+def accrual_shortfall(joined: date, bookings: list[tuple[date, float]], new_from: date, original: date | None = None):
 	"""`bookings` = (first day, days) of all leave in one leave year, the new one included.
 	Returns (date, earned, booked) for the first date from `new_from` on where more is booked than
 	earned, else None. Later bookings are checked too, so an earlier one can't use up their days."""
 	for day in sorted({d for d, _n in bookings if d >= new_from}):
 		booked = sum(n for d, n in bookings if d <= day)
-		earned = accrued_annual_leave(joined, day)
+		earned = accrued_annual_leave(joined, day, original)
 		if booked > earned + 1e-6:
 			return day, earned, booked
 	return None
 
 
-def company_annual_leave(joined: date, on: date) -> tuple[date, date, float] | None:
+def company_annual_leave(joined: date, on: date, original: date | None = None) -> tuple[date, date, float] | None:
 	"""(from, to, days) of a full-timer's annual leave for the leave year containing `on`;
 	None if they have not started yet."""
 	if joined > on:
 		return None
 	first, last = leave_year(on)
 	start = max(first, joined)
-	return start, last, accrued_annual_leave(joined, last)
+	return start, last, accrued_annual_leave(joined, last, original)
 
 
 def sick_days_per_month(joined: date, on: date) -> int:
@@ -146,12 +152,13 @@ def substitute_deadline(holiday: date) -> date:
 
 
 def entitlements(contract_type: str | None, continuous_status: str | None, joined: date | None, on: date,
-                 employment_type: str | None = None) -> list[str]:
+                 employment_type: str | None = None, original: date | None = None) -> list[str]:
 	"""Plain-English lines for the Employee card (what applies today)."""
 	if not joined:
 		return []
 	cont = is_continuous(contract_type, continuous_status)
-	company = company_annual_leave(joined, on) if employment_type == FULL_TIME else None
+	service = service_start(joined, original)
+	company = company_annual_leave(joined, on, original) if employment_type == FULL_TIME else None
 	company_line = (f"Annual leave: {company[2]:g} days from {company[0].isoformat()} to {company[1].isoformat()}"
 	                if company else None)
 	if not cont:
@@ -159,11 +166,11 @@ def entitlements(contract_type: str | None, continuous_status: str | None, joine
 			return [company_line, "Not on a continuous contract yet: no holiday pay or sick allowance until 68 hours in 4 weeks is reached"]
 		return ["Not on a continuous contract yet: no holiday pay, annual leave or sick allowance until 68 hours in 4 weeks is reached"]
 	out = []
-	al = annual_leave_days(joined, on)
+	al = annual_leave_days(service, on)
 	out.append(company_line or (f"Annual leave: {al} days a year" if al else "Annual leave: starts after 12 months of service"))
-	out.append(f"Sick days earned: {sick_days_per_month(joined, on)} a month (up to {SICK_CAP})")
-	out.append("Statutory holiday pay: yes" if holiday_pay_qualifies(joined, on) else
-	           f"Statutory holiday pay: from {add_months(joined, SH_QUALIFY_MONTHS).isoformat()}")
+	out.append(f"Sick days earned: {sick_days_per_month(service, on)} a month (up to {SICK_CAP})")
+	out.append("Statutory holiday pay: yes" if holiday_pay_qualifies(service, on) else
+	           f"Statutory holiday pay: from {add_months(service, SH_QUALIFY_MONTHS).isoformat()}")
 	return out
 
 

@@ -14,19 +14,23 @@ SICK = "Sick Leave"
 def employee_validate(doc, method=None):
 	"""Worked-out fields on the Employee card."""
 	joined = getdate(doc.date_of_joining) if doc.date_of_joining else None
+	original = _original(doc)
+	if original and joined and original > joined:
+		frappe.throw(_("Original Starting Day cannot be after the Date of Joining."))
 	doc.hk_mpf_enrol_due = rules.mpf_enrol_due(joined)
 	if not doc.get("hk_contract_type") and (doc.get("hk_monthly_base") or doc.get("hk_hourly_rate")):
 		doc.hk_contract_type = rules.MONTHLY if doc.get("hk_monthly_base") else rules.HOURLY
 	doc.hk_entitlements = "\n".join(
 		rules.entitlements(doc.get("hk_contract_type"), doc.get("hk_continuous_status"), joined, getdate(nowdate()),
-		                   doc.get("employment_type")))
+		                   doc.get("employment_type"), original))
 
 
 def leave_application_validate(doc, method=None):
 	"""Full-time annual leave: no more than is earned by the first day of the leave (hooks.py)."""
 	if doc.leave_type != ANNUAL_LEAVE or doc.status in ("Rejected", "Cancelled"):
 		return
-	emp = frappe.db.get_value("Employee", doc.employee, ["employment_type", "date_of_joining"], as_dict=True)
+	emp = frappe.db.get_value("Employee", doc.employee, ["employment_type", "date_of_joining",
+	                                                     "hk_original_start_date"], as_dict=True)
 	if not emp or emp.employment_type != rules.FULL_TIME or not emp.date_of_joining:
 		return
 	start = getdate(doc.from_date)
@@ -35,15 +39,20 @@ def leave_application_validate(doc, method=None):
 		"docstatus": ["<", 2], "status": ["not in", ["Rejected", "Cancelled"]],
 		"from_date": ["between", list(rules.leave_year(start))]}, fields=["from_date", "total_leave_days"])
 	bookings = [(getdate(a.from_date), a.total_leave_days) for a in others] + [(start, doc.total_leave_days)]
-	short = rules.accrual_shortfall(getdate(emp.date_of_joining), bookings, start)
+	short = rules.accrual_shortfall(getdate(emp.date_of_joining), bookings, start, _original(emp))
 	if short:
 		frappe.throw(_("Not enough annual leave earned: by {0} the total is {1} days, but {2} days would be booked.").format(
 			frappe.format(short[0], "Date"), f"{short[1]:g}", f"{short[2]:g}"))
 
 
+def _original(e):
+	return getdate(e.get("hk_original_start_date")) if e.get("hk_original_start_date") else None
+
+
 def _staff():
 	return frappe.get_all("Employee", filters={"status": "Active"},
-	                      fields=["name", "date_of_joining", "hk_contract_type", "hk_continuous_status", "company", "employment_type"])
+	                      fields=["name", "date_of_joining", "hk_contract_type", "hk_continuous_status", "company", "employment_type",
+	                              "hk_original_start_date"])
 
 
 def _continuous(e) -> bool:
@@ -73,17 +82,20 @@ def _has_annual_leave(employee, start, end) -> bool:
 
 def _annual_leave(e, joined, on):
 	if e.employment_type == rules.FULL_TIME:
-		period = rules.company_annual_leave(joined, on)
+		period = rules.company_annual_leave(joined, on, _original(e))
 		if not period:
 			return None
 		start, end, days = period
 		note = "Company annual leave: 10 days, April to March, pro rata"
 	else:
-		years = rules.full_years(joined, on)
+		service = rules.service_start(joined, _original(e))
+		years = rules.full_years(service, on)
 		if not _continuous(e) or years < 1:
 			return None
-		start, end = add_years(joined, years), add_days(add_years(joined, years + 1), -1)
-		days = rules.annual_leave_entitlement(joined, on)
+		start, end = add_years(service, years), add_days(add_years(service, years + 1), -1)
+		if start < joined:
+			return None  # that leave year began before the new contract: enter it by hand
+		days = rules.annual_leave_entitlement(service, on)
 		note = "Employment Ordinance annual leave"
 	if _has_annual_leave(e.name, start, end):
 		return None
@@ -94,7 +106,7 @@ def _sick_leave(e, joined, on):
 	first = get_first_day(on)
 	if not _continuous(e) or joined > on:
 		return None
-	return _allocate(e.name, SICK, rules.sick_days_to_add(joined, on, _sick_balance(e.name, add_days(first, -1))), first,
+	return _allocate(e.name, SICK, rules.sick_days_to_add(rules.service_start(joined, _original(e)), on, _sick_balance(e.name, add_days(first, -1))), first,
 	                 get_last_day(on), "Employment Ordinance sickness days")
 
 
