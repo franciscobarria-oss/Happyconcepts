@@ -39,8 +39,8 @@ def _holidays(name, cache) -> list:
 
 def _sh(e, on, cache):
 	"""None when statutory holidays can't be worked out (not entitled, or no start date / list)."""
-	if not e.date_of_joining:
-		return None
+	if not e.date_of_joining or e.status != "Active":
+		return None  # holidays after someone has left are not theirs
 	if e.employment_type != rules.FULL_TIME and not rules.is_continuous(e.hk_contract_type, e.hk_continuous_status):
 		return None
 	holidays = _holidays(e.holiday_list or frappe.db.get_value("Company", e.company, "default_holiday_list"), cache)
