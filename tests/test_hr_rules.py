@@ -76,3 +76,13 @@ def test_reminders():
 	assert [x["kind"] for x in h.reminders(emp, today)][-1] == "mpf" or "mpf" in [x["kind"] for x in h.reminders(emp, today)]
 	emp["mpf_member_no"] = "X1"
 	assert "mpf" not in [x["kind"] for x in h.reminders(emp, today)]
+
+
+def test_company_leave_year_and_pro_rata():
+	assert h.leave_year(D(2026, 12, 1)) == (D(2026, 4, 1), D(2027, 3, 31))
+	assert h.leave_year(D(2027, 4, 1)) == (D(2027, 4, 1), D(2028, 3, 31))
+	assert h.policy_annual_leave(D(2026, 4, 1), D(2026, 12, 1)) == (D(2026, 4, 1), D(2027, 3, 31), 10)
+	assert h.policy_annual_leave(D(2026, 9, 7), D(2026, 12, 1))[2] == 5.64
+	assert h.policy_annual_leave(D(2026, 11, 10), D(2026, 12, 1))[2] == 3.89
+	assert h.policy_annual_leave(D(2026, 12, 1), D(2026, 12, 1))[2] == 3.32
+	assert h.policy_annual_leave(D(2010, 1, 1), D(2026, 12, 1))[2] == 14

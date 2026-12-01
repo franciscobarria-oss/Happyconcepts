@@ -23,7 +23,7 @@ def employee_validate(doc, method=None):
 
 def _staff():
 	return frappe.get_all("Employee", filters={"status": "Active"},
-	                      fields=["name", "date_of_joining", "hk_contract_type", "hk_continuous_status", "company"])
+	                      fields=["name", "date_of_joining", "employment_type", "hk_contract_type", "hk_continuous_status", "company"])
 
 
 def _continuous(e) -> bool:
@@ -33,8 +33,12 @@ def _continuous(e) -> bool:
 def _allocate(employee, leave_type, days, start, end, note):
 	if days <= 0 or not frappe.db.exists("Leave Type", leave_type):
 		return None
-	if frappe.db.exists("Leave Allocation", {"employee": employee, "leave_type": leave_type, "from_date": start,
-	                                         "docstatus": ["<", 2]}):
+	if leave_type == ANNUAL_LEAVE:
+		if frappe.db.exists("Leave Allocation", {"employee": employee, "leave_type": leave_type, "docstatus": ["<", 2],
+		                                         "from_date": ["<=", end], "to_date": [">=", start]}):
+			return None
+	elif frappe.db.exists("Leave Allocation", {"employee": employee, "leave_type": leave_type, "from_date": start,
+	                                           "docstatus": ["<", 2]}):
 		return None
 	doc = frappe.get_doc({"doctype": "Leave Allocation", "employee": employee, "leave_type": leave_type,
 	                      "from_date": start, "to_date": end, "new_leaves_allocated": days,
@@ -53,14 +57,24 @@ def allocate_leave(on=None) -> list[str]:
 		if not e.date_of_joining or not _continuous(e):
 			continue
 		joined = getdate(e.date_of_joining)
-		years = rules.full_years(joined, on)
-		if years >= 1:
-			start = add_years(joined, years)
-			if start <= on:
-				n = _allocate(e.name, ANNUAL_LEAVE, rules.annual_leave_entitlement(joined, on), start,
-				              add_days(add_years(joined, years + 1), -1), "Employment Ordinance annual leave")
-				if n:
-					made.append(n)
+		try:
+			if e.employment_type == rules.FULL_TIME:
+				if joined <= on:
+					start, end, days = rules.policy_annual_leave(joined, on)
+					n = _allocate(e.name, ANNUAL_LEAVE, days, start, end, "Company annual leave (1 Apr - 31 Mar)")
+					if n:
+						made.append(n)
+			else:
+				years = rules.full_years(joined, on)
+				if years >= 1:
+					start = add_years(joined, years)
+					if start <= on:
+						n = _allocate(e.name, ANNUAL_LEAVE, rules.annual_leave_entitlement(joined, on), start,
+						              add_days(add_years(joined, years + 1), -1), "Employment Ordinance annual leave")
+						if n:
+							made.append(n)
+		except Exception:
+			frappe.log_error(f"Annual leave allocation failed for {e.name}")
 		first = get_first_day(on)
 		if joined <= on:
 			balance = _sick_balance(e.name, on)

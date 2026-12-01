@@ -54,6 +54,27 @@ def annual_leave_entitlement(joined: date, on: date, continuous: bool = True) ->
 	return annual_leave_days(joined, on) if continuous else 0
 
 
+POLICY_AL_DAYS = 10  # company allowance (Francisco, 2026-12-01), above the 7-day legal start
+FULL_TIME = "Full-time"  # Employee employment_type that follows the April-March leave year
+
+
+def leave_year(on: date) -> tuple[date, date]:
+	"""Company leave year 1 April - 31 March (Francisco, 2026-12-01) that contains `on`."""
+	y = on.year if on.month >= 4 else on.year - 1
+	return date(y, 4, 1), date(y + 1, 3, 31)
+
+
+def policy_annual_leave(joined: date, on: date) -> tuple[date, date, float]:
+	"""(from, to, days) of the annual leave for the leave year containing `on`: 10 days, pro rata by
+	calendar days from the start date (two decimals, no rounding), never below the legal scale."""
+	ys, ye = leave_year(on)
+	start = max(joined, ys)
+	total = (ye - ys).days + 1
+	days = round(POLICY_AL_DAYS * ((ye - start).days + 1) / total, 2)
+	legal = annual_leave_days(joined, ye) if full_years(joined, ye) >= 1 else 0
+	return start, ye, max(days, legal) if start == ys else days
+
+
 def sick_days_per_month(joined: date, on: date) -> int:
 	return SICK_FIRST_YEAR_PER_MONTH if full_years(joined, on) < 1 else SICK_AFTER_PER_MONTH
 
