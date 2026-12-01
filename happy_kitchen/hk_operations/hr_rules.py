@@ -8,6 +8,7 @@ off. Review every January."""
 
 from __future__ import annotations
 
+import math
 from datetime import date, timedelta
 
 from happy_kitchen.hk_operations.team import annual_leave_days  # guide ch.4: 7 days yrs 1-2, +1 a year, 14 from yr 9 (confirmed)
@@ -22,6 +23,13 @@ SICK_FIRST_YEAR_PER_MONTH = 2
 SICK_AFTER_PER_MONTH = 4
 SICK_CAP = 120
 SICK_PAY_FRACTION = 0.8  # four fifths of the average daily wages
+
+# Company annual leave for full-time staff (Francisco, 2026-12-01): 10 days a leave year, 1 April to
+# 31 March, pro rata by calendar days from the start date, rounded up to half a day. Never less than
+# the EO scale above.
+FULL_TIME = "Full-time"
+COMPANY_AL_DAYS = 10
+LEAVE_YEAR_START_MONTH = 4
 
 MATERNITY_DAYS = 98  # 14 weeks (guide ch.6; the guide text is garbled, so inferred)
 PATERNITY_DAYS = 5  # 5 days: Francisco set this 2026-11-17 (the guide text was only seen as a summary)
@@ -52,6 +60,24 @@ def is_continuous(contract_type: str | None, continuous_status: str | None) -> b
 
 def annual_leave_entitlement(joined: date, on: date, continuous: bool = True) -> int:
 	return annual_leave_days(joined, on) if continuous else 0
+
+
+def leave_year(on: date) -> tuple[date, date]:
+	"""The company leave year (1 April to 31 March) that contains `on`."""
+	y = on.year - (on.month < LEAVE_YEAR_START_MONTH)
+	return date(y, LEAVE_YEAR_START_MONTH, 1), date(y + 1, LEAVE_YEAR_START_MONTH, 1) - timedelta(days=1)
+
+
+def company_annual_leave(joined: date, on: date) -> tuple[date, date, float] | None:
+	"""(from, to, days) of a full-timer's annual leave for the leave year containing `on`;
+	None if they have not started yet."""
+	if joined > on:
+		return None
+	first, last = leave_year(on)
+	start = max(first, joined)
+	exact = COMPANY_AL_DAYS * ((last - start).days + 1) / ((last - first).days + 1)
+	days = math.ceil(round(exact * 2, 6)) / 2
+	return start, last, max(days, annual_leave_days(joined, last))
 
 
 def sick_days_per_month(joined: date, on: date) -> int:
@@ -92,16 +118,22 @@ def substitute_deadline(holiday: date) -> date:
 	return holiday + timedelta(days=SUBSTITUTE_HOLIDAY_DAYS)
 
 
-def entitlements(contract_type: str | None, continuous_status: str | None, joined: date | None, on: date) -> list[str]:
+def entitlements(contract_type: str | None, continuous_status: str | None, joined: date | None, on: date,
+                 employment_type: str | None = None) -> list[str]:
 	"""Plain-English lines for the Employee card (what applies today)."""
 	if not joined:
 		return []
 	cont = is_continuous(contract_type, continuous_status)
+	company = company_annual_leave(joined, on) if employment_type == FULL_TIME else None
+	company_line = (f"Annual leave: {company[2]:g} days from {company[0].isoformat()} to {company[1].isoformat()}"
+	                if company else None)
 	if not cont:
+		if company_line:
+			return [company_line, "Not on a continuous contract yet: no holiday pay or sick allowance until 68 hours in 4 weeks is reached"]
 		return ["Not on a continuous contract yet: no holiday pay, annual leave or sick allowance until 68 hours in 4 weeks is reached"]
 	out = []
 	al = annual_leave_days(joined, on)
-	out.append(f"Annual leave: {al} days a year" if al else "Annual leave: starts after 12 months of service")
+	out.append(company_line or (f"Annual leave: {al} days a year" if al else "Annual leave: starts after 12 months of service"))
 	out.append(f"Sick days earned: {sick_days_per_month(joined, on)} a month (up to {SICK_CAP})")
 	out.append("Statutory holiday pay: yes" if holiday_pay_qualifies(joined, on) else
 	           f"Statutory holiday pay: from {add_months(joined, SH_QUALIFY_MONTHS).isoformat()}")

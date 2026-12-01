@@ -76,3 +76,20 @@ def test_reminders():
 	assert [x["kind"] for x in h.reminders(emp, today)][-1] == "mpf" or "mpf" in [x["kind"] for x in h.reminders(emp, today)]
 	emp["mpf_member_no"] = "X1"
 	assert "mpf" not in [x["kind"] for x in h.reminders(emp, today)]
+
+
+def test_leave_year():
+	assert h.leave_year(D(2027, 3, 31)) == (D(2026, 4, 1), D(2027, 3, 31))
+	assert h.leave_year(D(2027, 4, 1)) == (D(2027, 4, 1), D(2028, 3, 31))
+
+
+def test_company_annual_leave_pro_rata():
+	for joined, days in [(D(2026, 4, 1), 10), (D(2026, 9, 7), 6), (D(2026, 11, 1), 4.5),
+	                     (D(2026, 11, 10), 4), (D(2026, 12, 1), 3.5)]:
+		assert h.company_annual_leave(joined, D(2026, 12, 1)) == (joined, D(2027, 3, 31), days)
+
+
+def test_company_annual_leave_later_years():
+	assert h.company_annual_leave(D(2026, 11, 10), D(2027, 4, 1)) == (D(2027, 4, 1), D(2028, 3, 31), 10)
+	assert h.company_annual_leave(D(2026, 4, 1), D(2036, 4, 1))[2] == 14  # never below the EO scale
+	assert h.company_annual_leave(D(2026, 12, 2), D(2026, 12, 1)) is None

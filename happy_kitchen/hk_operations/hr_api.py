@@ -1,5 +1,5 @@
 """HR Phase 1 server side: Employee card fields, daily leave accrual (annual leave by years of
-service, sick days by month), Today "Waiting on you" lines. Rules: hr_rules.py."""
+service, sick days by month), Today "Waiting on you" lines. Full-time staff get the company annual leave (April to March). Rules: hr_rules.py."""
 
 import frappe
 from frappe import _
@@ -18,12 +18,13 @@ def employee_validate(doc, method=None):
 	if not doc.get("hk_contract_type") and (doc.get("hk_monthly_base") or doc.get("hk_hourly_rate")):
 		doc.hk_contract_type = rules.MONTHLY if doc.get("hk_monthly_base") else rules.HOURLY
 	doc.hk_entitlements = "\n".join(
-		rules.entitlements(doc.get("hk_contract_type"), doc.get("hk_continuous_status"), joined, getdate(nowdate())))
+		rules.entitlements(doc.get("hk_contract_type"), doc.get("hk_continuous_status"), joined, getdate(nowdate()),
+		                   doc.get("employment_type")))
 
 
 def _staff():
 	return frappe.get_all("Employee", filters={"status": "Active"},
-	                      fields=["name", "date_of_joining", "hk_contract_type", "hk_continuous_status", "company"])
+	                      fields=["name", "date_of_joining", "hk_contract_type", "hk_continuous_status", "company", "employment_type"])
 
 
 def _continuous(e) -> bool:
@@ -44,28 +45,58 @@ def _allocate(employee, leave_type, days, start, end, note):
 	return doc.name
 
 
+def _has_annual_leave(employee, start, end) -> bool:
+	"""Any annual leave already covering part of the period (HRMS refuses overlaps)."""
+	return bool(frappe.db.exists("Leave Allocation", {"employee": employee, "leave_type": ANNUAL_LEAVE,
+	                                                  "docstatus": ["<", 2], "from_date": ["<=", end],
+	                                                  "to_date": [">=", start]}))
+
+
+def _annual_leave(e, joined, on):
+	if e.employment_type == rules.FULL_TIME:
+		period = rules.company_annual_leave(joined, on)
+		if not period:
+			return None
+		start, end, days = period
+		note = "Company annual leave: 10 days, April to March, pro rata"
+	else:
+		years = rules.full_years(joined, on)
+		if not _continuous(e) or years < 1:
+			return None
+		start, end = add_years(joined, years), add_days(add_years(joined, years + 1), -1)
+		days = rules.annual_leave_entitlement(joined, on)
+		note = "Employment Ordinance annual leave"
+	if _has_annual_leave(e.name, start, end):
+		return None
+	return _allocate(e.name, ANNUAL_LEAVE, days, start, end, note)
+
+
+def _sick_leave(e, joined, on):
+	first = get_first_day(on)
+	if not _continuous(e) or joined > on:
+		return None
+	return _allocate(e.name, SICK, rules.sick_days_to_add(joined, on, _sick_balance(e.name, on)), first,
+	                 get_last_day(on), "Employment Ordinance sickness days")
+
+
 def allocate_leave(on=None) -> list[str]:
-	"""Idempotent. Annual leave on each service anniversary (EO scale); sick days once a month,
-	topped up to the cap. Only for staff on a continuous contract."""
+	"""Idempotent. Annual leave: full-time staff per company leave year, others on each service
+	anniversary (EO scale, continuous contract only). Sick days once a month, topped up to the cap,
+	continuous contract only. One failed allocation is logged and does not stop the others."""
 	on = getdate(on or nowdate())
 	made = []
 	for e in _staff():
-		if not e.date_of_joining or not _continuous(e):
+		if not e.date_of_joining:
 			continue
 		joined = getdate(e.date_of_joining)
-		years = rules.full_years(joined, on)
-		if years >= 1:
-			start = add_years(joined, years)
-			if start <= on:
-				n = _allocate(e.name, ANNUAL_LEAVE, rules.annual_leave_entitlement(joined, on), start,
-				              add_days(add_years(joined, years + 1), -1), "Employment Ordinance annual leave")
-				if n:
-					made.append(n)
-		first = get_first_day(on)
-		if joined <= on:
-			balance = _sick_balance(e.name, on)
-			n = _allocate(e.name, SICK, rules.sick_days_to_add(joined, on, balance), first, get_last_day(on),
-			              "Employment Ordinance sickness days")
+		for allocate in (_annual_leave, _sick_leave):
+			frappe.db.savepoint("hk_leave")
+			try:
+				n = allocate(e, joined, on)
+			except Exception:
+				frappe.db.rollback(save_point="hk_leave")
+				frappe.log_error(title=f"Leave allocation failed: {e.name}")
+				continue
 			if n:
 				made.append(n)
 	return made
