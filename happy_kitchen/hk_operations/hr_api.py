@@ -22,6 +22,25 @@ def employee_validate(doc, method=None):
 		                   doc.get("employment_type")))
 
 
+def leave_application_validate(doc, method=None):
+	"""Full-time annual leave: no more than is earned by the first day of the leave (hooks.py)."""
+	if doc.leave_type != ANNUAL_LEAVE or doc.status in ("Rejected", "Cancelled"):
+		return
+	emp = frappe.db.get_value("Employee", doc.employee, ["employment_type", "date_of_joining"], as_dict=True)
+	if not emp or emp.employment_type != rules.FULL_TIME or not emp.date_of_joining:
+		return
+	start = getdate(doc.from_date)
+	others = frappe.get_all("Leave Application", filters={
+		"employee": doc.employee, "leave_type": ANNUAL_LEAVE, "name": ["!=", doc.name or ""],
+		"docstatus": ["<", 2], "status": ["not in", ["Rejected", "Cancelled"]],
+		"from_date": ["between", list(rules.leave_year(start))]}, fields=["from_date", "total_leave_days"])
+	bookings = [(getdate(a.from_date), a.total_leave_days) for a in others] + [(start, doc.total_leave_days)]
+	short = rules.accrual_shortfall(getdate(emp.date_of_joining), bookings, start)
+	if short:
+		frappe.throw(_("Not enough annual leave earned: by {0} the total is {1} days, but {2} days would be booked.").format(
+			frappe.format(short[0], "Date"), f"{short[1]:g}", f"{short[2]:g}"))
+
+
 def _staff():
 	return frappe.get_all("Employee", filters={"status": "Active"},
 	                      fields=["name", "date_of_joining", "hk_contract_type", "hk_continuous_status", "company", "employment_type"])
@@ -75,7 +94,7 @@ def _sick_leave(e, joined, on):
 	first = get_first_day(on)
 	if not _continuous(e) or joined > on:
 		return None
-	return _allocate(e.name, SICK, rules.sick_days_to_add(joined, on, _sick_balance(e.name, on)), first,
+	return _allocate(e.name, SICK, rules.sick_days_to_add(joined, on, _sick_balance(e.name, add_days(first, -1))), first,
 	                 get_last_day(on), "Employment Ordinance sickness days")
 
 

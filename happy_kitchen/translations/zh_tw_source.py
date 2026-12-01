@@ -7,6 +7,7 @@
 # to list the strings that still need a translation here.
 
 ZH_TW = {
+	"Not enough annual leave earned: by {0} the total is {1} days, but {2} days would be booked.": "已累積年假不足：截至 {0} 共 {1} 天，但預訂將達 {2} 天。",
 	"Accounting": "會計",
 	"Active recipes": "使用中的食譜",
 	"Books": "賬簿",

@@ -25,8 +25,9 @@ SICK_CAP = 120
 SICK_PAY_FRACTION = 0.8  # four fifths of the average daily wages
 
 # Company annual leave for full-time staff (Francisco, 2026-12-01): 10 days a leave year, 1 April to
-# 31 March, pro rata by calendar days from the start date, rounded up to half a day. Never less than
-# the EO scale above.
+# 31 March, pro rata by calendar days from the start date, in half days: a remainder over 0.25 rounds up.
+# A full year is never less than the EO scale above. Leave can only be applied for up to what is earned
+# by the first day of that leave.
 FULL_TIME = "Full-time"
 COMPANY_AL_DAYS = 10
 LEAVE_YEAR_START_MONTH = 4
@@ -68,6 +69,34 @@ def leave_year(on: date) -> tuple[date, date]:
 	return date(y, LEAVE_YEAR_START_MONTH, 1), date(y + 1, LEAVE_YEAR_START_MONTH, 1) - timedelta(days=1)
 
 
+def round_half_days(days: float) -> float:
+	"""Nearest half day; only a remainder over 0.25 rounds up."""
+	down = math.floor(round(days * 2, 6)) / 2
+	return down + 0.5 if round(days - down, 6) > 0.25 else down
+
+
+def accrued_annual_leave(joined: date, on: date) -> float:
+	"""A full-timer's annual leave earned in the leave year of `on`, from its start up to and including `on`."""
+	first, last = leave_year(on)
+	start = max(first, joined)
+	if on < start:
+		return 0
+	yearly = max(COMPANY_AL_DAYS, annual_leave_days(joined, last))
+	return round_half_days(yearly * ((on - start).days + 1) / ((last - first).days + 1))
+
+
+def accrual_shortfall(joined: date, bookings: list[tuple[date, float]], new_from: date):
+	"""`bookings` = (first day, days) of all leave in one leave year, the new one included.
+	Returns (date, earned, booked) for the first date from `new_from` on where more is booked than
+	earned, else None. Later bookings are checked too, so an earlier one can't use up their days."""
+	for day in sorted({d for d, _n in bookings if d >= new_from}):
+		booked = sum(n for d, n in bookings if d <= day)
+		earned = accrued_annual_leave(joined, day)
+		if booked > earned + 1e-6:
+			return day, earned, booked
+	return None
+
+
 def company_annual_leave(joined: date, on: date) -> tuple[date, date, float] | None:
 	"""(from, to, days) of a full-timer's annual leave for the leave year containing `on`;
 	None if they have not started yet."""
@@ -75,9 +104,7 @@ def company_annual_leave(joined: date, on: date) -> tuple[date, date, float] | N
 		return None
 	first, last = leave_year(on)
 	start = max(first, joined)
-	exact = COMPANY_AL_DAYS * ((last - start).days + 1) / ((last - first).days + 1)
-	days = math.ceil(round(exact * 2, 6)) / 2
-	return start, last, max(days, annual_leave_days(joined, last))
+	return start, last, accrued_annual_leave(joined, last)
 
 
 def sick_days_per_month(joined: date, on: date) -> int:
