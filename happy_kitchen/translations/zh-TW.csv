@@ -32,8 +32,11 @@ A sample sent to a customer: no price is needed and it is confirmed without a pe
 A signed checklist is an audit record and can't be cancelled.,已簽署的檢查表是審核記錄，不能取消。
 A time before the start means the next day (e.g. 22:00 to 01:00).,早於開始時間即表示翌日（例如 22:00 至 01:00）。
 A4 sheet (PDF),A4 工作表 (PDF)
+AL balance,年假餘額
+AL this year,本年度年假
 Accent Colour,強調色
 Accounting,會計
+Active - all,在職 - 全部
 Active Ingredients,啟用材料
 Active from,啟用起算
 Active recipes,使用中的食譜
@@ -144,6 +147,7 @@ Can't reach the server.,未能連接伺服器。
 Change clock-in PIN,更改打卡密碼
 Change item,更改產品
 Change photo,更換相片
+Change {0} for {1},更改 {1} 的 {0}
 Changed by,修改者
 Changed since check,核對後有更改
 Cheapest,最便宜
@@ -335,6 +339,7 @@ Due by,限時
 ERP buying price,系統採購價
 Each changed recipe is re-costed and gets a comment. Products with labels will need their label checked again.,每個已更改的食譜會重新計算成本並加上備註。有標籤的產品需要重新檢查標籤。
 Each recipe's quantity is multiplied by this. Keep 1 to use the same amount (e.g. 0.8 if the new product is stronger).,每個食譜的用量會乘以此數。保持 1 即用量不變（例如新產品味道較濃可用 0.8）。
+Edit,編輯
 Email Order,電郵訂單
 Email Order Line,電郵訂單行
 Email Orders,電郵訂單
@@ -406,6 +411,7 @@ From the item's Expiry after opening (Label tab). Blank = the item has none.,取
 From the one-time sign-in on your own computer (deploy/gmail_orders.md). Read-only Gmail access.,來自在你自己電腦上做的一次性登入(deploy/gmail_orders.md)。只讀取 Gmail。
 Frozen,冷凍
 Full desk,完整桌面
+Full-time,全職
 Full-time only. Leave empty for hourly staff.,只適用於全職員工。時薪員工請留空。
 "Gas, electricity, packaging, cleaning, rent share... New recipes start with the defaults from Recipe Settings.",煤氣、電費、包裝、清潔、租金分攤…… 新食譜會以食譜設定中的預設值開始。
 Gemini API key,Gemini API 金鑰
@@ -469,6 +475,7 @@ In stock,現有庫存
 In the UOM above. 0 = no minimum.,以上面的單位計。0 = 沒有最低數量。
 In the company currency (HKD). A Purchase Order below it can be saved but not submitted. 0 = no minimum.,以公司貨幣（港幣）計。低於此金額的採購單可以儲存，但不能提交。0 = 沒有最低金額。
 "In the stock UOM, e.g. 12 for eggs by the dozen. Purchase Orders must use a whole multiple. 0 = any quantity.",以庫存單位計，例如雞蛋按打訂為 12。採購單數量必須是此數的整數倍。0 = 任何數量。
+Inactive,非在職
 Inactive rows are hidden on the count sheet.,停用的行不會在盤點表上顯示。
 Include Archived,包括已封存
 Include drafts,包括草稿
@@ -572,9 +579,12 @@ Last seen,最後連線
 Late,逾期
 Late: the delivery date has passed.,逾期：已過送貨日期。
 Later,稍後
+Leave Entitlements,假期權益
 Leave balances,假期結餘
 Leave blank to use the cheapest supplier on the buying price list.,留空即使用採購價格表中最便宜的供應商。
+Leave entitlements,假期權益
 Leave to approve,待批假期
+Leave year,假期年度
 Length (cm),長度 (厘米)
 Less,收起
 Line ID,行編號
@@ -711,6 +721,7 @@ No shifts on the roster today.,今日更表沒有人當值。
 "No storage area set on these items, so nothing was taken out of stock.",這些物品未設定儲存位置，所以未有扣除庫存。
 No such employee for that month.,該月沒有此員工。
 No value,沒有金額
+Nobody in this list.,此清單沒有員工。
 Not allowed,不允許
 Not an order,非訂單
 Not changed,未更改
@@ -767,6 +778,7 @@ One piece (g),每件重量 (克)
 One row per ingredient and storage area. Drag rows to change the counting order; the count screen groups them by storage area in this order. Untick Active to hide a row.,每項食材及儲存位置一行。拖動行可更改盤點次序；盤點畫面會按此次序以儲存位置分組。取消勾選「使用中」可隱藏該行。
 Online,在線
 Only HR Manager or System Manager can open pay figures.,只有人事經理或系統管理員可查看薪酬數字。
+Only HR Manager or System Manager can use this page.,只有人力資源經理或系統管理員可使用此頁。
 Only Out of Tolerance,只顯示超出容差
 Only PDF files and pictures can be read.,只能讀取 PDF 檔案和圖片。
 Only Price Changes,只顯示價格變動
@@ -827,6 +839,7 @@ Orders to deliver,待送貨訂單
 Origin line,產地
 Original Starting Day,最初入職日期
 Original Starting Day cannot be after the Date of Joining.,最初入職日期不可遲於入職日期。
+Original start,最初入職
 Our price,我們的價格
 Our price for the item when the order was made (price list or pricing rule).,建立訂單時此產品的我方價格（價目表或定價規則）。
 Out of Tolerance,超出容差
@@ -878,6 +891,7 @@ Pack unit,包裝單位
 Packaging,包裝
 Packaging Item Groups,包裝物品組別
 Packaging and Case Pack,包裝及箱規
+Part-time (468 reached),兼職（已達 468）
 Part-time / hourly staff only.,只適用於兼職／時薪員工。
 Part-timer close to 68 hours: {0},兼職員工接近 68 小時：{0}
 Part-timer counts as continuous: {0},兼職員工已符合連續性合約：{0}
@@ -910,6 +924,7 @@ Pieces,件數
 Pieces per label,每張標籤件數
 Planned Batches,計劃批數
 Please log in first.,請先登入。
+Please say why the figure is changed.,請說明更改原因。
 Prep fresh: {0},即日準備：{0}
 Price / Base Unit,每單位價格
 Price / Unit,每單位價格
@@ -1088,8 +1103,13 @@ Row {0}: {1} is already on the sheet for {2},第 {0} 行：{1} 已在 {2} 的盤
 Run,記錄
 Run key,記錄鍵
 Run kitchen checks,進行廚房檢查
+SH entitled,法定假日權益
+SH left,法定假日餘額
+SH taken,已放法定假日
+SH taken is assumed to be every holiday that has passed until you type a figure.,在輸入數字前，已過去的法定假日均視為已放。
 SKU,產品編號
 SKUs sold,已售產品編號
+SL balance,病假餘額
 Sales Order you made (optional),你建立的銷售訂單（可選）
 Sales Order {0} could not be submitted: {1},銷售訂單 {0} 無法提交：{1}
 Sales Order {0} does not exist.,銷售訂單 {0} 不存在。
@@ -1149,6 +1169,7 @@ Short Name,簡稱
 Short on Stock,庫存不足
 "Short outlet name, e.g. CWB.",分店簡稱，例如 CWB。
 Shortage,不足
+Show,顯示
 Show all SKUs,顯示所有產品編號
 Show details,顯示詳情
 Show less,收起詳情
@@ -1173,10 +1194,13 @@ Square,方形
 Staff,員工
 Staff PIN required to sign,簽署需要員工密碼
 Staff Role,職位
+Start,入職日期
 Start Stock Take,開始盤點
 Start a new count,開始新盤點
 Starts at,開始時間
 Status: {0},狀態:{0}
+Statutory Holidays Taken,已放法定假日
+Statutory holidays taken,已放法定假日
 Steps,步驟
 Still to approve,待審批
 Stock,庫存
@@ -1278,6 +1302,7 @@ This file is already being read.,此檔案正在讀取中。
 This ingredient appears on product labels as <b>{0}</b>.,此材料在產品標籤上顯示為 <b>{0}</b>。
 This job belongs to another printer.,此工作屬於另一部打印機。
 This label is waiting for its product to be checked.,此標籤正等候其產品被檢查。
+This leave year. Blank = every statutory holiday that has passed is counted as taken.,本假期年度。留空 = 已過去的法定假日均視為已放。
 This log has no Batch Preparation recipes.,此紀錄沒有半成品食譜。
 This order is already completed.,此訂單已完成。
 This order is on hold. Take it off hold first.,此訂單已暫停，請先取消暫停。
@@ -1338,8 +1363,10 @@ Units differ (pcs vs weight),單位不符 (件 vs 重量)
 Units sold,已售數量
 Units sold per week,每週銷售數量
 Unknown action,未知操作
+Unknown filter,未知篩選
 Unknown kind,未知類型
 Unknown label printer {0},未知的標籤打印機 {0}
+Unknown leave type,未知假期類別
 Untick to stop the 15-minute job creating new runs.,取消剔選可停止每 15 分鐘建立新記錄。
 Untitled cake,未命名蛋糕
 Upcoming,即將到期
@@ -1410,6 +1437,7 @@ What was done,跟進措施
 What was done (Chinese),跟進措施（中文）
 What was sent,收到的內容
 When and where a checklist is due (Kitchen Checks). Runs are created every 15 minutes.,檢查表在何時何地要做（廚房檢查）。每 15 分鐘建立記錄。
+Why is it changed?,更改原因？
 Why is it rejected?,退回原因？
 "Why it was sent, who to follow up with.",送出原因、需要跟進的對象。
 Width (cm),闊度 (厘米)
@@ -1515,6 +1543,7 @@ waiting for the printer,等待打印機
 {0} batches,{0} 批
 {0} batches · short {1},{0} 批 · 欠 {1}
 {0} batches · {1} still to make,{0} 批 · 尚需製作 {1}
+{0} cannot go below what has already been taken.,{0} 不可低於已放的日數。
 {0} clocked in,{0} 人已打卡
 {0} deliveries,{0} 批到貨
 {0} differs from the order,{0} 與訂單不符
@@ -1587,6 +1616,7 @@ waiting for the printer,等待打印機
 "{0}: PO price {1}, our price {2} ({3})",{0}：採購單價 {1}，我們的價格 {2}（{3}）
 "{0}: PO {1}, order {2}",{0}：採購單 {1}，訂單 {2}
 {0}: a count can't be negative,{0}：盤點數量不能為負數
+{0}: days,{0}：日數
 "{0}: no price of ours, the PO price {1} was used",{0}：我們沒有價格，已用採購單價 {1}
 {differs} line(s): the customer's PO price is not our price (highlighted). Our price is on the order; check which one is right.,有 {differs} 行客戶採購單價與我們的價格不同（已標示）。訂單上用我們的價格，請確認哪個正確。
 {none} line(s) have no price on the PO and none of ours: add the price on the order.,有 {none} 行採購單和我們都沒有價格：請在訂單上加入價格。
