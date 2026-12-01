@@ -40,6 +40,7 @@ INSTALL_PATCHES = [
 	"happy_kitchen.patches.food_safety_checklists",
 	"happy_kitchen.patches.holiday_list_assignments",
 	"happy_kitchen.patches.hr_original_start",
+	"happy_kitchen.patches.hr_sh_adjust",
 ]
 
 
