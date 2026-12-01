@@ -721,6 +721,7 @@ Not checked yet. Labels asked for on an order wait until a manager checks this l
 Not confirmed automatically: {0},未能自動確認：{0}
 Not confirmed automatically: {0} ({1}).,未自動確認：{0}（{1}）。
 Not counted (no price or pack size),未計算 (沒有價格或包裝規格)
+"Not enough annual leave earned: by {0} the total is {1} days, but {2} days would be booked.",已累積年假不足：截至 {0} 共 {1} 天，但預訂將達 {2} 天。
 Not finished yet,尚未完成
 Not invoiced yet.,未開發票。
 Not now,暫不
@@ -775,6 +776,7 @@ Only a manager can mark a label as checked.,只有經理可以將標籤標記為
 Only an email that is Needs review or Failed can be marked as entered by hand.,只有「需檢查」或「失敗」的電郵才可標為人手輸入。
 Only an email that is Needs review or Failed can be marked as not an order.,只有「需檢查」或「失敗」的電郵才可標為非訂單。
 Only an email without a sales order that is Needs review or Failed can be read again.,只有沒有銷售訂單、且狀態為「需檢查」或「失敗」的電郵才能重新讀取。
+Only for staff who joined before the new contract. Years of service count from this day.,只適用於在新合約前已入職的員工。年資由此日起計算。
 Only ingredients with something to do,只顯示需要處理的材料
 Only mail under this label is read. Create the label in Gmail and apply it with a filter or by hand.,"只會讀取此標籤下的郵件。請在 Gmail 建立標籤,並用篩選器或手動套用。"
 "Only problems (missed, late, failed)",只顯示問題（錯過、遲、不合格）
@@ -823,6 +825,8 @@ Ordering and receiving,訂貨與收貨
 Orders going out,今日出貨訂單
 Orders to deliver,待送貨訂單
 Origin line,產地
+Original Starting Day,最初入職日期
+Original Starting Day cannot be after the Date of Joining.,最初入職日期不可遲於入職日期。
 Our price,我們的價格
 Our price for the item when the order was made (price list or pricing rule).,建立訂單時此產品的我方價格（價目表或定價規則）。
 Out of Tolerance,超出容差

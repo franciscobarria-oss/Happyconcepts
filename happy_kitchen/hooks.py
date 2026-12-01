@@ -66,6 +66,7 @@ jinja = {
 }
 
 doc_events = {
+	"Leave Application": {"validate": "happy_kitchen.hk_operations.hr_api.leave_application_validate"},
 	"Item": {
 		"validate": [
 			"happy_kitchen.hk_operations.sku_api.item_validate",
