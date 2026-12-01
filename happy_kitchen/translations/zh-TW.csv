@@ -107,6 +107,7 @@ Batch Preparation,半成品
 Batch Preparation Stock Entries,半成品入庫紀錄
 Batch Preparations,半成品
 Batch Yield (# of units),每批份量（件數）
+Batch cost,整批成本
 Batch prep,半成品
 Batch preparation {0} x {1} from Recipe Production Log {2},半成品 {0} x {1}，來自生產紀錄 {2}
 Batch status,批次狀態
@@ -577,6 +578,7 @@ Leave blank to use the cheapest supplier on the buying price list.,留空即使�
 Leave to approve,待批假期
 Length (cm),長度 (厘米)
 Less,收起
+Line,小計
 Line ID,行編號
 Line cost,項目成本
 Line {0} not found.,找不到第 {0} 行。
@@ -668,6 +670,7 @@ New cake,新蛋糕
 New count,新盤點
 "New customer {0} made from the original sender of a forwarded email: check it, or add the outlet's name under the customer's Names in order emails.",已按轉寄電郵的原寄件人建立新客戶 {0}：請檢查，或在客戶的「訂單電郵中的名稱」加入分店名稱。
 "New draft orders made from email are confirmed at once. Orders with no value, a line with no price, or that look like a duplicate stay as drafts for a person.",由電郵建立的新草稿訂單會即時確認。沒有金額、有項目沒有價格或疑似重複的訂單會保留為草稿，由人員檢查。
+New ingredient,新材料
 New item,新貨品
 New product made,已新增產品
 No Gemini key is set in Gmail Settings,Gmail 設定中未填寫 Gemini 金鑰
