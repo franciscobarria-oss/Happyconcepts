@@ -25,11 +25,13 @@ SICK_CAP = 120
 SICK_PAY_FRACTION = 0.8  # four fifths of the average daily wages
 
 # Company annual leave for full-time staff (Francisco, 2026-12-01): 10 days a leave year, 1 April to
-# 31 March, pro rata by calendar days from the start date, in half days: a remainder over 0.25 rounds up.
+# 31 March, pro rata by calendar days from the start date, in whole days: a remainder over 0.25 rounds up.
+# Up to 5 unused days carry into the next leave year.
 # A full year is never less than the EO scale above. Leave can only be applied for up to what is earned
 # by the first day of that leave.
 FULL_TIME = "Full-time"
 COMPANY_AL_DAYS = 10
+COMPANY_AL_CARRY_MAX = 5
 LEAVE_YEAR_START_MONTH = 4
 
 MATERNITY_DAYS = 98  # 14 weeks (guide ch.6; the guide text is garbled, so inferred)
@@ -75,10 +77,10 @@ def service_start(joined: date, original: date | None = None) -> date:
 	return original if original and original < joined else joined
 
 
-def round_half_days(days: float) -> float:
-	"""Nearest half day; only a remainder over 0.25 rounds up."""
-	down = math.floor(round(days * 2, 6)) / 2
-	return down + 0.5 if round(days - down, 6) > 0.25 else down
+def round_days(days: float) -> int:
+	"""Whole days; a remainder over 0.25 rounds up."""
+	down = math.floor(round(days, 6))
+	return down + 1 if round(days - down, 6) > 0.25 else down
 
 
 def accrued_annual_leave(joined: date, on: date, original: date | None = None) -> float:
@@ -88,16 +90,17 @@ def accrued_annual_leave(joined: date, on: date, original: date | None = None) -
 	if on < start:
 		return 0
 	yearly = max(COMPANY_AL_DAYS, annual_leave_days(service_start(joined, original), last))
-	return round_half_days(yearly * ((on - start).days + 1) / ((last - first).days + 1))
+	return round_days(yearly * ((on - start).days + 1) / ((last - first).days + 1))
 
 
-def accrual_shortfall(joined: date, bookings: list[tuple[date, float]], new_from: date, original: date | None = None):
+def accrual_shortfall(joined: date, bookings: list[tuple[date, float]], new_from: date, original: date | None = None,
+                      carried: float = 0):
 	"""`bookings` = (first day, days) of all leave in one leave year, the new one included.
 	Returns (date, earned, booked) for the first date from `new_from` on where more is booked than
 	earned, else None. Later bookings are checked too, so an earlier one can't use up their days."""
 	for day in sorted({d for d, _n in bookings if d >= new_from}):
 		booked = sum(n for d, n in bookings if d <= day)
-		earned = accrued_annual_leave(joined, day, original)
+		earned = accrued_annual_leave(joined, day, original) + (carried or 0)
 		if booked > earned + 1e-6:
 			return day, earned, booked
 	return None

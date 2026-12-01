@@ -8,6 +8,7 @@ from frappe.utils import flt, get_first_day, get_last_day, getdate, nowdate
 
 from happy_kitchen.hk_operations import hr_rules as rules
 from happy_kitchen.hk_operations import staff_leave as pure
+from happy_kitchen.hk_operations.hr_api import carried_annual_leave
 from happy_kitchen.hk_operations.team import ANNUAL_LEAVE, MANAGER_ROLES
 
 SICK = "Sick Leave"
@@ -59,6 +60,7 @@ def _al_can_book(e, on, balance):
 		"from_date": ["between", list(rules.leave_year(on))]}, fields=["total_leave_days"]))
 	original = getdate(e.hk_original_start_date) if e.hk_original_start_date else None
 	earned = rules.accrued_annual_leave(getdate(e.date_of_joining), on, original)
+	earned += carried_annual_leave(e.name, on)
 	return max(0, min(flt(balance["remaining_leaves"]), earned - booked))
 
 

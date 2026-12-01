@@ -25,6 +25,12 @@ def employee_validate(doc, method=None):
 		                   doc.get("employment_type"), original))
 
 
+def carried_annual_leave(employee, on) -> float:
+	"""Days carried into the annual leave allocation that covers `on`."""
+	return frappe.db.get_value("Leave Allocation", {"employee": employee, "leave_type": ANNUAL_LEAVE, "docstatus": 1,
+	                                                "from_date": ["<=", on], "to_date": [">=", on]}, "unused_leaves") or 0
+
+
 def leave_application_validate(doc, method=None):
 	"""Full-time annual leave: no more than is earned by the first day of the leave (hooks.py)."""
 	if doc.leave_type != ANNUAL_LEAVE or doc.status in ("Rejected", "Cancelled"):
@@ -39,7 +45,8 @@ def leave_application_validate(doc, method=None):
 		"docstatus": ["<", 2], "status": ["not in", ["Rejected", "Cancelled"]],
 		"from_date": ["between", list(rules.leave_year(start))]}, fields=["from_date", "total_leave_days"])
 	bookings = [(getdate(a.from_date), a.total_leave_days) for a in others] + [(start, doc.total_leave_days)]
-	short = rules.accrual_shortfall(getdate(emp.date_of_joining), bookings, start, _original(emp))
+	short = rules.accrual_shortfall(getdate(emp.date_of_joining), bookings, start, _original(emp),
+	                                carried_annual_leave(doc.employee, start))
 	if short:
 		frappe.throw(_("Not enough annual leave earned: by {0} the total is {1} days, but {2} days would be booked.").format(
 			frappe.format(short[0], "Date"), f"{short[1]:g}", f"{short[2]:g}"))
@@ -59,7 +66,7 @@ def _continuous(e) -> bool:
 	return rules.is_continuous(e.hk_contract_type, e.hk_continuous_status)
 
 
-def _allocate(employee, leave_type, days, start, end, note):
+def _allocate(employee, leave_type, days, start, end, note, carry_forward=0):
 	if days <= 0 or not frappe.db.exists("Leave Type", leave_type):
 		return None
 	if frappe.db.exists("Leave Allocation", {"employee": employee, "leave_type": leave_type, "from_date": start,
@@ -67,7 +74,7 @@ def _allocate(employee, leave_type, days, start, end, note):
 		return None
 	doc = frappe.get_doc({"doctype": "Leave Allocation", "employee": employee, "leave_type": leave_type,
 	                      "from_date": start, "to_date": end, "new_leaves_allocated": days,
-	                      "carry_forward": 1 if leave_type == SICK else 0, "description": note})
+	                      "carry_forward": 1 if leave_type == SICK else carry_forward, "description": note})
 	doc.insert(ignore_permissions=True)
 	doc.submit()
 	return doc.name
@@ -99,7 +106,9 @@ def _annual_leave(e, joined, on):
 		note = "Employment Ordinance annual leave"
 	if _has_annual_leave(e.name, start, end):
 		return None
-	return _allocate(e.name, ANNUAL_LEAVE, days, start, end, note)
+	# company annual leave carries unused days (the Leave Type caps them at COMPANY_AL_CARRY_MAX)
+	return _allocate(e.name, ANNUAL_LEAVE, days, start, end, note,
+	                 carry_forward=1 if e.employment_type == rules.FULL_TIME else 0)
 
 
 def _sick_leave(e, joined, on):

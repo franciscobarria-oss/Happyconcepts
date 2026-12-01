@@ -41,6 +41,7 @@ INSTALL_PATCHES = [
 	"happy_kitchen.patches.holiday_list_assignments",
 	"happy_kitchen.patches.hr_original_start",
 	"happy_kitchen.patches.hr_sh_adjust",
+	"happy_kitchen.patches.hr_al_carry",
 ]
 
 
