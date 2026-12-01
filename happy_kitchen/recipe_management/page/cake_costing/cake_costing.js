@@ -27,8 +27,25 @@ function css() {
 	.hkcc-flag { background: var(--hk-warning-soft, #feebc8); border-radius: 8px; padding: 2px 8px; font-size: 12px; margin-left: 4px; }
 	.hkcc-t td { padding: 6px 0; border-bottom: 1px solid var(--border-color); } .hkcc-t td:last-child { text-align: right; }
 	.hkcc input, .hkcc select { max-width: 100%; box-sizing: border-box; min-width: 0; }
+	.hkcc-strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 10px; }
+	.hkcc-strip > div { border: 1px solid var(--border-color); border-radius: 12px; padding: 8px 10px; background: var(--card-bg); min-width: 0; }
+	.hkcc-strip .lbl { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: var(--text-muted); }
+	.hkcc-strip b { font-size: 18px; font-variant-numeric: tabular-nums; }
+	.hkcc-strip .hkcc-in { min-height: 34px; font-size: 16px; padding: 2px 8px; }
+	.hkcc-head { cursor: pointer; padding: 2px 0; } .hkcc-hr { display: flex; justify-content: space-between; gap: 8px; }
+	.hkcc-hs { font-size: 12px; color: var(--text-muted); }
+	.hkcc-row:not(.open) .hkcc-body { display: none; } .hkcc-lc2, .hkcc-th { display: none; }
+	.hkcc-nm { display: flex; gap: 6px; } .n { font-variant-numeric: tabular-nums; }
 	@media (max-width: 480px) { .hkcc-r2, .hkcc-r2[style] { grid-template-columns: 1fr 1fr !important; } .hkcc-grid { grid-template-columns: 1fr 1fr; } .hkcc-tot { font-size: 28px; } }
-	@media (min-width: 768px) { .hkcc { max-width: 860px; } .hkcc-row { padding: 10px 4px; } }
+	@media (min-width: 768px) {
+		.hkcc { max-width: 1100px; } .hkcc-row { padding: 6px 4px; margin: 0; }
+		.hkcc-head { display: none; } .hkcc-row:not(.open) .hkcc-body { display: grid; }
+		.hkcc-body, .hkcc-th { display: grid; grid-template-columns: minmax(150px, 2fr) 76px 64px 92px 76px 64px 70px 56px 90px; gap: 6px; align-items: center; }
+		.hkcc-th { font-size: 11px; text-transform: uppercase; letter-spacing: .04em; color: var(--text-muted); padding: 4px; border-bottom: 1px solid var(--border-color); }
+		.hkcc-row .hkcc-r2 { display: contents; } .hkcc-r2 label:not(:has(input)) { display: none; }
+		.hkcc-r2 .hkcc-in { min-height: 36px; font-size: 14px; } .hkcc-lc2 { display: block; text-align: right; font-weight: 600; }
+		.hkcc-calc { grid-column: 1 / -1; margin: 0; }
+	}
 	</style>`).appendTo("head");
 }
 
@@ -94,18 +111,29 @@ class CakeCosting {
 			<div><label>${__("Length (cm)")}</label><input class="hkcc-in" type="number" inputmode="decimal" data-f="length_cm" value="${d.length_cm || ""}"></div>
 			<div><label>${__("Slices")}</label><input class="hkcc-in" type="number" data-f="slices" value="${d.slices || ""}"></div></div>
 			<p class="text-muted" style="margin-top:8px">${d.volume_cm3 ? __("Volume {0} cm³", [Math.round(d.volume_cm3)]) : ""}</p></div>`;
-		if (s === 2) body = `<div class="hkcc-card"><button class="btn btn-default hkcc-big hkcc-guess" style="margin-top:0">${__("Guess from photo")}</button>
-			<div class="hkcc-lines" style="margin-top:10px">${(d.ingredients || []).map((r) => this.line(r)).join("")}</div>
+		if (s === 2) body = `${this.strip()}<div class="hkcc-card"><button class="btn btn-default hkcc-big hkcc-guess" style="margin-top:0">${__("Guess from photo")}</button>
+			<div class="hkcc-lines" style="margin-top:10px">${this.thead()}${(d.ingredients || []).map((r) => this.line(r)).join("")}</div>
 			<button class="btn btn-default hkcc-big hkcc-add">${__("Add ingredient")}</button></div>`;
 		if (s === 3) body = this.cost_html();
 		this.$b.html(`<div class="hkcc">${bar}${body}${this.nav(s > 0, s === 3 ? __("Save") : __("Next"))}</div>`);
 		this.bind();
 	}
+	thead() {
+		return `<div class="hkcc-th"><span>${__("Ingredient")}</span><span>${__("Quantity")}</span><span></span><span>${__("Bulk price")}</span><span>${__("Pack size")}</span><span>${__("Pack unit")}</span><span>${__("One piece (g)")}</span><span>${__("Assumed price")}</span><span>${__("Line")}</span></div>`;
+	}
+	strip() {
+		const d = this.d;
+		return `<div class="hkcc-strip"><div><span class="lbl">${__("Batch cost")}</span><b class="hkcc-sb">–</b></div>
+			<div><label class="lbl" for="hkcc-pw">${__("Piece weight (g)")}</label><input id="hkcc-pw" class="hkcc-in" type="number" inputmode="decimal" data-f="piece_weight_g" value="${d.piece_weight_g || ""}"></div>
+			<div><span class="lbl">${__("Cost per piece")}</span><b class="hkcc-sp">–</b></div></div>`;
+	}
 	line(r) {
 		const u = (sel, list) => list.map((x) => `<option ${x === sel ? "selected" : ""}>${x}</option>`).join("");
 		const typed = r.price_source === "Typed", pcs = r.qty_unit === "pcs";
 		return `<div class="hkcc-row ${r.assumed ? "assumed" : ""}" data-item="${esc(r.item || "")}" data-ai="${r.ai_guess ? 1 : 0}" data-typed="${typed ? 1 : 0}">
-			<div style="display:flex;gap:6px"><input class="hkcc-in" data-k="n" value="${esc(r.item_name || r.item || "")}" placeholder="${__("Ingredient")}" ${r.item ? "readonly" : ""}>
+			<div class="hkcc-head"><div class="hkcc-hr"><b class="hkcc-hn"></b><b class="hkcc-lc n"></b></div><div class="hkcc-hs"></div></div>
+			<div class="hkcc-body">
+			<div class="hkcc-nm"><input class="hkcc-in" data-k="n" value="${esc(r.item_name || r.item || "")}" placeholder="${__("Ingredient")}" ${r.item ? "readonly" : ""}>
 			<button class="btn btn-xs hkcc-del">×</button></div>
 			<div class="hkcc-r2"><div><label>${__("Quantity")}</label><input class="hkcc-in" data-k="q" type="number" inputmode="decimal" value="${r.qty_g || ""}"></div>
 			<div><label>&nbsp;</label><select class="hkcc-in" data-k="qu">${u(r.qty_unit || "g", ["g", "pcs"])}</select></div>
@@ -114,20 +142,32 @@ class CakeCosting {
 			<div class="hkcc-r2" style="grid-template-columns:1fr 1fr 1fr">
 			<div><label>${__("Pack unit")}</label><select class="hkcc-in hkcc-p" data-k="pu">${u(r.pack_unit || "kg", ["g", "kg", "lb", "oz", "ml", "L", "pcs"])}</select></div>
 			<div>${pcs ? `<label>${__("One piece (g)")}</label><input class="hkcc-in" data-k="pg" type="number" inputmode="decimal" value="${r.piece_g || ""}">` : `<input type="hidden" data-k="pg" value="0">`}</div>
-			<div><label><input type="checkbox" data-k="as" ${r.assumed ? "checked" : ""}> ${__("Assumed price")}</label></div></div>
-			<div class="hkcc-calc"><span>${typed ? __("Typed price") : r.item ? __("ERP buying price") : ""}${r.ai_guess ? ` <span class="hkcc-flag">${__("guess")}</span>` : ""}${r.price_note ? ` <span class="hkcc-flag">${__(r.price_note)}</span>` : ""}</span><span class="hkcc-live"></span></div></div>`;
+			<div><label><input type="checkbox" data-k="as" ${r.assumed ? "checked" : ""}> ${__("Assumed price")}</label></div><div class="hkcc-lc2 n"></div></div>
+			<div class="hkcc-calc"><span>${typed ? __("Typed price") : r.item ? __("ERP buying price") : ""}${r.ai_guess ? ` <span class="hkcc-flag">${__("guess")}</span>` : ""}${r.price_note ? ` <span class="hkcc-flag">${__(r.price_note)}</span>` : ""}</span><span class="hkcc-live"></span></div></div></div>`;
 	}
 	live() {
 		const UNITS = { g: 1, kg: 1000, lb: 453.592, oz: 28.3495, ml: 1, L: 1000, pcs: 0 };
+		let total = 0, weight = 0;
 		this.$b.find(".hkcc-row").each((i, el) => {
 			const $e = $(el), x = (k) => $e.find(`[data-k="${k}"]`);
 			const bp = Number(x("bp").val()) || 0, ps = Number(x("ps").val()) || 0, pu = x("pu").val(), q = Number(x("q").val()) || 0;
+			const qu = x("qu").val(), pg = Number(x("pg").val()) || 0;
 			const base = pu === "pcs" ? ps : ps * UNITS[pu];
-			let t = "";
-			if ((x("qu").val() === "pcs") !== (pu === "pcs")) t = __("Units differ (pcs vs weight)");
-			else if (bp && base) { const c = bp / base; t = `${c.toFixed(4)}${pu === "pcs" ? "/pc" : "/g"} · ${cur(c * q)}`; }
+			let t = "", line = null;
+			if ((qu === "pcs") !== (pu === "pcs")) t = __("Units differ (pcs vs weight)");
+			else if (bp && base) { const c = bp / base; line = c * q; t = `${c.toFixed(4)}${pu === "pcs" ? "/pc" : "/g"} · ${cur(line)}`; }
+			if (line !== null) { total += line; weight += qu === "pcs" ? q * pg : q; }
 			$e.find(".hkcc-live").text(t);
+			$e.find(".hkcc-hn").text(x("n").val() || __("New ingredient"));
+			$e.find(".hkcc-lc, .hkcc-lc2").text(line === null ? "?" : cur(line));
+			$e.find(".hkcc-hs").text(`${q || 0} ${qu}${bp ? ` × ${bp} / ${ps || "?"} ${pu}` : ""}${x("as").is(":checked") ? " · " + __("assumed price") : ""}`);
+			$e.toggleClass("assumed", x("as").is(":checked"));
 		});
+		const d = this.d, all = total + (Number(d.labour_cost) || 0) + (Number(d.packaging_cost) || 0);
+		const pw = Number(this.$b.find('[data-f="piece_weight_g"]').val()) || 0;
+		const n = pw && weight ? weight / pw : Number(d.slices) || 0;
+		this.$b.find(".hkcc-sb").text(cur(all));
+		this.$b.find(".hkcc-sp").text(n ? cur(all / n) : "–");
 	}
 	cost_html() {
 		const d = this.d;
@@ -158,10 +198,12 @@ class CakeCosting {
 			new frappe.ui.FileUploader({ doctype: "Cake Costing", docname: this.d.name, folder: "Home", restrictions: { allowed_file_types: ["image/*"] }, make_attachments_public: 0,
 				on_success: async (f) => { await frappe.xcall(API + "set_photo", { name: this.d.name, file_url: f.file_url }); this.d.photo = f.file_url; this.draw(); } });
 		});
-		$b.find(".hkcc-add").on("click", () => { this.collect(); this.d.ingredients.push({}); this.draw(); });
+		$b.find(".hkcc-add").on("click", () => { this.collect(); this.d.ingredients.push({}); this.draw(); $b.find(".hkcc-row").last().addClass("open").find('[data-k="n"]').trigger("focus"); });
 		$b.find(".hkcc-p").on("input change", (e) => $(e.currentTarget).closest(".hkcc-row").data("typed", 1));
 		$b.find(".hkcc-row input, .hkcc-row select").on("input change", () => this.live());
 		$b.find('.hkcc-row [data-k="qu"]').on("change", () => { this.collect(); this.draw(); });
+		$b.find(".hkcc-head").on("click", (e) => $(e.currentTarget).closest(".hkcc-row").toggleClass("open"));
+		$b.find('[data-f="piece_weight_g"]').on("input", () => this.live());
 		this.live();
 		$b.find(".hkcc-del").on("click", (e) => { $(e.currentTarget).closest(".hkcc-row").remove(); this.collect(); });
 		$b.find(".hkcc-guess").on("click", async () => {
