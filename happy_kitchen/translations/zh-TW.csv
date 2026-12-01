@@ -70,6 +70,7 @@ Ambient,常溫
 Amount (HK$),金額（港元）
 Amount / Batch,每批金額
 An approved stock take is locked.,已批准的盤點已鎖定。
+"Annual leave built up to {0} is {1} days; {2} are already applied for, so {3} more cannot be added.",截至 {0} 累積的年假為 {1} 天；已申請 {2} 天，不能再加 {3} 天。
 Another photo,另一張相片
 Answer,答案
 Answer and sign this checklist on the Kitchen Checks screen with your PIN.,請在廚房檢查畫面回答並用你的密碼簽署此檢查表。
@@ -775,6 +776,7 @@ Only a manager can mark a label as checked.,只有經理可以將標籤標記為
 Only an email that is Needs review or Failed can be marked as entered by hand.,只有「需檢查」或「失敗」的電郵才可標為人手輸入。
 Only an email that is Needs review or Failed can be marked as not an order.,只有「需檢查」或「失敗」的電郵才可標為非訂單。
 Only an email without a sales order that is Needs review or Failed can be read again.,只有沒有銷售訂單、且狀態為「需檢查」或「失敗」的電郵才能重新讀取。
+Only if the person worked here before the new contract. Years of service count from this date.,僅適用於簽訂新合約前已在此工作的員工。服務年資由此日期起計。
 Only ingredients with something to do,只顯示需要處理的材料
 Only mail under this label is read. Create the label in Gmail and apply it with a filter or by hand.,"只會讀取此標籤下的郵件。請在 Gmail 建立標籤,並用篩選器或手動套用。"
 "Only problems (missed, late, failed)",只顯示問題（錯過、遲、不合格）
@@ -823,6 +825,7 @@ Ordering and receiving,訂貨與收貨
 Orders going out,今日出貨訂單
 Orders to deliver,待送貨訂單
 Origin line,產地
+Original Start Date,原入職日期
 Our price,我們的價格
 Our price for the item when the order was made (price list or pricing rule).,建立訂單時此產品的我方價格（價目表或定價規則）。
 Out of Tolerance,超出容差

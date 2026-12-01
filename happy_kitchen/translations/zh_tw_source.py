@@ -7,6 +7,9 @@
 # to list the strings that still need a translation here.
 
 ZH_TW = {
+	"Original Start Date": "原入職日期",
+	"Only if the person worked here before the new contract. Years of service count from this date.": "僅適用於簽訂新合約前已在此工作的員工。服務年資由此日期起計。",
+	"Annual leave built up to {0} is {1} days; {2} are already applied for, so {3} more cannot be added.": "截至 {0} 累積的年假為 {1} 天；已申請 {2} 天，不能再加 {3} 天。",
 	"Accounting": "會計",
 	"Active recipes": "使用中的食譜",
 	"Books": "賬簿",

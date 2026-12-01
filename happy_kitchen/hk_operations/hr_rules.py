@@ -64,15 +64,25 @@ def leave_year(on: date) -> tuple[date, date]:
 	return date(y, 4, 1), date(y + 1, 3, 31)
 
 
-def policy_annual_leave(joined: date, on: date) -> tuple[date, date, float]:
-	"""(from, to, days) of the annual leave for the leave year containing `on`: 10 days, pro rata by
-	calendar days from the start date (two decimals, no rounding), never below the legal scale."""
+def round_half_day(x: float) -> float:
+	"""To the half day: a part over 0.25 of a half day-step rounds up (3.25 -> 3, 3.26 -> 3.5, 3.76 -> 4)."""
+	base = int(x * 2) / 2
+	return base + 0.5 if x - base > 0.25 else base
+
+
+def policy_annual_leave(joined: date, on: date, service_start: date | None = None,
+                        leave_on: date | None = None) -> tuple[date, date, float]:
+	"""(from, to, days) for the leave year containing `on`. Days = 10 x calendar days from the start
+	(or 1 April) up to `leave_on` (default: the year end, i.e. the full-year allocation) / 365, rounded to the
+	half day, never below the legal scale counted from `service_start` (original start date, else `joined`)."""
 	ys, ye = leave_year(on)
 	start = max(joined, ys)
 	total = (ye - ys).days + 1
-	days = round(POLICY_AL_DAYS * ((ye - start).days + 1) / total, 2)
-	legal = annual_leave_days(joined, ye) if full_years(joined, ye) >= 1 else 0
-	return start, ye, max(days, legal) if start == ys else days
+	end_day = min(leave_on - timedelta(days=1), ye) if leave_on else ye
+	days = round_half_day(POLICY_AL_DAYS * max(0, (end_day - start).days + 1) / total)
+	svc = service_start or joined
+	legal = annual_leave_days(svc, ye) if full_years(svc, ye) >= 1 else 0
+	return start, ye, max(days, legal)
 
 
 def sick_days_per_month(joined: date, on: date) -> int:

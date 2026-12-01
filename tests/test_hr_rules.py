@@ -82,7 +82,18 @@ def test_company_leave_year_and_pro_rata():
 	assert h.leave_year(D(2026, 12, 1)) == (D(2026, 4, 1), D(2027, 3, 31))
 	assert h.leave_year(D(2027, 4, 1)) == (D(2027, 4, 1), D(2028, 3, 31))
 	assert h.policy_annual_leave(D(2026, 4, 1), D(2026, 12, 1)) == (D(2026, 4, 1), D(2027, 3, 31), 10)
-	assert h.policy_annual_leave(D(2026, 9, 7), D(2026, 12, 1))[2] == 5.64
-	assert h.policy_annual_leave(D(2026, 11, 10), D(2026, 12, 1))[2] == 3.89
-	assert h.policy_annual_leave(D(2026, 12, 1), D(2026, 12, 1))[2] == 3.32
+	assert h.policy_annual_leave(D(2026, 9, 7), D(2026, 12, 1))[2] == 5.5
+	assert h.policy_annual_leave(D(2026, 11, 1), D(2026, 12, 1))[2] == 4
+	assert h.policy_annual_leave(D(2026, 11, 10), D(2026, 12, 1))[2] == 4
+	assert h.policy_annual_leave(D(2026, 12, 1), D(2026, 12, 1))[2] == 3.5
 	assert h.policy_annual_leave(D(2010, 1, 1), D(2026, 12, 1))[2] == 14
+
+
+def test_round_half_day():
+	assert [h.round_half_day(x) for x in (3.25, 3.26, 3.75, 3.76)] == [3, 3.5, 3.5, 4]
+
+
+def test_cap_to_leave_date_and_original_start():
+	assert h.policy_annual_leave(D(2026, 4, 1), D(2027, 2, 1), leave_on=D(2027, 2, 1))[2] == 8.5
+	# joined before the takeover: new contract 1/4/2026, original start 2018 -> legal scale 13 days
+	assert h.policy_annual_leave(D(2026, 4, 1), D(2026, 12, 1), D(2018, 5, 1))[2] == 13

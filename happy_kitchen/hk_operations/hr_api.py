@@ -15,6 +15,9 @@ def employee_validate(doc, method=None):
 	"""Worked-out fields on the Employee card."""
 	joined = getdate(doc.date_of_joining) if doc.date_of_joining else None
 	doc.hk_mpf_enrol_due = rules.mpf_enrol_due(joined)
+	if doc.get("hk_original_start_date"):
+		# service counts from the original start date (staff who joined before the takeover)
+		joined = min(joined, getdate(doc.hk_original_start_date)) if joined else getdate(doc.hk_original_start_date)
 	if not doc.get("hk_contract_type") and (doc.get("hk_monthly_base") or doc.get("hk_hourly_rate")):
 		doc.hk_contract_type = rules.MONTHLY if doc.get("hk_monthly_base") else rules.HOURLY
 	doc.hk_entitlements = "\n".join(
@@ -23,7 +26,7 @@ def employee_validate(doc, method=None):
 
 def _staff():
 	return frappe.get_all("Employee", filters={"status": "Active"},
-	                      fields=["name", "date_of_joining", "employment_type", "hk_contract_type", "hk_continuous_status", "company"])
+	                      fields=["name", "date_of_joining", "employment_type", "hk_original_start_date", "hk_contract_type", "hk_continuous_status", "company"])
 
 
 def _continuous(e) -> bool:
@@ -56,11 +59,12 @@ def allocate_leave(on=None) -> list[str]:
 	for e in _staff():
 		if not e.date_of_joining or not _continuous(e):
 			continue
-		joined = getdate(e.date_of_joining)
+		contract_start = getdate(e.date_of_joining)
+		joined = min(contract_start, getdate(e.hk_original_start_date)) if e.hk_original_start_date else contract_start
 		try:
 			if e.employment_type == rules.FULL_TIME:
-				if joined <= on:
-					start, end, days = rules.policy_annual_leave(joined, on)
+				if contract_start <= on:
+					start, end, days = rules.policy_annual_leave(contract_start, on, joined)
 					n = _allocate(e.name, ANNUAL_LEAVE, days, start, end, "Company annual leave (1 Apr - 31 Mar)")
 					if n:
 						made.append(n)
@@ -126,3 +130,26 @@ def waiting_lines() -> list[dict]:
 			out.append({"label": f"{_(r['label'])}: {r['name']}", "detail": f"{r['due']} ({when})",
 			            "route": f"Form/Employee/{r['employee']}", "tone": "warning" if r["days"] <= 7 else "info"})
 	return out
+
+
+def validate_leave_application(doc, method=None):
+	"""Full-time staff can only apply for annual leave up to what has built up to the first day of the leave
+	(10 days a year, to the half day), counting AL already applied for in the same leave year."""
+	if doc.leave_type != ANNUAL_LEAVE or doc.get("status") in ("Rejected", "Cancelled"):
+		return
+	emp = frappe.db.get_value("Employee", doc.employee, ["employment_type", "date_of_joining", "hk_original_start_date"], as_dict=True)
+	if not emp or emp.employment_type != rules.FULL_TIME or not emp.date_of_joining:
+		return
+	first = getdate(doc.from_date)
+	contract_start = getdate(emp.date_of_joining)
+	service = min(contract_start, getdate(emp.hk_original_start_date)) if emp.hk_original_start_date else contract_start
+	ys, ye = rules.leave_year(first)
+	_, _, cap = rules.policy_annual_leave(contract_start, first, service, leave_on=first)
+	used = frappe.db.sql(
+		"""select coalesce(sum(total_leave_days), 0) from `tabLeave Application`
+		where employee=%s and leave_type=%s and docstatus < 2 and status not in ('Rejected', 'Cancelled')
+		and name != %s and from_date between %s and %s""",
+		(doc.employee, ANNUAL_LEAVE, doc.name or "", ys, ye))[0][0]
+	if used + (doc.total_leave_days or 0) > cap:
+		frappe.throw(_("Annual leave built up to {0} is {1} days; {2} are already applied for, so {3} more cannot be added.")
+		             .format(first, cap, used, doc.total_leave_days))
