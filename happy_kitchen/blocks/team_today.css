@@ -1,16 +1,16 @@
 /* HR Today (design of 2026-12-01). A block has its own shadow root, so the tokens of
    public/css/hr_design.css are repeated here. */
-.hk-team { --hr-bg: #f6f5f1; --hr-card: #fff; --hr-line: #e9e7e2; --hr-ink: #22304a; --hr-muted: #6f7785; --hr-accent: #a5321f; --hr-tint: #f9ece7; --hr-soft: #f7f8f9; background: var(--hr-bg); color: var(--hr-ink); font-size: 14px; padding: 20px; border-radius: 8px; }
+.hk-team { --hr-bg: #f6f5f2; --hr-card: #fff; --hr-line: #e5e6e8; --hr-ink: #203047; --hr-muted: #657080; --hr-accent: #a43422; --hr-tint: #f8ece6; --hr-soft: #f7f8f9; background: var(--hr-bg); color: var(--hr-ink); font-family: Inter, InterVariable, sans-serif; font-size: 14px; padding: 24px; border-radius: 14px; }
 .hk-team p { margin: 0; }
 .hk-team .head { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 12px; margin-bottom: 16px; }
 .hk-team .eyebrow { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--hr-muted); }
-.hk-team h3 { font-size: 24px; font-weight: 700; margin: 2px 0; color: var(--hr-ink); }
+.hk-team h3 { font-size: 30px; font-weight: 600; line-height: 1.45; margin: 2px 0; color: var(--hr-ink); }
 .hk-team h4 { font-size: 15px; font-weight: 700; margin: 0 0 10px; color: var(--hr-ink); }
-.hk-team .primary { background: var(--hr-accent); color: #fff; border: 0; border-radius: 6px; padding: 9px 16px; min-height: 40px; font-weight: 600; }
-.hk-team .card { background: var(--hr-card); border: 1px solid var(--hr-line); border-radius: 8px; padding: 16px; }
+.hk-team .primary { background: var(--hr-accent); color: #fff; border: 0; border-radius: 8px; padding: 12px 16px; min-height: 43px; font-size: 13px; font-weight: 600; }
+.hk-team .card { background: var(--hr-card); border: 1px solid var(--hr-line); border-radius: 14px; padding: 24px; }
 .hk-team .metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
 .hk-team .l, .hk-team .s, .hk-team small { color: var(--hr-muted); font-size: 12px; }
-.hk-team .v { font-size: 26px; font-weight: 700; margin: 6px 0; }
+.hk-team .v { font-size: 32px; font-weight: 600; margin: 6px 0; }
 .hk-team .v span { color: var(--hr-ink); }
 .hk-team .warn { color: var(--hr-accent); }
 .hk-team .panels { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 16px; margin-top: 16px; align-items: start; }

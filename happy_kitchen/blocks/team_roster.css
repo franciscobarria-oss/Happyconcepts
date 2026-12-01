@@ -48,7 +48,7 @@
 .hk-roster.tablet .dbtn b { font-size: 22px; }
 
 /* HR redesign colours (design of 2026-12-01) */
-.hk-roster { --hr-bg: #f6f5f1; --hr-card: #fff; --hr-line: #e9e7e2; --hr-ink: #22304a; --hr-muted: #6f7785; --hr-accent: #a5321f; --hr-tint: #f9ece7; --hr-soft: #f7f8f9; background: var(--hr-card); color: var(--hr-ink); border: 1px solid var(--hr-line); border-radius: 8px; padding: 16px; scroll-margin-top: 70px; }
+.hk-roster { --hr-bg: #f6f5f2; --hr-card: #fff; --hr-line: #e5e6e8; --hr-ink: #203047; --hr-muted: #657080; --hr-accent: #a43422; --hr-tint: #f8ece6; --hr-soft: #f7f8f9; background: var(--hr-card); color: var(--hr-ink); border: 1px solid var(--hr-line); border-radius: 14px; padding: 24px; scroll-margin-top: 70px; font-family: Inter, InterVariable, sans-serif; }
 .hk-roster h4 { color: var(--hr-ink); font-weight: 700; }
 .hk-roster .btn-primary { background: var(--hr-accent); border-color: var(--hr-accent); color: #fff; }
 .hk-roster .dh.today, .hk-roster .dbtn.today small { color: var(--hr-accent); }
