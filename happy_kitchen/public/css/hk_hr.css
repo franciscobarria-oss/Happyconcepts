@@ -9,8 +9,7 @@ html.hk-theme body:is(
 	[data-route^="List/Leave"], [data-route^="Form/Leave"],
 	[data-route^="List/Attendance"], [data-route^="Form/Attendance"],
 	[data-route^="List/Overtime"], [data-route^="Form/Overtime"],
-	[data-route^="List/Holiday"], [data-route^="Form/Holiday"],
-	[data-route^="staff-leave"]
+	[data-route^="List/Holiday"], [data-route^="Form/Holiday"]
 ) {
 	--hr-ink: #203047;
 	--hr-muted: #657080;
@@ -32,8 +31,7 @@ html.hk-theme body:is(
 
 /* ---------- page header: small caps kicker, big title, red primary button ---------- */
 html.hk-theme body:is([data-route^="List/Employee"], [data-route^="Form/Employee"], [data-route^="List/Leave"],
-	[data-route^="Form/Leave"], [data-route^="List/Attendance"], [data-route^="List/Overtime"],
-	[data-route^="staff-leave"]) {
+	[data-route^="Form/Leave"], [data-route^="List/Attendance"], [data-route^="List/Overtime"]) {
 	.page-head { background: var(--hr-page); border-bottom: 0; }
 	.page-title .title-text { font-size: 28px; font-weight: 600; letter-spacing: -0.01em; color: var(--hr-ink); }
 	.page-title .indicator-pill { border-radius: var(--hr-radius-xs); font-size: 12px; font-weight: 500; }
@@ -73,7 +71,7 @@ html.hk-theme body:is([data-route^="List/Employee"], [data-route^="List/Leave"],
 
 /* status pills: green for good states, red tint for waiting / problems, grey otherwise */
 html.hk-theme body:is([data-route^="List/Employee"], [data-route^="Form/Employee"], [data-route^="List/Leave"],
-	[data-route^="Form/Leave"], [data-route^="List/Attendance"], [data-route^="staff-leave"]) {
+	[data-route^="Form/Leave"], [data-route^="List/Attendance"]) {
 	.indicator-pill, .list-row .indicator-pill { border-radius: var(--hr-radius-xs); font-weight: 500; font-size: 12px; padding: 4px 10px; }
 	.indicator-pill.green, .indicator-pill.blue.green { background: var(--hr-good-soft); color: var(--hr-good); }
 	.indicator-pill.red, .indicator-pill.orange, .indicator-pill.yellow { background: var(--hr-accent-soft); color: var(--hr-accent); }
@@ -100,28 +98,11 @@ html.hk-theme body:is([data-route^="Form/Employee"], [data-route^="Form/Leave"],
 	.form-sidebar { border: 0; }
 }
 
-/* ---------- Staff Leave page (balances table) ---------- */
-html.hk-theme body[data-route^="staff-leave"] .hk-staff-leave {
-	background: var(--hr-card); border: 1px solid var(--hr-line); border-radius: var(--hr-radius); padding: 20px 24px !important;
-}
-html.hk-theme body[data-route^="staff-leave"] .hk-staff-leave table { border: 0; font-size: 13px; }
-html.hk-theme body[data-route^="staff-leave"] .hk-staff-leave thead th {
-	background: var(--hr-soft); border: 0; color: var(--hr-muted); font-size: 11px; font-weight: 600; letter-spacing: 0.02em; padding: 12px 10px;
-}
-html.hk-theme body[data-route^="staff-leave"] .hk-staff-leave td { border: 0; border-bottom: 1px solid var(--hr-line); padding: 14px 10px; vertical-align: middle; }
-html.hk-theme body[data-route^="staff-leave"] .hk-staff-leave tbody tr:last-child td { border-bottom: 0; }
-html.hk-theme body[data-route^="staff-leave"] .hk-staff-leave tbody tr:hover td { background: var(--hr-soft); }
-html.hk-theme body[data-route^="staff-leave"] .hk-staff-leave td a { color: var(--hr-ink); font-weight: 600; }
-html.hk-theme body[data-route^="staff-leave"] .hk-staff-leave .hk-edit {
-	background: var(--hr-card); border: 1px solid var(--hr-line); border-radius: var(--hr-radius-xs); color: var(--hr-ink); font-weight: 600; min-width: 44px;
-}
-html.hk-theme body[data-route^="staff-leave"] .hk-staff-leave .hk-edit:hover { border-color: var(--hr-accent); color: var(--hr-accent); }
-
 /* ---------- tablet: tighter gutters, tap-sized controls ---------- */
 @media (max-width: 1024px) {
 	html.hk-theme body:is([data-route^="List/Employee"], [data-route^="List/Leave"], [data-route^="Form/Employee"],
-		[data-route^="Form/Leave"], [data-route^="staff-leave"]) {
-		.layout-main-section, .form-layout .form-section, .hk-staff-leave { padding: 14px 16px !important; }
+		[data-route^="Form/Leave"]) {
+		.layout-main-section, .form-layout .form-section { padding: 14px 16px !important; }
 		.page-title .title-text { font-size: 24px; }
 		.btn { min-height: 40px; }
 		.list-row-container .list-row { min-height: 56px; }
