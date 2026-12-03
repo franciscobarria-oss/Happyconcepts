@@ -1,0 +1,291 @@
+{
+ "actions": [],
+ "creation": "2026-12-03 12:00:00.000000",
+ "modified": "2026-12-03 12:00:00.000000",
+ "modified_by": "Administrator",
+ "owner": "Administrator",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "module": "HK Operations",
+ "name": "Sample Request",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "links": [],
+ "description": "A customer or prospect asking for samples: stages, products, packing, cost and whether it led to an order.",
+ "title_field": "customer_name",
+ "search_fields": "customer_name,prospect_name,status",
+ "track_changes": 1,
+ "field_order": [
+  "naming_series",
+  "status",
+  "requested_on",
+  "internal_only",
+  "col_who",
+  "customer",
+  "customer_name",
+  "prospect_name",
+  "contact",
+  "sec_brief",
+  "brief",
+  "sec_dates",
+  "make_on",
+  "sample_date",
+  "sent_on",
+  "col_dates",
+  "launch_date",
+  "follow_up_on",
+  "pricing_note",
+  "price_quoted",
+  "sec_items",
+  "items",
+  "total_cost",
+  "sec_after",
+  "feedback",
+  "rating",
+  "col_after",
+  "converted_sales_order",
+  "first_order_value",
+  "sent_by",
+  "remarks"
+ ],
+ "fields": [
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Series",
+   "options": "SMP-.YYYY.-.#####",
+   "default": "SMP-.YYYY.-.#####",
+   "hidden": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Requested\nConfirmed\nMade internally\nSent\nFeedback received\nConverted\nDeclined\nResend",
+   "default": "Requested",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "requested_on",
+   "fieldtype": "Date",
+   "label": "Date requested",
+   "default": "Today",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "internal_only",
+   "fieldtype": "Check",
+   "label": "Internal only (not sent)",
+   "description": "Made for the team to check. Not sent to the customer."
+  },
+  {
+   "fieldname": "col_who",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "customer",
+   "fieldtype": "Link",
+   "label": "Customer",
+   "options": "Customer",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "customer_name",
+   "fieldtype": "Data",
+   "label": "Customer name",
+   "read_only": 1,
+   "fetch_from": "customer.customer_name"
+  },
+  {
+   "fieldname": "prospect_name",
+   "fieldtype": "Data",
+   "label": "Prospect",
+   "description": "Type the name of someone who is not a customer yet."
+  },
+  {
+   "fieldname": "contact",
+   "fieldtype": "Data",
+   "label": "Contact person"
+  },
+  {
+   "fieldname": "sec_brief",
+   "fieldtype": "Section Break",
+   "label": "Brief"
+  },
+  {
+   "fieldname": "brief",
+   "fieldtype": "Text",
+   "label": "What they asked for",
+   "description": "Copy the request here: sizes, recipe to use, packing, anything the kitchen must know."
+  },
+  {
+   "fieldname": "sec_dates",
+   "fieldtype": "Section Break",
+   "label": "Dates and price"
+  },
+  {
+   "fieldname": "make_on",
+   "fieldtype": "Date",
+   "label": "Make on (1st round internal)"
+  },
+  {
+   "fieldname": "sample_date",
+   "fieldtype": "Date",
+   "label": "Samples date (goes out)",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "sent_on",
+   "fieldtype": "Date",
+   "label": "Sent on",
+   "read_only": 1
+  },
+  {
+   "fieldname": "col_dates",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "launch_date",
+   "fieldtype": "Date",
+   "label": "Launch date"
+  },
+  {
+   "fieldname": "follow_up_on",
+   "fieldtype": "Date",
+   "label": "Follow up on"
+  },
+  {
+   "fieldname": "pricing_note",
+   "fieldtype": "Data",
+   "label": "Pricing note",
+   "description": "For example: $10 big piece, $10 small piece."
+  },
+  {
+   "fieldname": "price_quoted",
+   "fieldtype": "Currency",
+   "label": "Price quoted"
+  },
+  {
+   "fieldname": "sec_items",
+   "fieldtype": "Section Break",
+   "label": "Products"
+  },
+  {
+   "fieldname": "items",
+   "fieldtype": "Table",
+   "label": "Products",
+   "options": "Sample Request Item"
+  },
+  {
+   "fieldname": "total_cost",
+   "fieldtype": "Currency",
+   "label": "Product cost",
+   "read_only": 1,
+   "description": "Product cost only. Packaging is not counted."
+  },
+  {
+   "fieldname": "sec_after",
+   "fieldtype": "Section Break",
+   "label": "Feedback and result"
+  },
+  {
+   "fieldname": "feedback",
+   "fieldtype": "Small Text",
+   "label": "Feedback"
+  },
+  {
+   "fieldname": "rating",
+   "fieldtype": "Int",
+   "label": "Rating (1-5)"
+  },
+  {
+   "fieldname": "col_after",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "converted_sales_order",
+   "fieldtype": "Link",
+   "label": "First order after the sample",
+   "options": "Sales Order",
+   "read_only": 1
+  },
+  {
+   "fieldname": "first_order_value",
+   "fieldtype": "Currency",
+   "label": "First order value",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sent_by",
+   "fieldtype": "Link",
+   "label": "Entered by",
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "remarks",
+   "fieldtype": "Small Text",
+   "label": "Remarks"
+  }
+ ],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  },
+  {
+   "role": "Sales Manager",
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  },
+  {
+   "role": "Stock Manager",
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  },
+  {
+   "role": "Sales User",
+   "read": 1,
+   "report": 1,
+   "print": 1
+  },
+  {
+   "role": "Stock User",
+   "read": 1,
+   "report": 1,
+   "print": 1
+  },
+  {
+   "role": "Kitchen Tablet",
+   "read": 1,
+   "report": 1,
+   "print": 1
+  }
+ ]
+}
