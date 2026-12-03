@@ -58,3 +58,5 @@
 .hk-roster .cell.pm { background: var(--hr-ink); border-color: var(--hr-ink); color: #fff; font-weight: 600; }
 .hk-roster .cell.lv { background: var(--hr-soft); color: var(--hr-muted); }
 .hk-roster .dbtn.on { background: var(--hr-tint); border-color: var(--hr-accent); }
+.hk-roster .dept { border: 1px solid var(--hr-line); border-radius: 6px; padding: 4px 8px; background: var(--hr-card); color: var(--hr-ink); font-size: 12px; max-width: 180px; }
+.hk-roster .noshift { background: var(--hr-tint); color: var(--hr-accent); border-radius: 6px; padding: 10px 12px; margin: 8px 0; font-weight: 600; font-size: 12px; }

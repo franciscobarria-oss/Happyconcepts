@@ -8,8 +8,7 @@ from happy_kitchen.setup.block_files import needs_update, read_block
 
 BLOCKS = {
 	# "Block Name": "file_stem",  (files: blocks/file_stem.html / .js / .css)
-	"HK Team Today": "team_today",
-	"HK Team Roster": "team_roster",
+	"HK Team Today": ("team_today", "team_roster"),  # one block: roster beside the approvals and costs
 	"HK Clock In": "clock_in",
 	"HK Today": "today",
 	"HK Sales": "sales",

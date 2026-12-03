@@ -1,4 +1,4 @@
-/* HR Today (design of 2026-12-01). A block has its own shadow root, so the tokens of
+/* HR Today (design of 2026-12-01), one block with the roster. A block has its own shadow root, so the tokens of
    public/css/hr_design.css are repeated here. */
 .hk-team { --hr-bg: #f6f5f2; --hr-card: #fff; --hr-line: #e5e6e8; --hr-ink: #203047; --hr-muted: #657080; --hr-accent: #a43422; --hr-tint: #f8ece6; --hr-soft: #f7f8f9; background: var(--hr-bg); color: var(--hr-ink); font-family: Inter, InterVariable, sans-serif; font-size: 14px; padding: 24px; border-radius: 14px; }
 .hk-team p { margin: 0; }
@@ -13,7 +13,6 @@
 .hk-team .v { font-size: 32px; font-weight: 600; margin: 6px 0; }
 .hk-team .v span { color: var(--hr-ink); }
 .hk-team .warn { color: var(--hr-accent); }
-.hk-team .panels { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 16px; margin-top: 16px; align-items: start; }
 .hk-team .more { display: inline-block; margin-top: 10px; color: var(--hr-accent); font-weight: 600; font-size: 13px; }
 .hk-team .line { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 8px 0; }
 .hk-team .line small { display: block; }
@@ -22,5 +21,17 @@
 .hk-team .av { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 600; background: var(--hr-soft); }
 .hk-team .av.warn { background: var(--hr-tint); }
 .hk-team .small { border: 1px solid var(--hr-line); background: var(--hr-card); color: var(--hr-ink); border-radius: 6px; padding: 5px 12px; min-height: 34px; font-size: 12px; font-weight: 600; }
-@media (max-width: 1199px) { .hk-team .panels { grid-template-columns: 1fr; } }
 @media (max-width: 767px) { .hk-team { padding: 12px; } .hk-team .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } }
+.hk-wrap { container-type: inline-size; }
+.hk-main { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; margin-top: 16px; align-items: start; }
+.hk-team.side { display: grid; gap: 16px; padding: 0; background: transparent; }
+.hk-team.after { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; padding: 0; background: transparent; }
+.hk-team.after .more { margin-right: 16px; }
+.hk-team .textlink { background: none; border: 0; padding: 0; margin-top: 10px; color: var(--hr-accent); font-weight: 600; font-size: 13px; cursor: pointer; }
+/* laptop: roster on the left, approvals and costs on the right (by the block's own width) */
+@container (min-width: 820px) {
+	.hk-main { grid-template-columns: minmax(0, 1fr) 260px; }
+	.hk-roster:not(.tablet) { padding: 16px; }
+	.hk-roster:not(.tablet) .grid { grid-template-columns: minmax(86px, 1.5fr) repeat(7, minmax(40px, 1fr)) 28px 46px; gap: 3px; }
+}
+@container (max-width: 560px) { .hk-team.after { grid-template-columns: 1fr; } }

@@ -1,4 +1,4 @@
-// Custom HTML Block "HK Team Roster" — weekly roster grid. Tap a cell to cycle Off → Early → Late → Off.
+// Second script of the block "HK Team Today" — weekly roster grid. Tap a cell to cycle Off → Early → Late → Off.
 // Each cell is one submitted Shift Assignment (start_date = end_date = that day), made on the server
 // by hk_operations/team_api.roster_cycle.
 (async () => {
@@ -21,6 +21,8 @@
 	let day = today;
 	let state = { emps: [], cells: {}, leave: {} };
 	let busy = false;
+	let dept = "";
+	const shown = () => state.emps.filter((e) => !dept || e.department === dept);
 
 	const key = (emp, date) => `${emp}|${date}`;
 
@@ -60,7 +62,7 @@
 		$(".daybar").innerHTML = dates.map((d, i) =>
 			`<button class="dbtn ${d === day ? "on" : ""} ${d === today ? "today" : ""}" data-day="${d}"><small>${DAYS[i]}</small><b>${frappe.datetime.str_to_obj(d).getDate()}</b></button>`).join("");
 		const esc = frappe.utils.escape_html;
-		$(".dayrows").innerHTML = state.emps.map((e) => {
+		$(".dayrows").innerHTML = shown().map((e) => {
 			const k = key(e.name, day);
 			const nm = `<span class="nm">${esc(e.hk_short_name || e.employee_name)}</span>`;
 			if (state.leave[k]) return `<div class="drow">${nm}<span class="cell lv">Time off</span></div>`;
@@ -77,7 +79,19 @@
 		root_element.querySelectorAll(".view-switch [data-view]").forEach((b) => b.classList.toggle("btn-primary", b.dataset.view === view));
 	}
 
+	function drawFilters() {
+		const depts = [...new Set(state.emps.map((e) => e.department).filter(Boolean))].sort();
+		if (dept && !depts.includes(dept)) dept = "";
+		$(".dept").innerHTML = [""].concat(depts).map((d) =>
+			`<option value="${frappe.utils.escape_html(d)}"${d === dept ? " selected" : ""}>${d ? frappe.utils.escape_html(d) : "All departments"}</option>`).join("");
+		// about the whole team today, whatever department is showing
+		const thisWeek = weekStart === monday(today);
+		const planned = state.emps.some((e) => state.cells[key(e.name, today)]);
+		$(".noshift").hidden = !(thisWeek && state.emps.length && !planned);
+	}
+
 	function render() {
+		drawFilters();
 		applyView();
 		if (view === "day") renderDay();
 		const dates = DAYS.map((_, i) => frappe.datetime.add_days(weekStart, i));
@@ -86,7 +100,7 @@
 		const head = `<span></span>` + dates.map((d, i) =>
 			`<span class="dh ${d === today ? "today" : ""}">${DAYS[i]}<br><small>${frappe.datetime.str_to_obj(d).getDate()}</small></span>`).join("") +
 			`<span class="dh r">Hrs</span><span class="dh r">Cost</span>`;
-		const rows = state.emps.map((e) => {
+		const rows = shown().map((e) => {
 			let hrs = 0;
 			const cells = dates.map((d, i) => {
 				const k = key(e.name, d);
@@ -156,13 +170,26 @@
 		if (ev.target.closest(".copy")) return copyLastWeek();
 	});
 
-	// the menu's "Roster" link is /desk/team?section=roster
-	const jump = () => {
-		if (!new URLSearchParams(window.location.search).has("section")) return;
-		if (new URLSearchParams(window.location.search).get("section") === "roster") {
-			(root_element.host || root_element).scrollIntoView({ behavior: "smooth", block: "start" });
-		}
+	root_element.addEventListener("change", (ev) => {
+		if (!ev.target.matches(".dept")) return;
+		dept = ev.target.value;
+		render();
+	});
+	const scrollToRoster = () => $(".hk-roster").scrollIntoView({ behavior: "smooth", block: "start" });
+	// the menu's "Roster" link (public/js/hk_roster_link.js) or /desk/team?section=roster
+	window.__hkJumpRoster = () => {
+		const wanted = window.hk_jump_roster || new URLSearchParams(window.location.search).get("section") === "roster";
+		if (!wanted) return;
+		window.hk_jump_roster = false;
+		scrollToRoster();
 	};
+	if (!window.__hkJumpBound) {
+		window.addEventListener("hk-jump-roster", () => setTimeout(() => window.__hkJumpRoster && window.__hkJumpRoster(), 400));
+		window.__hkJumpBound = true;
+	}
+	root_element.addEventListener("click", (ev) => {
+		if (ev.target.closest("[data-jump]")) scrollToRoster();
+	});
 	await load();
-	setTimeout(jump, 300);
+	setTimeout(() => window.__hkJumpRoster(), 300);
 })();
