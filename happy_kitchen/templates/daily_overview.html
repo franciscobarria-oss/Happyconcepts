@@ -25,7 +25,9 @@
 	.note { font-size: 8px; color: var(--muted); margin-top: 4px; }
 	.needs { width: auto; min-width: 70%; font-size: 10px; }
 	.needs th { font-size: 9px; }
-	.samples { margin-top: 8px; font-size: 9px; }
+	.samples { margin-top: 8px; font-size: 9px; background: #fff3c4; border: 1.2px solid #c28a00; padding: 3px 5px; }
+	tr.smp td { background: #fff3c4; }
+	.smp-tag { background: #c28a00; color: #fff; font-weight: 700; font-size: 7px; padding: 0 3px; border-radius: 2px; margin-left: 4px; }
 	.samples table { margin-top: 2px; }
 	.samples .muted { color: var(--muted); margin-left: 6px; }
 	.samples .add { margin-left: 10px; color: var(--brand); }
@@ -97,6 +99,7 @@
 		</table>
 		{% else %}<span class="muted">None recorded. 沒有記錄。</span>{% endif %}
 		<a class="add" href="/app/sample-sent/new?sample_date={{ day }}">+ Add sample 新增樣辦</a>
+		<a class="add" href="/api/method/happy_kitchen.hk_operations.sample_sheet.sheet?dates={{ day }}">Sample sheet 樣辦表</a>
 	</div>
 	{% if d.rows %}
 	<div class="note">Invoice Total shows the order value where no invoice has been raised yet. 未開發票時顯示訂單金額。</div>
@@ -111,7 +114,7 @@
 		<thead><tr><th>Type</th><th>Item Code</th><th>Description 產品</th><th>Need 需要</th><th>In stock 庫存</th><th>Short 欠</th><th class="tick">✓</th></tr></thead>
 		<tbody>
 		{% for r in d.needs %}
-		<tr><td>{{ r.kind|e }}</td><td>{{ r.code|e }}</td><td class="nm">{{ r.name|e }}{% if r.zh %}<span>{{ r.zh|e }}</span>{% endif %}</td>
+		<tr{% if r.has_sample %} class="smp"{% endif %}><td>{{ r.kind|e }}</td><td>{{ r.code|e }}</td><td class="nm">{{ r.name|e }}{% if r.has_sample %}<b class="smp-tag">SAMPLE 樣辦</b>{% endif %}{% if r.zh %}<span>{{ r.zh|e }}</span>{% endif %}</td>
 			<td class="num">{{ r.need }}</td><td class="num">{{ r.stock }}</td><td class="num{% if r.is_short %} short{% endif %}">{{ r.short or "–" }}</td><td class="tick"></td></tr>
 		{% endfor %}
 		</tbody>

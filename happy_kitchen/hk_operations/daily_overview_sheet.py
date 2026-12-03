@@ -51,12 +51,16 @@ def invoices_for(sales_orders: list[str]) -> list[dict]:
 
 
 def samples_for(day: str) -> list[dict]:
-	"""Samples sent out on this day (empty before the Sample Sent DocType exists)."""
-	if not frappe.db.exists("DocType", "Sample Sent"):
-		return []
-	return frappe.get_all(
-		"Sample Sent", filters={"sample_date": day},
-		fields=["name", "item", "item_name", "qty", "uom", "stock_qty", "customer_name", "recipient"], order_by="creation")
+	"""Samples going out on this day: Sample Sent records plus products of Sample Requests whose samples date is
+	this day (any stage but Requested / Declined; internal-only ones are made too). Rows need an item."""
+	rows = []
+	if frappe.db.exists("DocType", "Sample Sent"):
+		rows = frappe.get_all(
+			"Sample Sent", filters={"sample_date": day},
+			fields=["name", "item", "item_name", "qty", "uom", "stock_qty", "customer_name", "recipient"], order_by="creation")
+	if frappe.db.exists("DocType", "Sample Request"):
+		rows += frappe.get_attr("happy_kitchen.hk_operations.sample_request_api.rows_for_day")(day)
+	return rows
 
 
 def item_info(codes: set[str]) -> dict[str, dict]:
@@ -97,6 +101,7 @@ def build(day: str) -> dict:
 	label = {l.item_code: grid.sheet_code(l) for l in lines}
 	need_codes = {r["item"] for k in ("make", "preps", "pick", "ingredients") for r in plan[k]}
 	items.update({k: v for k, v in item_info(need_codes - set(items)).items()})
+	sample_codes = {x["item"] for x in sent if x.get("item")}
 
 	needs = []
 	for key, title in (("make", "Make 生產"), ("preps", "Dough & preps 半成品"), ("pick", "Products 產品"),
@@ -111,6 +116,7 @@ def build(day: str) -> dict:
 				"kind": title, "code": code, "name": info.get("item_name") or r["item"], "zh": info.get("item_name_zh") or "",
 				"need": fmt_qty(need, uom, True), "stock": fmt_qty(stock or 0, uom),
 				"short": fmt_qty(r["short"], uom, True) if r.get("short") else "", "is_short": bool(r.get("short")),
+				"has_sample": r["item"] in sample_codes,
 			})
 	# placeholder SKU lines merge under the customer's code
 	merged: dict[tuple, dict] = {}
