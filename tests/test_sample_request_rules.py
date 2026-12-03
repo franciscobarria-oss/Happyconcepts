@@ -88,3 +88,14 @@ def test_conversion_summary():
 	assert (s["requests"], s["sent"], s["converted"], s["converted_pct"]) == (3, 2, 1, 50.0)
 	assert s["cost"] == 35 and s["first_order_value"] == 1000 and s["cost_per_converted"] == 30.0
 	assert r.conversion_summary([])["converted_pct"] == 0.0
+
+
+def test_sample_request_doctype_names_itself_from_its_series():
+	# without autoname Frappe ignores the naming_series field and gives random names (found on first deploy)
+	import json
+	from pathlib import Path
+	p = Path(__file__).parent.parent / "happy_kitchen/hk_operations/doctype/sample_request/sample_request.json"
+	d = json.loads(p.read_text())
+	assert d["autoname"] == "naming_series:" and d["naming_rule"] == 'By "Naming Series" field'
+	series = next(f for f in d["fields"] if f["fieldname"] == "naming_series")
+	assert series["options"].startswith("SMP-")

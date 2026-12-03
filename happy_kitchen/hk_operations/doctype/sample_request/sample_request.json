@@ -6,6 +6,8 @@
  "owner": "Administrator",
  "doctype": "DocType",
  "engine": "InnoDB",
+ "autoname": "naming_series:",
+ "naming_rule": "By \"Naming Series\" field",
  "module": "HK Operations",
  "name": "Sample Request",
  "sort_field": "modified",
