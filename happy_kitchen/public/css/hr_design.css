@@ -54,3 +54,13 @@
 	.hk-hr { padding: 12px; }
 	.hk-hr .hr-stats, .hk-hr .hr-two, .hk-hr .hr-tools { grid-template-columns: 1fr; }
 }
+
+/* Staff Directory */
+.hk-hr .hr-count { display: flex; align-items: baseline; gap: 10px; }
+.hk-hr .hr-count strong { font-size: 32px; font-weight: 600; margin: 0; }
+.hk-hr .hr-tools-4 { grid-template-columns: minmax(180px, 1fr) auto auto auto; }
+.hk-hr .hr-chip { display: inline-block; background: var(--hr-soft); border-radius: 6px; padding: 3px 10px; font-size: 12px; font-weight: 600; }
+.hk-hr .hr-chip-ok { background: #e8f5ee; color: #246b45; }
+.hk-hr .hr-open { display: inline-block; padding: 6px 10px; font-size: 16px; }
+@media (max-width: 899px) { .hk-hr .hr-tools-4 { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 600px) { .hk-hr .hr-tools-4 { grid-template-columns: 1fr; } }

@@ -7,6 +7,19 @@
 # to list the strings that still need a translation here.
 
 ZH_TW = {
+	"Staff Directory": "員工名冊",
+	"Open {0}": "開啟 {0}",
+	"No staff match these filters.": "沒有符合篩選條件的員工。",
+	"Your people. One place.": "您的團隊，盡在一處。",
+	"Manage your team's details, employment and access.": "管理團隊的資料、僱用及權限。",
+	"Add employee": "新增員工",
+	"Total staff": "員工總數",
+	"Active employees": "在職員工",
+	"Inactive employees": "非在職員工",
+	"Search name or employee ID": "搜尋姓名或員工編號",
+	"All types": "所有類別",
+	"All statuses": "所有狀態",
+	"Standard list": "標準列表",
 	"Earlier Part-time Hourly Rate": "之前兼職時薪",
 	"Only for staff who moved from part-time to monthly: hours before the Date of Joining are paid at this rate.": "只適用於由兼職轉為月薪的員工：入職日期前的工時按此時薪計算。",
 	"A clear reason. A traceable change.": "原因清晰，更改可追查。",
@@ -1782,6 +1795,7 @@ ZH_TW = {
 # Left to Frappe / ERPNext's own translation, or never translated (unit symbols).
 # Overriding these would change them everywhere in ERPNext.
 LEAVE_AS_IS = {
+	"Designation",
 	"Action", "Leave Type", "Sick",
 	"Edit", "Full-time", "Leave Allocations",
 	"ERP", "L",
