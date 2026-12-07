@@ -68,7 +68,7 @@
    "fieldname": "kind",
    "fieldtype": "Select",
    "label": "Kind",
-   "options": "Product\nOpened\nBatch",
+   "options": "Product\nOpened\nBatch\nCustom",
    "default": "Product",
    "in_list_view": 1,
    "in_standard_filter": 1,

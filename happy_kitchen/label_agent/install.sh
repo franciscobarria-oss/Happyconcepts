@@ -25,6 +25,10 @@ printer = Kitchen Zebra
 [output]
 # Zebra / ZPL printer on USB: leave device as it is.
 device = /dev/usb/lp0
+# Zebra ZT411 (or any ZPL printer) on the LAN: set its fixed IP here; it then wins over device / cups_queue.
+# Raw ZPL goes to TCP port 9100. Leave empty for a USB printer.
+network_host =
+network_port = 9100
 # Any other printer set up in CUPS: empty the device line and name the CUPS queue here.
 cups_queue =
 poll_seconds = 3

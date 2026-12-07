@@ -151,6 +151,30 @@
   {
    "child": 1,
    "collapsible": 1,
+   "icon": "printer",
+   "indent": 0,
+   "keep_closed": 0,
+   "label": "Print Labels",
+   "link_to": "kitchen-labels",
+   "link_type": "Page",
+   "show_arrow": 0,
+   "type": "Link"
+  },
+  {
+   "child": 1,
+   "collapsible": 1,
+   "icon": "edit",
+   "indent": 0,
+   "keep_closed": 0,
+   "label": "Label Editor",
+   "link_to": "label-editor",
+   "link_type": "Page",
+   "show_arrow": 0,
+   "type": "Link"
+  },
+  {
+   "child": 1,
+   "collapsible": 1,
    "icon": "package-open",
    "indent": 0,
    "keep_closed": 0,

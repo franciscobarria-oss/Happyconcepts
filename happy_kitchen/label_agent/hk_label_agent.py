@@ -43,12 +43,14 @@ def load_config(path=CONFIG):
 		"printer": cp.get("erp", "printer"),
 		"device": cp.get("output", "device", fallback="").strip(),
 		"cups": cp.get("output", "cups_queue", fallback="").strip(),
+		"host": cp.get("output", "network_host", fallback="").strip(),
+		"port": cp.getint("output", "network_port", fallback=9100),
 		"poll": max(2, cp.getint("output", "poll_seconds", fallback=3)),
 	}
 	if not c["api_key"] or not c["api_secret"]:
 		sys.exit(f"api_key / api_secret are empty in {path}.")
-	if not (c["device"] or c["cups"]):
-		sys.exit(f"Set either device or cups_queue in {path}.")
+	if not (c["device"] or c["cups"] or c["host"]):
+		sys.exit(f"Set device, cups_queue or network_host in {path}.")
 	return c
 
 
@@ -65,6 +67,12 @@ def call(c, method, **data):
 
 def printer_problem(c):
 	"""Why we can't print right now, or None."""
+	if c["host"]:  # LAN printer (raw ZPL on TCP 9100)
+		try:
+			socket.create_connection((c["host"], c["port"]), timeout=3).close()
+		except OSError as e:
+			return f"printer not reachable at {c['host']}:{c['port']} ({e.strerror or e})"
+		return None
 	if c["device"]:
 		if not os.path.exists(c["device"]):
 			return f"printer not found at {c['device']} (unplugged or switched off?)"
@@ -83,6 +91,10 @@ def printer_problem(c):
 
 
 def send_raw(c, data: bytes):
+	if c["host"]:
+		with socket.create_connection((c["host"], c["port"]), timeout=10) as s:
+			s.sendall(data)
+		return
 	if c["device"]:
 		with open(c["device"], "wb") as f:
 			f.write(data)
