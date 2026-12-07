@@ -21,6 +21,7 @@
 60 days after the joining date. Worked out by the system.,入職日起 60 天。由系統計算。
 <b>{0}</b> is used in {1} recipes. Choose what to use instead and where.,<b>{0}</b> 用於 {1} 個食譜。請選擇取代的材料及食譜。
 A client spec sheet may change shelf life and storage for that client.,客戶規格表可為該客戶更改保質期及儲存方法。
+"A customer or prospect asking for samples: stages, products, packing, cost and whether it led to an order.",客戶或潛在客戶索取樣辦：階段、產品、包裝、成本，以及有否帶來訂單。
 "A desk notification to every Compliance Manager, once per run.",每次向每位合規經理發出一個系統通知。
 A draft sales order was made from the lines that could be read. Check it against the PDF.,已用讀得到的行建立銷售訂單草稿。請對照 PDF 檢查。
 A fail is shown in red to managers.,不合格會以紅色顯示給經理。
@@ -28,6 +29,7 @@ A line has no price,有項目沒有價格
 A newer email proposes changes to this submitted order ({0}): {1},較新的電郵建議修改這張已提交的訂單({0}):{1}
 "A pack or container opened in the kitchen, with its use-by time (logged from the Opened screen).",廚房內開封的包裝或容器及其使用期限（由「開封」畫面記錄）。
 A place in the kitchen where checklists are done (Kitchen Checks).,廚房內進行檢查的區域（廚房檢查）。
+A sample counts as converted when the customer places a real order within this many days.,客戶在此天數內落了真實訂單，樣辦即算成功轉化。
 A sample sent to a customer: no price is needed and it is confirmed without a person checking the value.,送給客戶的樣品：不需要價格，確認時不必人員檢查金額。
 A signed checklist is an audit record and can't be cancelled.,已簽署的檢查表是審核記錄，不能取消。
 A time before the start means the next day (e.g. 22:00 to 01:00).,早於開始時間即表示翌日（例如 22:00 至 01:00）。
@@ -45,6 +47,7 @@ Add a photo first,請先加入相片
 Add all stocked ingredients,加入所有庫存材料
 Add at least one item,請最少加入一項物品
 Add at least one item.,請至少加入一項產品。
+Add at least one product.,請至少加入一項產品。
 Add ingredient,加入材料
 Add line,新增行
 "Addresses or @domains, separated by commas or lines. Blank = anyone whose mail carries the label.","電郵地址或 @網域,以逗號或換行分隔。留空 = 凡帶有此標籤的郵件皆可。"
@@ -98,6 +101,7 @@ Assumed price,假設價格
 Back to orders,返回採購單
 Back to the list,返回清單
 "Backup reader for photos of handwritten recipes (English / Chinese), used when Gemini (key in Gmail Settings) fails. Blank = no backup.",手寫食譜相片（中英文）的後備讀取，Gemini（金鑰在 Gmail 設定）失敗時使用。留空 = 不設後備。
+Bag of N,N件一包
 Bank account,銀行戶口
 Base Unit,基本單位
 Based On,計算基礎
@@ -139,6 +143,7 @@ Buying Price List,採購價目表
 By,經手人
 Cake Costing,蛋糕成本
 Cake Costing Ingredient,蛋糕成本材料
+Cake board / tray,蛋糕底板／盤
 Cake name,蛋糕名稱
 Can't reach the server.,未能連接伺服器。
 Change clock-in PIN,更改打卡密碼
@@ -225,14 +230,17 @@ Confirmed automatically: {0}.,已自動確認：{0}。
 "Confirmed orders from email are assumed prepared and sent: the day after the delivery date they are completed. Revised, on-hold and unreadable orders stay for a person.",電郵訂單確認後，視為已準備及送出：送貨日翌日自動完成。已修訂、暫停及無法閱讀的訂單仍由人員處理。
 Confirmed. No more draft orders from email to check.,已確認。沒有其他待檢查的電郵草稿訂單。
 Connected to {0}. Read-only access.,已連接 {0}(唯讀)。
+Contact person,聯絡人
 Continue a count,繼續盤點
 Contract Type,合約類別
+Converted %,轉化率 %
 Cooking Yield %,成品率
 Copied,已複製
 Copied into every new recipe. Edit them per recipe as needed.,會複製到每個新食譜，可按需要逐個食譜修改。
 Copy (paste into Excel),複製（可貼到 Excel）
 Copy last week's shifts into this week's empty days?,將上星期的更次複製到本星期未排更的日子？
 Copy text,複製文字
+"Copy the request here: sizes, recipe to use, packing, anything the kitchen must know.",把要求抄在這裡：尺寸、使用的食譜、包裝，以及廚房需要知道的事。
 Corrective Action Preset,跟進措施快選
 Cost,成本
 Cost / Batch,每批成本
@@ -246,6 +254,7 @@ Cost per 100 g,每100克成本
 "Cost per Unit (all-in, incl. services)",每件總成本（連服務）
 Cost per Unit (excl. Labour),每件成本（不連人工）
 Cost per Unit (incl. Labour),每件成本（連人工）
+Cost per converted customer,每個成功客戶的成本
 Cost per gram,每克成本
 Cost per piece,每件成本
 Cost per slice,每件成本
@@ -281,13 +290,16 @@ Create labels when a sales order is submitted,提交銷售訂單時建立標籤
 Critical,重要
 Critical fails,重要項目不合格
 Current Purchase,目前採購
+Customer / prospect,客戶／潛在客戶
 Customer PO price,客戶採購單價
 Customer name,客戶名稱
 "Customers with the same heading sit together, e.g. IKEA, SODEXO.",相同標題的客戶排在一起，例如 IKEA、SODEXO。
 Daily,日常
 Daily Sales Overview,每日送貨總覽
 Daily tasks,日常工作
+Date requested,要求日期
 Date sent,送出日期
+Dates and price,日期及價格
 Day,日期
 Day after,後天
 Day after tomorrow,後日
@@ -349,6 +361,7 @@ Enter a quantity,請輸入數量
 Enter how much was thrown away.,請輸入丟棄的數量。
 Enter order,輸入訂單
 Enter what arrived for at least one line.,請最少輸入一行的實收數量。
+Entered by,輸入者
 Entered by hand,人手輸入
 Entered by {0} from the email '{1}' ({2}). Check it before submitting.,由 {0} 根據電郵「{1}」({2}) 輸入。提交前請檢查。
 Entitlements Today,現時假期權益
@@ -370,6 +383,8 @@ Factory statement,工場致敏原聲明
 Fail,不合格
 Failed answers,不合格答案
 "Fallback only: each ingredient is taken from its own default warehouse (Dry Stock, Fridge or Freezer) set on the Item.",只作後備：每項食材會從物品上設定的預設倉庫（乾貨、雪櫃或冰格）扣除。
+Feedback and result,意見及結果
+Feedback received,已收到意見
 Files,檔案
 Fill,填入
 Fill pack sizes from items,從物品填入包裝規格
@@ -385,14 +400,20 @@ Finished Product,成品
 Finished Products,成品
 Finished Weight per Batch (g),每批成品重量（克）
 Finished Weight per Unit (g),每件成品重量（克）
+First order after the sample,樣辦後的首張訂單
+First order value,首張訂單金額
 Fixed per hour,每小時定額
 Flagged,已標記
+Flavour,口味
+Follow up on,跟進日期
 Food Cost %,食材成本率
 Food Cost per Unit,每件食物成本
 Food cost,食材成本率
 Food safety,食物安全
 Food-handler certificate expires,食物處理員證書到期
 "For delivery charges, services and other non-food lines.",用於運費、服務及其他非食品項目。
+For example 60 x 40 x 1.5 cm.,例如 60 x 40 x 1.5 厘米。
+"For example: $10 big piece, $10 small piece.",例如：大件 $10，小件 $10。
 "For sales items sold under another code than the recipe's own item, e.g. a customer's article number or a box.",用於以食譜物品以外編號出售的銷售物品，例如客戶的貨號或一盒裝。
 For someone who is not a customer yet (name or company).,給尚未成為客戶的人（姓名或公司）。
 For the kitchen team,供廚房團隊使用
@@ -474,6 +495,7 @@ Include Archived,包括已封存
 Include drafts,包括草稿
 Include items with no price,包括未有價格的物品
 Includes {0} draft orders in this range (not yet confirmed).,已包括此期間 {0} 張草稿訂單（尚未確認）。
+Individual bag,獨立包裝袋
 Ingredient,材料
 Ingredient (Item),食材（物品）
 Ingredient (heaviest first),配料（按重量排列）
@@ -503,6 +525,7 @@ Ingredients row {0}: {1},食材第 {0} 行：{1}
 Ingredients to Count,需盤點材料
 Ingredients whose actual usage differs from expected usage by more than this (either way) are flagged in the Inventory Variance report.,實際用量與預計用量相差超過此百分比（多或少）的食材，會在盤點差異報表中標示。
 Instructions,說明
+Internal only (not sent),只供內部（不寄出）
 Inventory Variance,盤點差異
 Invoice Price,發票價
 Invoice price,發票價
@@ -538,6 +561,7 @@ Label checked. {0} waiting label job(s) sent to the printer.,標籤已檢查。{
 Label content,標籤內容
 Label height (mm),標籤高度（毫米）
 Label job,標籤工作
+Label needed,需要標籤
 Label not ready,標籤未準備好
 Label preview,標籤預覽
 Label queue,標籤列印隊列
@@ -572,6 +596,7 @@ Last seen,最後連線
 Late,逾期
 Late: the delivery date has passed.,逾期：已過送貨日期。
 Later,稍後
+Launch date,推出日期
 Leave balances,假期結餘
 Leave blank to use the cheapest supplier on the buying price list.,留空即使用採購價格表中最便宜的供應商。
 Leave to approve,待批假期
@@ -611,10 +636,13 @@ MPF enrolment due,強積金加入限期
 MPF note,強積金備註
 Made From Recipe,按食譜製作
 Made by (bottom of label),製造商（標籤底部）
+Made for the team to check. Not sent to the customer.,供團隊檢查，不寄給客戶。
+Made internally,已內部試做
 Made on,生產日期
 Made-on date,生產日期依據
 Main,主選單
 Make a draft recipe for item,為貨品建立食譜草稿
+Make on (1st round internal),製作日（第一輪內部）
 Make {0},製作 {0}
 Man hours,工時
 Manage kitchen checks,管理廚房檢查
@@ -648,6 +676,7 @@ Month (YYYY-MM),月份（YYYY-MM）
 Monthly Base Salary,每月底薪
 Monthly Pay Sheet,每月薪酬表
 Most emails per run,每次最多電郵數
+Move to {0},移至 {0}
 Multiple of own hourly wage,本人時薪倍數
 Must be answered,必須回答
 Name in ingredient lists,配料表名稱
@@ -748,6 +777,7 @@ Nothing to receive today or tomorrow.,今明兩日沒有收貨。
 Nothing was received. Enter the quantity that arrived for at least one line.,未有收貨。請最少輸入一行的實收數量。
 Nothing yet.,暫無記錄。
 Notify managers when a checklist is overdue,檢查逾時時通知經理
+Number of packs,包數
 OEM Spec Sheet,客戶產品規格表
 Off,已關閉
 "Off until the Google steps are done. Read-only: the system never sends, labels or deletes mail.",完成 Google 步驟前保持關閉。只讀:系統不會發送、標記或刪除郵件。
@@ -874,6 +904,8 @@ Pack unit,包裝單位
 Packaging,包裝
 Packaging Item Groups,包裝物品組別
 Packaging and Case Pack,包裝及箱規
+Packaging note,包裝備註
+Packed as,包裝方式
 Part-time / hourly staff only.,只適用於兼職／時薪員工。
 Part-timer close to 68 hours: {0},兼職員工接近 68 小時：{0}
 Part-timer counts as continuous: {0},兼職員工已符合連續性合約：{0}
@@ -904,6 +936,7 @@ Picked up from the email '{0}' from {1} ({2}). Check it before submitting.,"由�
 Piece weight (g),每件重量 (克)
 Pieces,件數
 Pieces per label,每張標籤件數
+Pieces per pack,每包件數
 Planned Batches,計劃批數
 Please log in first.,請先登入。
 Prep fresh: {0},即日準備：{0}
@@ -921,8 +954,10 @@ Price must be greater than zero.,價格必須大於零。
 Price note,價格備註
 "Price on the supplier's delivery note / invoice, typed on Receive Delivery. Stock is still received at the PO price.",供應商送貨單／發票上的價格，於收貨畫面輸入。庫存仍按採購單價格入帳。
 Price per unit. Kg prices are stored per gram (price ÷ 1000).,每單位價格。以公斤計的價格會按每克儲存（價格 ÷ 1000）。
+Price quoted,報價
 Prices checked against the customer's PO:,已按客戶採購單核對價格：
 Pricing,定價
+Pricing note,價格備註
 Primary Colour,主色
 Print A4,列印 A4
 Print Count Sheet,列印盤點表
@@ -935,6 +970,7 @@ Print label again,重新打印標籤
 Print labels,列印標籤
 Print labels for {0},為 {0} 列印標籤
 Print resolution (dpi),列印解析度（dpi）
+Print sample invoice,列印樣辦發票
 Print test label,列印測試標籤
 Printed at,列印時間
 "Printed under ""Manufacturers:"", one line each: company name, then address.",印在「Manufacturers:」下方，每行一項：公司名稱，然後地址。
@@ -954,6 +990,8 @@ Produced,已生產
 Produced today,今日已生產
 Product,產品
 Product Name,產品名稱
+Product cost,產品成本
+Product cost only. Packaging is not counted.,只計產品成本，不計包裝。
 Product label,產品標籤
 Product labels,產品標籤
 "Product labels: 100 × 150 mm labels for sales orders. Kitchen date labels: small opened-product and batch labels (e.g. a SATO printer, 50 × 30 mm).",產品標籤：銷售訂單用的 100 × 150 mm 標籤。廚房日期標籤：開封及批次小標籤（例如 SATO 打印機，50 × 30 mm）。
@@ -969,6 +1007,7 @@ Production sheet,生產單
 Production sheet (A4),生產單（A4）
 "Production, last 7 days",近 7 日生產
 Products,產品
+Prospect,潛在客戶
 Purchase Orders,採購單
 Purchase orders to send,待發出採購單
 Qty in Stock UOM,庫存單位數量
@@ -990,6 +1029,7 @@ Rate ($/hr),時薪
 Rate (per basis),費率（按計算方式）
 Rate Name,費率名稱
 Rates,費率
+Rating (1-5),評分（1-5）
 Re-cost recipes when an Item Price changes,物品價格變動時重新計算食譜成本
 Read again,重新讀取
 Read another file,讀取另一個檔案
@@ -1076,7 +1116,9 @@ Row {0} ({1}): {2},第 {0} 行（{1}）：{2}
 Row {0}: '{1}' is not one of the choices.,第 {0} 行：「{1}」不是其中一個選項。
 Row {0}: batches must be more than 0,第 {0} 行：批數必須大於 0
 "Row {0}: give at least two choices, one per line.",第 {0} 行：請提供最少兩個選項，每行一個。
+Row {0}: pick an item or type the product name.,第 {0} 行：請選擇貨品或輸入產品名稱。
 Row {0}: quantity must be more than 0,第 {0} 行：數量必須大於 0
+Row {0}: quantity must be more than zero.,第 {0} 行：數量必須大於零。
 Row {0}: recipe {1} is {2}. Only Active recipes can be produced.,第 {0} 行：食譜 {1} 狀態為 {2}。只有使用中的食譜可以生產。
 Row {0}: recipe {1} yields {2} but item {3} is stocked in {4}. Make them the same.,第 {0} 行：食譜 {1} 的份量單位是 {2}，但物品 {3} 的庫存單位是 {4}。請統一單位。
 "Row {0}: the allowed limits must be numbers, lowest not above highest.",第 {0} 行：容許範圍必須是數字，最低不可高於最高。
@@ -1091,9 +1133,22 @@ Sales Order {0} could not be submitted: {1},銷售訂單 {0} 無法提交：{1}
 Sales Order {0} does not exist.,銷售訂單 {0} 不存在。
 Sales Orders,銷售訂單
 "Sales, next 2 weeks",未來兩週銷售
+Sample Conversion,樣辦轉化
+Sample Request,樣辦要求
+Sample Request Item,樣辦要求產品
+Sample Requests,樣辦要求
 Sample Sent,樣辦送出
+Sample Sheet,樣辦表
+Sample follow-up after (days),樣辦跟進（天）
+Sample follow-ups due,樣辦待跟進
 Sample order,樣品訂單
+Sample requests waiting for info,樣辦要求待資料
+Sample sheet,樣辦表
+Sample sheet (print A4),樣辦表（列印 A4）
+Sample window (days),樣辦轉化期（天）
 Samples Sent,已送樣本
+Samples date (goes out),樣辦日期（寄出）
+Samples to send today,今日要寄的樣辦
 Save PIN,儲存密碼
 Save draft order,儲存訂單草稿
 Save the sheet first.,請先儲存盤點表。
@@ -1102,6 +1157,7 @@ Saved cakes,已儲存的蛋糕
 "Saved, but no kitchen label printer is set up",已儲存，但尚未設定廚房標籤打印機
 Saving {0}…,儲存中（{0}）…
 Say who the sample went to: pick a customer or type a name.,請寫明樣辦送給誰：選擇客戶或輸入姓名。
+Say who the samples are for: pick a customer or type a name.,請說明樣辦給誰：選擇客戶或輸入名稱。
 Scan or search an item,掃描或搜尋貨品
 Schedules,時間表
 Search SKU or name,搜尋產品編號或名稱
@@ -1116,6 +1172,7 @@ Sender email,寄件人電郵
 Sent,上傳時間
 Sent back,已退回
 Sent by,送出者
+Sent on,寄出日期
 Sent to,送給
 Sent to printer,已送往打印機
 Service / Expense,服務／費用
@@ -1158,6 +1215,7 @@ Signed by,簽署人
 Signed by (name),簽署人（姓名）
 Signed checklists wait on Today until a Compliance Manager marks them reviewed.,已簽署的檢查表會在「今日」等待，直至合規經理標為已覆核。
 Simple,簡易
+Size / shape,大小／形狀
 Skip plain replies from these senders,略過這些寄件人的純回覆郵件
 Slices,件數
 Some counts aren't saved yet. Check the connection and try again.,部分盤點未儲存。請檢查網絡後再試。
@@ -1317,9 +1375,12 @@ Total Qty Used (gross),總用量（毛）
 Total Used (kg),總用量（公斤）
 Total Variance Cost,總差異成本
 Total cost,總成本率
+Tray / board size,盤／底板尺寸
 Try again,重試
 Try another file,試另一個檔案
 Try another photo,試另一張相片
+Type the name of someone who is not a customer yet.,輸入尚未成為客戶的人或公司名稱。
+Type the name when the product is not in the system yet.,產品未在系統內時，請輸入名稱。
 Typed,手動輸入
 Typed price,手動輸入價格
 Unexplained Cost,未能解釋成本
@@ -1349,6 +1410,7 @@ Usage & Inventory,用量及庫存
 Usage for how many batches?,計算多少批的用量？
 Use Approve to approve a stock take.,請使用「批准」來批准盤點。
 Use by,使用期限
+Use the recipe of,使用食譜
 Used In,用於
 Used In Recipes,用於食譜
 "Used by recipes but not on the count sheets, so not in the table: {0}",食譜有用但不在盤點表上，所以不在表內：{0}
@@ -1395,6 +1457,7 @@ Weight (g),重量 (克)
 Weight Tolerance (± g),重量誤差（± 克）
 Weight of one piece (g),每件重量 (克)
 Weight per Piece (g),每件重量（克）
+Weight per piece (g),每件重量（克）
 Weights & Cooking Yield,重量及成品率
 What applies today under the Employment Ordinance. Worked out by the system.,根據僱傭條例現時適用的權益。由系統計算。
 What changed,修改內容
@@ -1402,6 +1465,7 @@ What changed,修改內容
 "What the extra time was for (big order, stock count, cover).",加班原因（大訂單、盤點、代更）。
 What the reader got from the PDFs,系統從 PDF 讀到的文字
 What the system understood,系統的理解
+What they asked for,他們的要求
 What was done,跟進措施
 What was done (Chinese),跟進措施（中文）
 What was sent,收到的內容

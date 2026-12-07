@@ -50,12 +50,14 @@ doctype_js = {
 	"Sales Order": "public/js/sales_order.js",
 	"Gmail Settings": "public/js/gmail_settings.js",
 	"Email Order": "public/js/email_order.js",
+	"Sample Request": "public/js/sample_request.js",
 }
 
 # Draft / Confirmed / Completed badge on the Sales Order list and form (hk_operations/order_stage.py)
 doctype_list_js = {
 	"Item": "public/js/item_list.js",
 	"Sales Order": "public/js/sales_order_list.js",
+	"Sample Request": "public/js/sample_request_list.js",
 }
 
 jinja = {
@@ -88,7 +90,8 @@ doc_events = {
 	},
 	"Sales Order": {
 		# one Label Job per line (see hk_operations/labels.py)
-		"on_submit": "happy_kitchen.hk_operations.labels.on_sales_order_submit",
+		"on_submit": ["happy_kitchen.hk_operations.labels.on_sales_order_submit",
+		              "happy_kitchen.hk_operations.sample_request_api.on_sales_order_submit"],
 		"on_cancel": "happy_kitchen.hk_operations.labels.on_sales_order_cancel",
 		# a change to the items after the order came from an email, or after it was submitted, is kept in Order Revision
 		"validate": "happy_kitchen.hk_operations.revisions_api.track",
@@ -105,7 +108,8 @@ scheduler_events = {
 	          "happy_kitchen.hk_operations.continuous_api.scheduled_check",
 	          "happy_kitchen.hk_operations.hr_api.scheduled_allocation",
 	          "happy_kitchen.hk_operations.order_stage_api.auto_complete_due",
-	          "happy_kitchen.recipe_management.document_reader.clean_old"],
+	          "happy_kitchen.recipe_management.document_reader.clean_old",
+	          "happy_kitchen.hk_operations.sample_request_api.scheduled_refresh"],
 	"cron": {"*/15 * * * *": [
 		"happy_kitchen.hk_operations.gmail_orders.scheduled_fetch",
 		"happy_kitchen.hk_compliance.api.scheduled_runs",  # Kitchen Checks: due runs, overdue alerts

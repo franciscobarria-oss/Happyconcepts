@@ -29,6 +29,8 @@
   "complete_with_delivery_note",
   "auto_confirm_email_orders",
   "auto_complete_email_orders",
+  "sample_conversion_days",
+  "sample_follow_up_days",
   "stock_take_section",
   "variance_tolerance_pct",
   "column_break_stock_take",
@@ -225,6 +227,19 @@
    "fieldtype": "Data",
    "label": "Claude model",
    "description": "Blank = claude-sonnet-5-5."
+  },
+  {
+   "default": "30",
+   "fieldname": "sample_conversion_days",
+   "fieldtype": "Int",
+   "label": "Sample window (days)",
+   "description": "A sample counts as converted when the customer places a real order within this many days."
+  },
+  {
+   "default": "7",
+   "fieldname": "sample_follow_up_days",
+   "fieldtype": "Int",
+   "label": "Sample follow-up after (days)"
   }
  ],
  "index_web_pages_for_search": 0,
