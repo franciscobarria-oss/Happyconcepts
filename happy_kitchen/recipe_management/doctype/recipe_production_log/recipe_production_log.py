@@ -105,6 +105,8 @@ def make_stock_entry(name: str) -> str | None:
 	"""Draft Material Issue for the gross ingredient quantities of the log's recipes, except
 	batch preparations (their ingredients go through their own Manufacture entries)."""
 	log = _check_log(name)
+	# lock the row, then re-read: a second quick click waits here and sees the first click's entry
+	log.stock_entry = frappe.db.get_value("Recipe Production Log", name, "stock_entry", for_update=True)
 	if log.stock_entry and frappe.db.exists("Stock Entry", {"name": log.stock_entry, "docstatus": ("<", 2)}):
 		return log.stock_entry
 
@@ -127,6 +129,7 @@ def make_batch_preparation_entries(name: str) -> list[str]:
 	stock and the produced units go to the item's warehouse (e.g. Freezer), valued at the cost
 	of the ingredients used (labour and overheads are not stock value)."""
 	log = _check_log(name)
+	log.batch_stock_entries = frappe.db.get_value("Recipe Production Log", name, "batch_stock_entries", for_update=True)
 	existing = [
 		n for n in (log.batch_stock_entries or "").split()
 		if frappe.db.exists("Stock Entry", {"name": n, "docstatus": ("<", 2)})
