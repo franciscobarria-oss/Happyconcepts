@@ -22,6 +22,7 @@
 	let state = { emps: [], cells: {}, leave: {} };
 	let busy = false;
 	let dept = "";
+	let today_status = {}; // employee -> today's attendance state, from the server (HR only)
 	const shown = () => state.emps.filter((e) => !dept || e.department === dept);
 
 	const key = (emp, date) => `${emp}|${date}`;
@@ -53,6 +54,10 @@
 			for (let d = l.from_date; d <= l.to_date; d = frappe.datetime.add_days(d, 1)) lv[key(l.employee, d)] = l.leave_type;
 		}
 		state = { emps, cells, leave: lv };
+		try {
+			const o = await frappe.xcall("happy_kitchen.hk_operations.hr_daily_api.overview");
+			today_status = Object.fromEntries(o.roster.map((r) => [r.employee, r]));
+		} catch (e) { today_status = {}; } // not allowed or not reachable: the roster still works
 		render();
 	}
 
@@ -62,9 +67,13 @@
 		$(".daybar").innerHTML = dates.map((d, i) =>
 			`<button class="dbtn ${d === day ? "on" : ""} ${d === today ? "today" : ""}" data-day="${d}"><small>${DAYS[i]}</small><b>${frappe.datetime.str_to_obj(d).getDate()}</b></button>`).join("");
 		const esc = frappe.utils.escape_html;
-		$(".dayrows").innerHTML = shown().map((e) => {
+		const missing = (e) => day === today && (today_status[e.name] || {}).state === "missing";
+		const tablet = $(".hk-roster").classList.contains("tablet");
+		const list = tablet ? shown().slice().sort((a, b) => Number(missing(b)) - Number(missing(a))) : shown();
+		$(".dayrows").innerHTML = list.map((e) => {
 			const k = key(e.name, day);
-			const nm = `<span class="nm">${esc(e.hk_short_name || e.employee_name)}</span>`;
+			const flag = missing(e) ? ` <span class="flag">${__("Not clocked in")}</span>` : "";
+			const nm = `<span class="nm">${esc(e.hk_short_name || e.employee_name)}${flag}</span>`;
 			if (state.leave[k]) return `<div class="drow">${nm}<span class="cell lv">Time off</span></div>`;
 			const s = state.cells[k];
 			if (!s) return `<div class="drow">${nm}<button class="cell off" data-emp="${e.name}" data-date="${day}">OFF</button></div>`;
@@ -84,14 +93,19 @@
 		if (dept && !depts.includes(dept)) dept = "";
 		$(".dept").innerHTML = [""].concat(depts).map((d) =>
 			`<option value="${frappe.utils.escape_html(d)}"${d === dept ? " selected" : ""}>${d ? frappe.utils.escape_html(d) : "All departments"}</option>`).join("");
-		// about the whole team today, whatever department is showing
-		const thisWeek = weekStart === monday(today);
-		const planned = state.emps.some((e) => state.cells[key(e.name, today)]);
-		$(".noshift").hidden = !(thisWeek && state.emps.length && !planned);
+	}
+
+	function drawExceptions() {
+		const box = $(".exceptions");
+		const names = shown().filter((e) => day === today && (today_status[e.name] || {}).state === "missing")
+			.map((e) => frappe.utils.escape_html(e.hk_short_name || e.employee_name));
+		box.hidden = !names.length || view !== "day";
+		box.innerHTML = names.length ? `<b>${__("Not clocked in")}:</b> ${names.join(", ")}. <span>${__("For review only. This does not mark an absence.")}</span>` : "";
 	}
 
 	function render() {
 		drawFilters();
+		drawExceptions();
 		applyView();
 		if (view === "day") renderDay();
 		const dates = DAYS.map((_, i) => frappe.datetime.add_days(weekStart, i));
@@ -175,21 +189,5 @@
 		dept = ev.target.value;
 		render();
 	});
-	const scrollToRoster = () => $(".hk-roster").scrollIntoView({ behavior: "smooth", block: "start" });
-	// the menu's "Roster" link (public/js/hk_roster_link.js) or /desk/team?section=roster
-	window.__hkJumpRoster = () => {
-		const wanted = window.hk_jump_roster || new URLSearchParams(window.location.search).get("section") === "roster";
-		if (!wanted) return;
-		window.hk_jump_roster = false;
-		scrollToRoster();
-	};
-	if (!window.__hkJumpBound) {
-		window.addEventListener("hk-jump-roster", () => setTimeout(() => window.__hkJumpRoster && window.__hkJumpRoster(), 400));
-		window.__hkJumpBound = true;
-	}
-	root_element.addEventListener("click", (ev) => {
-		if (ev.target.closest("[data-jump]")) scrollToRoster();
-	});
 	await load();
-	setTimeout(() => window.__hkJumpRoster(), 300);
 })();

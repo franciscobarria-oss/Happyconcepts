@@ -1,37 +1,42 @@
-/* HR Today (design of 2026-12-01), one block with the roster. A block has its own shadow root, so the tokens of
+/* HR daily overview (Figma, 2026-12-01). A block has its own shadow root, so the tokens of
    public/css/hr_design.css are repeated here. */
-.hk-team { --hr-bg: #f6f5f2; --hr-card: #fff; --hr-line: #e5e6e8; --hr-ink: #203047; --hr-muted: #657080; --hr-accent: #a43422; --hr-tint: #f8ece6; --hr-soft: #f7f8f9; background: var(--hr-bg); color: var(--hr-ink); font-family: Inter, InterVariable, sans-serif; font-size: 14px; padding: 24px; border-radius: 14px; }
+.hk-team { --hr-bg: #f6f5f2; --hr-card: #fff; --hr-line: #e5e6e8; --hr-ink: #203047; --hr-muted: #657080; --hr-accent: #a43422; --hr-tint: #f8ece6; --hr-soft: #f7f8f9; font-family: Inter, InterVariable, sans-serif; background: var(--hr-bg); color: var(--hr-ink); font-size: 14px; padding: 24px; border-radius: 14px; }
 .hk-team p { margin: 0; }
 .hk-team .head { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 12px; margin-bottom: 16px; }
 .hk-team .eyebrow { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--hr-muted); }
 .hk-team h3 { font-size: 30px; font-weight: 600; line-height: 1.45; margin: 2px 0; color: var(--hr-ink); }
 .hk-team h4 { font-size: 15px; font-weight: 700; margin: 0 0 10px; color: var(--hr-ink); }
-.hk-team .primary { background: var(--hr-accent); color: #fff; border: 0; border-radius: 8px; padding: 12px 16px; min-height: 43px; font-size: 13px; font-weight: 600; }
+.hk-team .primary { background: var(--hr-accent); color: #fff; border: 0; border-radius: 8px; padding: 12px 16px; min-height: 44px; font-size: 13px; font-weight: 600; cursor: pointer; }
 .hk-team .card { background: var(--hr-card); border: 1px solid var(--hr-line); border-radius: 14px; padding: 24px; }
 .hk-team .metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
 .hk-team .l, .hk-team .s, .hk-team small { color: var(--hr-muted); font-size: 12px; }
 .hk-team .v { font-size: 32px; font-weight: 600; margin: 6px 0; }
-.hk-team .v span { color: var(--hr-ink); }
-.hk-team .warn { color: var(--hr-accent); }
-.hk-team .more { display: inline-block; margin-top: 10px; color: var(--hr-accent); font-weight: 600; font-size: 13px; }
-.hk-team .line { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 8px 0; }
+.hk-team .v span { color: var(--hr-muted); font-size: 14px; font-weight: 400; }
+.hk-team .warn { color: var(--hr-accent); font-weight: 600; }
+.hk-team .error { background: var(--hr-tint); color: var(--hr-accent); border-radius: 8px; padding: 10px 14px; margin-bottom: 12px; font-weight: 600; }
+.hk-team .alert { background: var(--hr-tint); border-radius: 10px; padding: 12px 14px; margin-bottom: 12px; }
+.hk-team .more { color: var(--hr-accent); font-weight: 600; font-size: 13px; text-decoration: none; }
+.hk-team .line { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 6px 0; }
 .hk-team .line small { display: block; }
-.hk-team .row { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--hr-line); }
+.hk-team .row { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--hr-line); }
+.hk-team .alert .row:last-child { border-bottom: 0; }
 .hk-team .grow { flex: 1; min-width: 0; }
-.hk-team .av { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 600; background: var(--hr-soft); }
-.hk-team .av.warn { background: var(--hr-tint); }
-.hk-team .small { border: 1px solid var(--hr-line); background: var(--hr-card); color: var(--hr-ink); border-radius: 6px; padding: 5px 12px; min-height: 34px; font-size: 12px; font-weight: 600; }
-@media (max-width: 767px) { .hk-team { padding: 12px; } .hk-team .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } }
+.hk-team .av { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 600; background: var(--hr-soft); }
+.hk-team .av.warn { background: #fff; color: var(--hr-accent); }
+.hk-team .small { display: inline-flex; align-items: center; border: 1px solid var(--hr-line); background: var(--hr-card); color: var(--hr-ink); border-radius: 8px; padding: 6px 12px; min-height: 44px; font-size: 12px; font-weight: 600; cursor: pointer; text-decoration: none; }
+.hk-team .small:disabled { opacity: .5; cursor: not-allowed; }
+.hk-team .rrow { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--hr-line); min-height: 44px; }
+.hk-team .chip { display: inline-flex; gap: 6px; align-items: center; border: 1px solid var(--hr-line); background: var(--hr-soft); border-radius: 999px; padding: 3px 10px; font-size: 12px; font-weight: 600; white-space: nowrap; }
+.hk-team .chip.ok { background: #e8f5ee; border-color: #bfe0cd; color: #246b45; }
+.hk-team .chip.bad { background: var(--hr-tint); border-color: var(--hr-accent); color: var(--hr-accent); }
+.hk-team .notes { margin-top: 10px; }
 .hk-wrap { container-type: inline-size; }
-.hk-main { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; margin-top: 16px; align-items: start; }
-.hk-team.side { display: grid; gap: 16px; padding: 0; background: transparent; }
-.hk-team.after { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; padding: 0; background: transparent; }
-.hk-team.after .more { margin-right: 16px; }
-.hk-team .textlink { background: none; border: 0; padding: 0; margin-top: 10px; color: var(--hr-accent); font-weight: 600; font-size: 13px; cursor: pointer; }
-/* laptop: roster on the left, approvals and costs on the right (by the block's own width) */
-@container (min-width: 820px) {
-	.hk-main { grid-template-columns: minmax(0, 1fr) 260px; }
-	.hk-roster:not(.tablet) { padding: 16px; }
-	.hk-roster:not(.tablet) .grid { grid-template-columns: minmax(86px, 1.5fr) repeat(7, minmax(40px, 1fr)) 28px 46px; gap: 3px; }
+/* tablet and narrow: requests that need a decision come before the roster preview */
+.hk-main { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; margin-top: 16px; align-items: start; grid-template-areas: "needs" "roster" "costs"; }
+.hk-main .needs { grid-area: needs; } .hk-main .today-roster { grid-area: roster; } .hk-main .costs-card { grid-area: costs; }
+@container (min-width: 1000px) {
+	.hk-main { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); grid-template-areas: "roster needs" "roster costs"; }
 }
-@container (max-width: 560px) { .hk-team.after { grid-template-columns: 1fr; } }
+@container (max-width: 700px) { .hk-team .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .hk-team { padding: 16px; } }
+@media (prefers-reduced-motion: no-preference) { .hk-team .small, .hk-team .primary { transition: background .15s; } }
+.hk-team :focus-visible { outline: 2px solid var(--hr-ink); outline-offset: 2px; }

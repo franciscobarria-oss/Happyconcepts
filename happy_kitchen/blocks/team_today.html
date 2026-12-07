@@ -4,55 +4,27 @@
 		<div>
 			<p class="eyebrow date"></p>
 			<h3>Your team, at a glance.</h3>
-			<p class="s">Team 團隊</p>
+			<p class="s">Team 團隊 · <span class="asof"></span></p>
 		</div>
 		<button class="primary book">+ Book time off 申請休假</button>
 	</div>
+	<p class="error" role="alert" hidden></p>
 	<div class="metrics"></div>
-</div>
 <div class="hk-main">
-<div class="hk-roster">
-	<div class="head">
-		<h4>Roster 更表</h4>
-		<div class="nav">
-			<select class="dept" aria-label="Department"></select>
-			<button class="btn btn-xs btn-default" data-nav="prev">‹</button>
-			<span class="week"></span>
-			<button class="btn btn-xs btn-default" data-nav="next">›</button>
-			<button class="btn btn-xs btn-default" data-nav="today">This week</button>
-			<button class="btn btn-xs btn-default copy">Copy last week</button>
-		</div>
-	</div>
-	<div class="view-switch"><button class="btn btn-xs btn-default" data-view="day">Day 日</button><button class="btn btn-xs btn-default" data-view="week">Week 週</button></div>
-	<div class="daybar"></div>
-	<p class="noshift" hidden>No shifts on the roster today. Check cover for today.</p>
-	<p class="hint">Tap a day to cycle OFF → Early 07:00 → Late 11:00 → OFF.</p>
-	<div class="grid"></div>
-	<div class="dayrows"></div>
-</div>
-<aside class="hk-team side">
-	<section class="card">
-		<h4 class="waiting-title">Waiting on you</h4>
+	<section class="card needs">
+		<h4>Needs attention</h4>
+		<div class="exceptions"></div>
 		<div class="waiting"></div>
-		<a class="more" href="/desk/leave-application">View time off →</a>
 	</section>
-	<section class="card">
+	<section class="card today-roster">
+		<div class="line"><h4>Today's roster</h4><a class="more" href="/desk/hr-roster">Open full roster →</a></div>
+		<div class="preview"></div>
+		<p class="s notes"></p>
+	</section>
+	<section class="card costs-card">
 		<h4>Labour costs</h4>
 		<div class="costs"></div>
 	</section>
-</aside>
 </div>
-<div class="hk-team after">
-	<section class="card">
-		<h4>Plan the week</h4>
-		<p class="s">Check shifts and daily cover.</p>
-		<button class="textlink" data-jump>Go to the roster →</button>
-	</section>
-	<section class="card">
-		<h4>Keep records up to date</h4>
-		<p class="s">Review staff details and leave entitlements.</p>
-		<a class="more" href="/desk/employee">View staff →</a>
-		<a class="more" href="/desk/staff-leave">Leave balances →</a>
-	</section>
 </div>
 </div>

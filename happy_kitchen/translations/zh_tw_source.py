@@ -7,6 +7,12 @@
 # to list the strings that still need a translation here.
 
 ZH_TW = {
+	"Couldn't load the roster. Reload the page to try again.": "無法載入更表。請重新載入頁面再試。",
+	"Daily overview": "每日概覽",
+	"For review only. This does not mark an absence.": "僅供檢視，不會記錄為缺勤。",
+	"Not clocked in": "未打卡",
+	"Only HR can open this.": "只有人力資源可開啟此頁。",
+	"as of": "截至",
 	"Staff Directory": "員工名冊",
 	"Open {0}": "開啟 {0}",
 	"No staff match these filters.": "沒有符合篩選條件的員工。",

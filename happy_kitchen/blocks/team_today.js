@@ -1,127 +1,106 @@
-// Custom HTML Block "HK Team Today" — summary cards and "Waiting for you" (time off to approve, certs expiring).
-// Runs inside the block's shadow root; `root_element` is provided by Frappe.
+// Custom HTML Block "HK Team Today": the daily HR overview. All figures come from
+// hk_operations/hr_daily_api.overview (rules in hr_daily.py), which checks the HR roles on the server.
 (async () => {
 	const $ = (sel) => root_element.querySelector(sel);
-	const today = frappe.datetime.get_today();
-	const SHIFT_HOURS = { Early: 9, Late: 9 };
-	const SHIFT_START = { Early: "07:00", Late: "11:00" };
-	const LATE_GRACE_MIN = 10;
-	const money = (v) => "$" + Math.round(v).toLocaleString();
-	const monday = (d) => {
-		const dt = frappe.datetime.str_to_obj(d);
-		const back = (dt.getDay() + 6) % 7;
-		return frappe.datetime.add_days(d, -back);
+	const esc = (v) => frappe.utils.escape_html(String(v == null ? "" : v));
+	const money = (v) => "HK$" + Math.round(v).toLocaleString();
+	const hm = (dt) => (dt ? String(dt).slice(11, 16) : "");
+	const API = "happy_kitchen.hk_operations.hr_daily_api.";
+	const initials = (name) => esc(String(name).slice(0, 2).toUpperCase());
+	const STATE = {
+		missing: ["✕", "Not clocked in", "bad"], in: ["●", "Clocked in", "ok"],
+		done: ["✓", "Finished", "ok"], upcoming: ["○", "Not started", ""],
 	};
+	let busy = false;
 
-	async function load() {
-		$(".date").textContent = moment(today).format("dddd D MMMM");
-		const weekStart = monday(today);
-		const weekEnd = frappe.datetime.add_days(weekStart, 6);
-		const [emps, shifts, checkins, openLeave, onLeave] = await Promise.all([
-			frappe.db.get_list("Employee", {
-				filters: { status: "Active" },
-				fields: ["name", "employee_name", "hk_short_name", "hk_hourly_cost", "hk_cert_expiry"],
-				limit: 200,
-			}),
-			frappe.db.get_list("Shift Assignment", {
-				filters: [["docstatus", "=", 1], ["status", "=", "Active"], ["start_date", "between", [weekStart, weekEnd]]],
-				fields: ["employee", "shift_type", "start_date"],
-				limit: 1000,
-			}),
-			frappe.db.get_list("Employee Checkin", {
-				filters: [["time", ">=", today + " 00:00:00"]],
-				fields: ["employee", "log_type", "time"],
-				order_by: "time asc",
-				limit: 1000,
-			}),
-			frappe.db.get_list("Leave Application", {
-				filters: { docstatus: 0, status: "Open" },
-				fields: ["name", "employee", "employee_name", "leave_type", "from_date", "to_date", "total_leave_days"],
-				order_by: "from_date asc",
-				limit: 50,
-			}),
-			frappe.db.get_list("Leave Application", {
-				filters: [["docstatus", "=", 1], ["status", "=", "Approved"], ["from_date", "<=", today], ["to_date", ">=", today]],
-				fields: ["employee"],
-				limit: 200,
-			}),
-		]);
-		const emp = Object.fromEntries(emps.map((e) => [e.name, e]));
-		const short = (id) => (emp[id] && (emp[id].hk_short_name || emp[id].employee_name)) || id;
-		const off = new Set(onLeave.map((l) => l.employee));
+	function showError(text) {
+		const e = $(".error");
+		e.hidden = !text;
+		e.textContent = text || "";
+	}
 
-		const todayShifts = shifts.filter((s) => s.start_date === today && !off.has(s.employee) && emp[s.employee]);
-		const lastLog = {};
-		const worked = {};
-		for (const c of checkins) {
-			if (c.log_type === "IN") lastLog[c.employee] = c;
-			else if (lastLog[c.employee] && lastLog[c.employee].log_type === "IN") {
-				const h = (frappe.datetime.str_to_obj(c.time) - frappe.datetime.str_to_obj(lastLog[c.employee].time)) / 36e5;
-				worked[c.employee] = (worked[c.employee] || 0) + h;
-				lastLog[c.employee] = c;
-			} else lastLog[c.employee] = c;
-		}
-		const now = frappe.datetime.str_to_obj(frappe.datetime.now_datetime());
-		for (const [id, log] of Object.entries(lastLog)) {
-			if (log.log_type === "IN") worked[id] = (worked[id] || 0) + (now - frappe.datetime.str_to_obj(log.time)) / 36e5;
-		}
-		const clockedIn = Object.values(lastLog).filter((l) => l.log_type === "IN").length;
-		const late = todayShifts.filter((s) => {
-			if (lastLog[s.employee]) return false;
-			const start = frappe.datetime.str_to_obj(`${today} ${SHIFT_START[s.shift_type] || "00:00"}:00`);
-			return now - start > LATE_GRACE_MIN * 6e4;
-		});
-		const plannedToday = todayShifts.reduce((t, s) => t + (SHIFT_HOURS[s.shift_type] || 9) * (emp[s.employee].hk_hourly_cost || 0), 0);
-		const hoursToday = todayShifts.reduce((t, s) => t + (SHIFT_HOURS[s.shift_type] || 9), 0);
-		const actualToday = Object.entries(worked).reduce((t, [id, h]) => t + h * ((emp[id] && emp[id].hk_hourly_cost) || 0), 0);
-		const plannedWeek = shifts.filter((s) => emp[s.employee])
-			.reduce((t, s) => t + (SHIFT_HOURS[s.shift_type] || 9) * (emp[s.employee].hk_hourly_cost || 0), 0);
+	function card(label, value, note, cls) {
+		return `<div class="card m"><p class="l">${label}</p><p class="v">${value}</p><p class="s ${cls || ""}">${note}</p></div>`;
+	}
 
-		const card = (label, value, note, cls) =>
-			`<div class="card m"><p class="l">${label}</p><p class="v">${value}</p><p class="s ${cls || ""}">${note}</p></div>`;
+	function rosterRow(r) {
+		const [icon, label, tone] = STATE[r.state];
+		const when = r.state === "missing" ? ` ${hm(r.start)}` : r.in_time ? ` ${hm(r.in_time)}` : "";
+		return `<div class="rrow"><div class="grow"><b>${esc(r.name)}</b><span class="s"> ${esc(r.shift)} ${hm(r.start)}–${hm(r.end)}</span></div>` +
+			`<span class="chip ${tone}"><span aria-hidden="true">${icon}</span> ${label}${when}</span></div>`;
+	}
+
+	function draw(o) {
+		const c = o.counts;
+		$(".date").textContent = moment(o.today).format("dddd D MMMM");
+		$(".asof").textContent = `${__("as of")} ${hm(o.now)}`;
 		$(".metrics").innerHTML =
-			card("Active staff", emps.length, "All employment types") +
-			card("On shift today 今日當值", `${todayShifts.length} <span>/ ${emps.length}</span>`,
-				off.size ? `${off.size} on time off` : todayShifts.length ? "From the roster" : "No shifts on the roster") +
-			card("Clocked in 已打卡", clockedIn,
-				late.length ? frappe.utils.escape_html(late.map((s) => short(s.employee)).join(", ")) + " not in yet"
-					: todayShifts.length ? "Everyone on time" : "No shifts to check", late.length ? "warn" : "") +
-			card("Awaiting approval", openLeave.length, openLeave.length ? "Time-off requests" : "You're all caught up");
-		$(".costs").innerHTML = `
-			<div class="line"><span>Today<small>${hoursToday} hrs planned · ${money(actualToday)} so far</small></span><b>${money(plannedToday)}</b></div>
-			<div class="line"><span>This week<small>Planned from the roster</small></span><b>${money(plannedWeek)}</b></div>`;
+			card("Active staff", c.active, "All employment types") +
+			card("Scheduled today 今日當值", c.scheduled, c.on_leave ? `${c.on_leave} on approved time off · ${c.not_scheduled} off` : `${c.not_scheduled} off (not scheduled)`) +
+			card("Clocked in 已打卡", `${c.clocked_in} <span>of ${c.scheduled}</span>`, c.missing ? `${c.missing} not in yet: review` : c.scheduled ? "Everyone on time" : "No shifts to check", c.missing ? "warn" : "") +
+			card("Needs attention", c.attention, c.attention ? "Requests and checks below" : "You're all caught up");
+
+		const miss = o.roster.filter((r) => r.state === "missing");
+		$(".exceptions").innerHTML = miss.length
+			? `<div class="alert"><b>Not clocked in (${miss.length})</b>` + miss.map((r) =>
+				`<div class="row"><div class="av warn">${initials(r.name)}</div><div class="grow"><p>${esc(r.name)} · ${esc(r.shift)} ${hm(r.start)}–${hm(r.end)}</p>` +
+				`<p class="s">No clock-in recorded since ${hm(r.start)} (${r.minutes_late} min). For review only: this does not mark an absence.</p></div>` +
+				`<a class="small" href="/desk/employee-checkin?employee=${encodeURIComponent(r.employee)}">View clock-ins</a></div>`).join("") + "</div>"
+			: "";
 
 		const items = [];
-		for (const l of openLeave) {
-			items.push(`<div class="row" data-leave="${l.name}">
-				<div class="av">${frappe.utils.escape_html(short(l.employee).slice(0, 2).toUpperCase())}</div>
-				<div class="grow"><p>${frappe.utils.escape_html(short(l.employee))} · ${frappe.utils.escape_html(l.leave_type)}</p>
-				<p class="s">${frappe.datetime.str_to_user(l.from_date)} – ${frappe.datetime.str_to_user(l.to_date)} · ${l.total_leave_days} day(s)</p></div>
-				<button class="small" data-act="Approved">Approve</button>
-				<button class="small" data-act="Rejected">Decline</button></div>`);
+		for (const l of o.leave) {
+			items.push(`<div class="row" data-leave="${esc(l.name)}"><div class="av">${initials(l.name_short)}</div>` +
+				`<div class="grow"><p>${esc(l.name_short)} · ${esc(l.leave_type)}</p><p class="s">${frappe.datetime.str_to_user(l.from_date)} – ${frappe.datetime.str_to_user(l.to_date)} · ${l.total_leave_days} day(s)</p></div>` +
+				`<button class="small" data-act="Approved">Approve</button><button class="small" data-act="Rejected">Reject</button></div>`);
 		}
-		const soon = frappe.datetime.add_days(today, 30);
-		for (const e of emps.filter((e) => e.hk_cert_expiry && e.hk_cert_expiry <= soon)) {
-			const days = frappe.datetime.get_day_diff(e.hk_cert_expiry, today);
-			items.push(`<div class="row"><div class="av warn">${frappe.utils.escape_html(short(e.name).slice(0, 2).toUpperCase())}</div>
-				<div class="grow"><p>${frappe.utils.escape_html(short(e.name))} · hygiene cert</p>
-				<p class="s ${days < 0 ? "warn" : ""}">${days < 0 ? "Expired " + -days + " days ago" : "Expires in " + days + " days"}</p></div>
-				<a class="small" href="/desk/employee/${encodeURIComponent(e.name)}">Update</a></div>`);
+		for (const t of o.overtime) {
+			items.push(`<div class="row"><div class="av">${initials(t.name_short)}</div><div class="grow"><p>${esc(t.name_short)} · Overtime</p>` +
+				`<p class="s">${frappe.datetime.str_to_user(t.date)} · ${t.hours} h · Draft, waiting for approval</p></div>` +
+				`<a class="small" href="/desk/overtime-entry/${encodeURIComponent(t.name)}">Review</a></div>`);
 		}
-		$(".waiting-title").textContent = items.length ? "Waiting on you" : "Nothing waiting on you";
-		$(".waiting").innerHTML = items.length ? items.join("") : `<p class="s">No time-off requests to approve. New requests will appear here.</p>`;
+		for (const t of o.certs) {
+			items.push(`<div class="row"><div class="av warn">${initials(t.name_short)}</div><div class="grow"><p>${esc(t.name_short)} · hygiene cert</p>` +
+				`<p class="s ${t.days < 0 ? "warn" : ""}">${t.days < 0 ? "Expired " + -t.days + " days ago" : "Expires in " + t.days + " days"}</p></div>` +
+				`<a class="small" href="/desk/employee/${encodeURIComponent(t.employee)}">Update</a></div>`);
+		}
+		$(".waiting").innerHTML = items.length ? items.join("") : (miss.length ? "" : `<p class="s">Nothing needs a decision. New requests will appear here.</p>`);
+
+		const rows = o.roster;
+		$(".preview").innerHTML = rows.length ? rows.slice(0, 8).map(rosterRow).join("") : `<p class="s">No shifts on the roster today.</p>`;
+		$(".notes").textContent = rows.length > 8 ? `Showing 8 of ${rows.length}. Open the full roster for everyone. Off means not scheduled.` : "Off means not scheduled: it is not absence or leave.";
+		$(".costs").innerHTML =
+			`<div class="line"><span>Today<small>${o.costs.hours_today} planned hours</small></span><b>${money(o.costs.today)}</b></div>` +
+			`<div class="line"><span>This week<small>Planned from the roster</small></span><b>${money(o.costs.week)}</b></div>`;
+	}
+
+	async function load() {
+		try {
+			draw(await frappe.xcall(API + "overview"));
+			showError("");
+		} catch (e) {
+			showError("Couldn't load today's overview. Check your connection and refresh. You may not have access to this screen.");
+		}
 	}
 
 	root_element.addEventListener("click", async (ev) => {
 		const btn = ev.target.closest("button[data-act]");
 		if (btn) {
-			const name = btn.closest("[data-leave]").dataset.leave;
-			btn.disabled = true;
-			const doc = (await frappe.call("frappe.client.get", { doctype: "Leave Application", name })).message;
-			doc.status = btn.dataset.act;
-			await frappe.call("frappe.client.submit", { doc });
-			frappe.show_alert({ message: btn.dataset.act === "Approved" ? "Time off approved" : "Time off declined", indicator: "green" });
-			return load();
+			if (busy) return; // one decision at a time
+			busy = true;
+			const row = btn.closest("[data-leave]");
+			row.querySelectorAll("button").forEach((b) => (b.disabled = true));
+			try {
+				const doc = (await frappe.call("frappe.client.get", { doctype: "Leave Application", name: row.dataset.leave })).message;
+				doc.status = btn.dataset.act;
+				await frappe.call("frappe.client.submit", { doc });
+				frappe.show_alert({ message: btn.dataset.act === "Approved" ? "Time off approved" : "Time off rejected", indicator: "green" });
+				await load();
+			} catch (e) {
+				row.querySelectorAll("button").forEach((b) => (b.disabled = false));
+				showError("That request wasn't changed. It may already have been decided or you may not have permission. Refresh to see its current state.");
+			} finally { busy = false; }
+			return;
 		}
 		if (ev.target.closest(".book")) return hk_book_time_off(load);
 	});
@@ -143,16 +122,18 @@
 			primary_action_label: "Book",
 			async primary_action(v) {
 				if (v.to_date < v.from_date) return frappe.msgprint("The end date is before the start date.");
-				const company = frappe.defaults.get_default("company");
-				await frappe.call("frappe.client.insert", { doc: {
-					doctype: "Leave Application", employee: v.employee, leave_type: v.leave_type, company,
-					from_date: v.from_date, to_date: v.to_date, half_day: v.half_day ? 1 : 0,
-					half_day_date: v.half_day ? v.from_date : null, description: v.reason,
-					status: "Approved", docstatus: 1,
-				} });
-				d.hide();
-				frappe.show_alert({ message: "Time off booked", indicator: "green" });
-				after && after();
+				if (busy) return;
+				busy = true;
+				try {
+					await frappe.call("frappe.client.insert", { doc: {
+						doctype: "Leave Application", employee: v.employee, leave_type: v.leave_type, company: frappe.defaults.get_default("company"),
+						from_date: v.from_date, to_date: v.to_date, half_day: v.half_day ? 1 : 0,
+						half_day_date: v.half_day ? v.from_date : null, description: v.reason, status: "Approved", docstatus: 1,
+					} });
+					d.hide();
+					frappe.show_alert({ message: "Time off booked", indicator: "green" });
+					after && after();
+				} finally { busy = false; }
 			},
 		});
 		d.show();

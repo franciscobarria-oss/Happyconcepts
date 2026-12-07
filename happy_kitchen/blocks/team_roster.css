@@ -59,4 +59,13 @@
 .hk-roster .cell.lv { background: var(--hr-soft); color: var(--hr-muted); }
 .hk-roster .dbtn.on { background: var(--hr-tint); border-color: var(--hr-accent); }
 .hk-roster .dept { border: 1px solid var(--hr-line); border-radius: 6px; padding: 4px 8px; background: var(--hr-card); color: var(--hr-ink); font-size: 12px; max-width: 180px; }
-.hk-roster .noshift { background: var(--hr-tint); color: var(--hr-accent); border-radius: 6px; padding: 10px 12px; margin: 8px 0; font-weight: 600; font-size: 12px; }
+.hk-roster .exceptions { background: var(--hr-tint); color: var(--hr-accent); border-radius: 8px; padding: 10px 12px; margin: 8px 0; font-size: 13px; }
+.hk-roster .exceptions span { color: var(--hr-ink); }
+.hk-roster .flag { display: inline-block; margin-left: 6px; background: var(--hr-tint); color: var(--hr-accent); border: 1px solid var(--hr-accent); border-radius: 999px; padding: 1px 8px; font-size: 11px; font-weight: 600; }
+.hk-roster .status { margin: 8px 0 0; min-height: 1em; font-size: 12px; color: var(--hr-muted); }
+/* compact week grid: every person and shift stays, rows are tighter (touch cells keep 44px on tablet) */
+.hk-roster:not(.tablet) .cell { min-height: 32px; font-size: 12px; }
+.hk-roster:not(.tablet) .grid { gap: 3px; }
+.hk-roster .btn, .hk-roster .dept, .hk-roster .cell, .hk-roster .dbtn { min-height: 32px; }
+.hk-roster.tablet .btn, .hk-roster.tablet .dept, .hk-roster.tablet .cell, .hk-roster.tablet .dbtn, .hk-roster.tablet .drow .cell { min-height: 44px; }
+.hk-roster :focus-visible { outline: 2px solid var(--hr-ink); outline-offset: 2px; }
