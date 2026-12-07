@@ -19,10 +19,10 @@ after_migrate = [
 # Desk-wide CSS/JS. /assets is served with a long cache lifetime and these files are not
 # bundled, so each URL carries ?v=<_HK_ASSET_VERSION>.
 # Bump _HK_ASSET_VERSION whenever any file listed in app_include_css / app_include_js changes.
-_HK_ASSET_VERSION = "0.4.3"
+_HK_ASSET_VERSION = "0.4.8"
 # Happy Concepts desk theme: always loaded, only active under html.hk-theme, which
 # hk_theme.js sets from boot (Recipe Settings > "Happy Concepts desk theme", see theme.py).
-_APP_CSS = ["css/hk_theme.css", "css/hk_tablet.css"]
+_APP_CSS = ["css/hk_theme.css", "css/hk_tablet.css", "css/hr_design.css"]
 _APP_JS = [
 	"js/hk_device.js",  # desktop / tablet / phone class on <html>
 	"js/hk_tablet.js",  # tablet top tab bar (Today / Production / Orders / Stock / More)
@@ -50,12 +50,15 @@ doctype_js = {
 	"Sales Order": "public/js/sales_order.js",
 	"Gmail Settings": "public/js/gmail_settings.js",
 	"Email Order": "public/js/email_order.js",
+	"Sample Request": "public/js/sample_request.js",
 }
 
 # Draft / Confirmed / Completed badge on the Sales Order list and form (hk_operations/order_stage.py)
 doctype_list_js = {
 	"Item": "public/js/item_list.js",
 	"Sales Order": "public/js/sales_order_list.js",
+	"Sample Request": "public/js/sample_request_list.js",
+	"Leave Allocation": "public/js/leave_allocation_list.js",
 }
 
 jinja = {
@@ -66,6 +69,7 @@ jinja = {
 }
 
 doc_events = {
+	"Leave Application": {"validate": "happy_kitchen.hk_operations.hr_api.leave_application_validate"},
 	"Item": {
 		"validate": [
 			"happy_kitchen.hk_operations.sku_api.item_validate",
@@ -88,7 +92,8 @@ doc_events = {
 	},
 	"Sales Order": {
 		# one Label Job per line (see hk_operations/labels.py)
-		"on_submit": "happy_kitchen.hk_operations.labels.on_sales_order_submit",
+		"on_submit": ["happy_kitchen.hk_operations.labels.on_sales_order_submit",
+		              "happy_kitchen.hk_operations.sample_request_api.on_sales_order_submit"],
 		"on_cancel": "happy_kitchen.hk_operations.labels.on_sales_order_cancel",
 		# a change to the items after the order came from an email, or after it was submitted, is kept in Order Revision
 		"validate": "happy_kitchen.hk_operations.revisions_api.track",
@@ -105,7 +110,8 @@ scheduler_events = {
 	          "happy_kitchen.hk_operations.continuous_api.scheduled_check",
 	          "happy_kitchen.hk_operations.hr_api.scheduled_allocation",
 	          "happy_kitchen.hk_operations.order_stage_api.auto_complete_due",
-	          "happy_kitchen.recipe_management.document_reader.clean_old"],
+	          "happy_kitchen.recipe_management.document_reader.clean_old",
+	          "happy_kitchen.hk_operations.sample_request_api.scheduled_refresh"],
 	"cron": {"*/15 * * * *": [
 		"happy_kitchen.hk_operations.gmail_orders.scheduled_fetch",
 		"happy_kitchen.hk_compliance.api.scheduled_runs",  # Kitchen Checks: due runs, overdue alerts

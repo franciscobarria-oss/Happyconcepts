@@ -60,3 +60,37 @@ def test_mpf_free_period():
 def test_row_net():
 	r = p.pay_row(p.MONTHLY, monthly_base=20000)
 	assert r["mpf_employee"] == 1000 and r["net"] == 19000
+
+
+def test_paid_days_and_pro_rata():
+	first, last = date(2026, 11, 1), date(2026, 11, 30)
+	assert p.paid_days(first, last, date(2026, 11, 10)) == (21, 30)
+	assert p.paid_days(first, last, date(2026, 11, 1)) == (30, 30)
+	assert p.paid_days(first, last, date(2023, 1, 1), date(2026, 11, 17)) == (17, 30)
+	assert p.pro_rata(28000, 21, 30) == 19600 and p.pro_rata(25000, 30, 30) == 25000
+	r = p.pay_row(p.MONTHLY, monthly_base=28000, days=21, month_days=30)
+	assert r["basic"] == 19600 and r["rate"] == 28000
+
+
+def test_two_lines_one_mpf():
+	pt = p.pay_row(p.HOURLY, hourly_rate=85, hours=40)
+	ft = p.pay_row(p.MONTHLY, monthly_base=28000, days=21, month_days=30)
+	rows = p.month_mpf_on_last([pt, ft], check_note="check MPF")
+	assert rows[0]["mpf_employee"] == 0 and rows[0]["net"] == 3400
+	assert rows[1]["mpf_employee"] == 1150 and "check MPF" in rows[1]["mpf_note"]
+	both = p.combine(rows)
+	assert both["total"] == 23000 and both["net"] == 21850 and len(both["lines"]) == 2
+
+
+def test_mpf_free_period_from_first_clockin():
+	first_in = date(2026, 10, 7)   # contract only starts 10 Nov
+	assert p.mpf(11220, first_in, date(2026, 10, 31))["mpf_employee"] == 0
+	assert p.mpf(19600, first_in, date(2026, 11, 30))["mpf_note"].startswith("30-day")
+
+
+def test_unclosed_shifts_flagged_not_filled():
+	d = datetime
+	c = [("IN", d(2026, 10, 1, 9)), ("IN", d(2026, 10, 2, 9)), ("OUT", d(2026, 10, 2, 17)), ("IN", d(2026, 10, 3, 9))]
+	assert p.unclosed_shifts(c, date(2026, 10, 1), date(2026, 10, 31)) == 2
+	assert p.worked_hours(c, date(2026, 10, 1), date(2026, 10, 31)) == 8
+	assert "2 shifts with no clock-out" in p.problems({"rate": 1, "bank_ac_no": "x", "type": p.HOURLY, "hours": 8, "no_clockout": 2})

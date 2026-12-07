@@ -434,3 +434,13 @@ def test_parse_lines_sodexo_row():
 	assert [(l["external_sku"], l["description"], l["qty"], l["po_rate"], l["po_no"], l["delivery_date"]) for l in lines] == [
 		("CA05N4HA", "Black Sesame Roll", 200.0, 4.0, "P90S6SR5", "2026-11-07"),
 		("RC016", "Chocolate Chunk Cookie", 1200.0, 3.0, "P90S6SR5", "2026-11-07")]
+
+
+def test_fetch_pdfs_reports_failed_downloads():
+	def fetch(att):
+		if att["filename"] == "bad.pdf":
+			raise OSError("gmail down")
+		return b"x"
+
+	files, failed = eo.fetch_pdfs([{"filename": "a.pdf"}, {"filename": "bad.pdf"}], fetch)
+	assert files == [("a.pdf", b"x")] and failed == ["bad.pdf"]

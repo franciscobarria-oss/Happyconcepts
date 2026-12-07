@@ -10,14 +10,17 @@ FIELDS = (("html", "html"), ("script", "js"), ("style", "css"))
 
 
 def read_block(stem, blocks_dir=BLOCKS_DIR):
+	"""`stem` may be a list of stems: their files are joined into one block."""
+	stems = [stem] if isinstance(stem, str) else list(stem)
 	values = {}
 	for field, ext in FIELDS:
-		path = os.path.join(blocks_dir, f"{stem}.{ext}")
-		if os.path.exists(path):
-			with open(path, encoding="utf-8") as f:
-				values[field] = f.read()
-		else:
-			values[field] = ""
+		parts = []
+		for name in stems:
+			path = os.path.join(blocks_dir, f"{name}.{ext}")
+			if os.path.exists(path):
+				with open(path, encoding="utf-8") as f:
+					parts.append(f.read())
+		values[field] = "\n".join(parts)
 	if not any(values.values()):
 		raise FileNotFoundError(f"No block files for '{stem}' in {blocks_dir}")
 	return values

@@ -149,11 +149,12 @@ def _take(client, message_id: str, s) -> str:
 		order.status = "Ignored"
 		order.insert(ignore_permissions=True)
 		return order.status
-	files = _pdf_files(client, message_id, payload)
+	files, failed = _pdf_files(client, message_id, payload)
 	order.body = email_orders.join_attachment_text(
 		email_orders.body_text(payload, forward=email_orders.is_forward(subject)), [(n, pdf_text(raw)) for n, raw in files])
 	order.insert(ignore_permissions=True)
 	_save_files(order, files)
+	_note_failed(order, failed)
 	point = f"hk_email_{frappe.generate_hash(length=8)}"
 	frappe.db.savepoint(point)
 	try:
@@ -167,22 +168,22 @@ def _take(client, message_id: str, s) -> str:
 	return order.status
 
 
-def _pdf_files(client, message_id: str, payload: dict) -> list[tuple[str, bytes]]:
-	"""(file name, bytes) of each PDF attached to the message; one that cannot be fetched is skipped."""
+def _pdf_files(client, message_id: str, payload: dict) -> tuple[list[tuple[str, bytes]], list[str]]:
+	"""((file name, bytes) of each PDF attached to the message, names of those that could not be fetched)."""
 	import base64
 
-	out = []
-	for att in email_orders.pdf_attachments(payload):
-		try:
-			if att.get("data"):
-				data = att["data"]
-				raw = base64.urlsafe_b64decode(data + "=" * (-len(data) % 4))
-			else:
-				raw = client.get_attachment(message_id, att["attachment_id"])
-			out.append((att["filename"], raw))
-		except Exception:
-			continue
-	return out
+	def fetch(att):
+		if att.get("data"):
+			data = att["data"]
+			return base64.urlsafe_b64decode(data + "=" * (-len(data) % 4))
+		return client.get_attachment(message_id, att["attachment_id"])
+
+	return email_orders.fetch_pdfs(email_orders.pdf_attachments(payload), fetch)
+
+
+def _note_failed(order, failed: list[str]):
+	if failed:
+		order.add_comment("Info", _("Could not download these attachments, so the order was read without them: {0}").format(", ".join(failed)))
 
 
 def pdf_text(raw: bytes) -> str:
@@ -737,13 +738,14 @@ def reprocess(name: str):
 	subject = email_orders.header(payload, "Subject") or order.subject or ""
 	order.sender_name, order.sender_email, order.forwarded_by = email_orders.original_sender(
 		payload, subject, s.skip_reply_senders)
-	files = _pdf_files(client, order.message_id, payload)
+	files, failed = _pdf_files(client, order.message_id, payload)
 	order.body = email_orders.join_attachment_text(
 		email_orders.body_text(payload, forward=email_orders.is_forward(subject)), [(n, pdf_text(raw)) for n, raw in files])
 	order.error = ""
 	order.save(ignore_permissions=True)
 	if not frappe.get_all("File", filters={"attached_to_doctype": "Email Order", "attached_to_name": order.name}):
 		_save_files(order, files)
+	_note_failed(order, failed)
 	process(order, lead_days=int(s.default_lead_days or 1), prior=find_prior(order))
 	return frappe.db.get_value("Email Order", name, "status")
 

@@ -2,7 +2,9 @@
 tests/test_pay_sheet.py).
 
 One row per employee per month: monthly staff are paid their monthly base, hourly staff
-hours x hourly rate. Approved overtime is added on top (amount comes from the Overtime Entry,
+hours x hourly rate. A monthly salary is pro rata by calendar days in a month the person only partly covers. Someone who
+moved from part-time to monthly gets a part-time line for the hours before the change and a monthly
+line from it (Francisco, 2026-12-01). Approved overtime is added on top (amount comes from the Overtime Entry,
 already worked out with its rate). The slip is information only: the payroll provider's payslip
 stays the official one. Statutory holiday pay and MPF lines are not included yet."""
 
@@ -56,6 +58,56 @@ def worked_hours(checkins: list[tuple[str, datetime]], first: date, last: date) 
 	return round(total, 2)
 
 
+def unclosed_shifts(checkins: list[tuple[str, datetime]], first: date, last: date) -> int:
+	"""INs in [first, last] never followed by an OUT (same pairing as worked_hours). Only flagged, never filled."""
+	n, start = 0, None
+	for log_type, when in sorted(checkins, key=lambda c: c[1]):
+		if log_type == "IN":
+			n += start is not None and first <= start.date() <= last
+			start = when
+		elif log_type == "OUT":
+			start = None
+	return n + (start is not None and first <= start.date() <= last)
+
+
+def paid_days(first: date, last: date, joined: date | None = None, relieving: date | None = None) -> tuple[int, int]:
+	"""(calendar days of the month the person is on the monthly salary, days in the month)."""
+	start = max(first, joined) if joined else first
+	end = min(last, relieving) if relieving else last
+	return max(0, (end - start).days + 1), (last - first).days + 1
+
+
+def pro_rata(amount, days: int, month_days: int) -> float:
+	return money(flt(amount) * days / month_days) if days < month_days else money(amount)
+
+
+def month_mpf_on_last(rows: list[dict], joined=None, last_day=None, check_note="") -> list[dict]:
+	"""MPF is worked out once on the month's whole income and shown on the last line."""
+	total = money(sum(r["total"] for r in rows))
+	m = mpf(total, joined, last_day)
+	if check_note:
+		m["mpf_note"] = "; ".join(n for n in (m["mpf_note"], check_note) if n)
+	out = []
+	for i, r in enumerate(rows):
+		is_last = i == len(rows) - 1
+		row = {**r, **(m if is_last else {"mpf_employee": 0.0, "mpf_employer": 0.0,
+		                                   "mpf_note": "MPF for the month is on the FT line"})}
+		row["net"] = money(row["total"] - row["mpf_employee"])
+		out.append(row)
+	return out
+
+
+def combine(rows: list[dict]) -> dict:
+	"""One line for the payment slip when a month has a part-time and a monthly line."""
+	if len(rows) == 1:
+		return rows[0]
+	out = dict(rows[-1])
+	for key in ("hours", "basic", "ot_hours", "overtime", "total", "mpf_employee", "mpf_employer", "net"):
+		out[key] = money(sum(r[key] for r in rows))
+	out["lines"] = rows
+	return out
+
+
 def contract_type(declared, monthly_base, hourly_rate) -> str:
 	if declared in (MONTHLY, HOURLY):
 		return declared
@@ -82,12 +134,15 @@ def mpf(relevant_income, joined=None, last_day=None) -> dict:
 
 
 def pay_row(kind, monthly_base=0, hourly_rate=0, hours=0, ot_hours=0, ot_amount=0, joined=None,
-            last_day=None) -> dict:
-	"""Pay for the month. Monthly: base salary (hours shown for information). Hourly: hours x rate.
+            last_day=None, days=None, month_days=None) -> dict:
+	"""Pay for the month. Monthly: base salary, pro rata when `days` < `month_days` (hours shown for
+	information). Hourly: hours x rate.
 	Total is the relevant income for MPF; net is total less the employee MPF."""
 	hours, ot_hours = round(flt(hours), 2), round(flt(ot_hours), 2)
 	if kind == MONTHLY:
 		rate, basic = money(monthly_base), money(monthly_base)
+		if days is not None and month_days:
+			basic = pro_rata(monthly_base, days, month_days)
 	else:
 		rate, basic = flt(hourly_rate), money(flt(hours) * flt(hourly_rate))
 	overtime = money(ot_amount)
@@ -106,6 +161,8 @@ def problems(row: dict) -> list[str]:
 		out.append("No rate set")
 	if row.get("type") == HOURLY and not row.get("hours"):
 		out.append("No hours")
+	if row.get("no_clockout"):
+		out.append(f"{row['no_clockout']} shifts with no clock-out")
 	if not row.get("bank_ac_no"):
 		out.append("No bank account")
 	return out

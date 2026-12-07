@@ -350,4 +350,8 @@ def kitchen_today() -> dict:
 
 	out["waiting"].extend(hr_lines())
 
+	from happy_kitchen.hk_operations.sample_request_api import waiting_lines as sample_lines
+
+	out["waiting"].extend(sample_lines())
+
 	return out

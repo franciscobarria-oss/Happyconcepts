@@ -39,6 +39,10 @@ INSTALL_PATCHES = [
 	"happy_kitchen.patches.auto_complete_email_orders_on",
 	"happy_kitchen.patches.food_safety_checklists",
 	"happy_kitchen.patches.holiday_list_assignments",
+	"happy_kitchen.patches.hr_original_start",
+	"happy_kitchen.patches.hr_sh_adjust",
+	"happy_kitchen.patches.hr_al_carry",
+	"happy_kitchen.patches.hr_prior_hourly_rate",
 ]
 
 

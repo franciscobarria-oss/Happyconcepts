@@ -1,4 +1,4 @@
-// Custom HTML Block "HK Team Roster" — weekly roster grid. Tap a cell to cycle Off → Early → Late → Off.
+// Second script of the block "HK Team Today" — weekly roster grid. Tap a cell to cycle Off → Early → Late → Off.
 // Each cell is one submitted Shift Assignment (start_date = end_date = that day), made on the server
 // by hk_operations/team_api.roster_cycle.
 (async () => {
@@ -21,6 +21,9 @@
 	let day = today;
 	let state = { emps: [], cells: {}, leave: {} };
 	let busy = false;
+	let dept = "";
+	let today_status = {}; // employee -> today's attendance state, from the server (HR only)
+	const shown = () => state.emps.filter((e) => !dept || e.department === dept);
 
 	const key = (emp, date) => `${emp}|${date}`;
 
@@ -51,6 +54,10 @@
 			for (let d = l.from_date; d <= l.to_date; d = frappe.datetime.add_days(d, 1)) lv[key(l.employee, d)] = l.leave_type;
 		}
 		state = { emps, cells, leave: lv };
+		try {
+			const o = await frappe.xcall("happy_kitchen.hk_operations.hr_daily_api.overview");
+			today_status = Object.fromEntries(o.roster.map((r) => [r.employee, r]));
+		} catch (e) { today_status = {}; } // not allowed or not reachable: the roster still works
 		render();
 	}
 
@@ -60,12 +67,16 @@
 		$(".daybar").innerHTML = dates.map((d, i) =>
 			`<button class="dbtn ${d === day ? "on" : ""} ${d === today ? "today" : ""}" data-day="${d}"><small>${DAYS[i]}</small><b>${frappe.datetime.str_to_obj(d).getDate()}</b></button>`).join("");
 		const esc = frappe.utils.escape_html;
-		$(".dayrows").innerHTML = state.emps.map((e) => {
+		const missing = (e) => day === today && (today_status[e.name] || {}).state === "missing";
+		const tablet = $(".hk-roster").classList.contains("tablet");
+		const list = tablet ? shown().slice().sort((a, b) => Number(missing(b)) - Number(missing(a))) : shown();
+		$(".dayrows").innerHTML = list.map((e) => {
 			const k = key(e.name, day);
-			const nm = `<span class="nm">${esc(e.hk_short_name || e.employee_name)}</span>`;
+			const flag = missing(e) ? ` <span class="flag">${__("Not clocked in")}</span>` : "";
+			const nm = `<span class="nm">${esc(e.hk_short_name || e.employee_name)}${flag}</span>`;
 			if (state.leave[k]) return `<div class="drow">${nm}<span class="cell lv">Time off</span></div>`;
 			const s = state.cells[k];
-			if (!s) return `<div class="drow">${nm}<button class="cell off" data-emp="${e.name}" data-date="${day}">Off</button></div>`;
+			if (!s) return `<div class="drow">${nm}<button class="cell off" data-emp="${e.name}" data-date="${day}">OFF</button></div>`;
 			return `<div class="drow">${nm}<button class="cell ${s.shift_type === "Early" ? "am" : "pm"}" data-emp="${e.name}" data-date="${day}">${s.shift_type}</button></div>`;
 		}).join("") || `<p class="muted">No staff yet</p>`;
 	}
@@ -77,7 +88,24 @@
 		root_element.querySelectorAll(".view-switch [data-view]").forEach((b) => b.classList.toggle("btn-primary", b.dataset.view === view));
 	}
 
+	function drawFilters() {
+		const depts = [...new Set(state.emps.map((e) => e.department).filter(Boolean))].sort();
+		if (dept && !depts.includes(dept)) dept = "";
+		$(".dept").innerHTML = [""].concat(depts).map((d) =>
+			`<option value="${frappe.utils.escape_html(d)}"${d === dept ? " selected" : ""}>${d ? frappe.utils.escape_html(d) : "All departments"}</option>`).join("");
+	}
+
+	function drawExceptions() {
+		const box = $(".exceptions");
+		const names = shown().filter((e) => day === today && (today_status[e.name] || {}).state === "missing")
+			.map((e) => frappe.utils.escape_html(e.hk_short_name || e.employee_name));
+		box.hidden = !names.length || view !== "day";
+		box.innerHTML = names.length ? `<b>${__("Not clocked in")}:</b> ${names.join(", ")}. <span>${__("For review only. This does not mark an absence.")}</span>` : "";
+	}
+
 	function render() {
+		drawFilters();
+		drawExceptions();
 		applyView();
 		if (view === "day") renderDay();
 		const dates = DAYS.map((_, i) => frappe.datetime.add_days(weekStart, i));
@@ -86,13 +114,13 @@
 		const head = `<span></span>` + dates.map((d, i) =>
 			`<span class="dh ${d === today ? "today" : ""}">${DAYS[i]}<br><small>${frappe.datetime.str_to_obj(d).getDate()}</small></span>`).join("") +
 			`<span class="dh r">Hrs</span><span class="dh r">Cost</span>`;
-		const rows = state.emps.map((e) => {
+		const rows = shown().map((e) => {
 			let hrs = 0;
 			const cells = dates.map((d, i) => {
 				const k = key(e.name, d);
 				if (state.leave[k]) return `<span class="cell lv" title="${frappe.utils.escape_html(state.leave[k])}">Time off</span>`;
 				const s = state.cells[k];
-				if (!s) return `<button class="cell off" data-emp="${e.name}" data-date="${d}">–</button>`;
+				if (!s) return `<button class="cell off" data-emp="${e.name}" data-date="${d}">OFF</button>`;
 				const h = SHIFT_HOURS[s.shift_type] || 9;
 				hrs += h;
 				dayTotals[i].h += h;
@@ -156,5 +184,10 @@
 		if (ev.target.closest(".copy")) return copyLastWeek();
 	});
 
+	root_element.addEventListener("change", (ev) => {
+		if (!ev.target.matches(".dept")) return;
+		dept = ev.target.value;
+		render();
+	});
 	await load();
 })();

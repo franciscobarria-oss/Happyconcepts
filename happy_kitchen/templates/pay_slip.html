@@ -13,9 +13,9 @@ td,th{border-bottom:1px solid #ccc;padding:5px;text-align:left}.n{text-align:rig
 </table>
 <table>
 <tr><th>Item 項目</th><th class="n">Hours 時數</th><th class="n">Rate 時薪/月薪</th><th class="n">HK$</th></tr>
-<tr><td>{{ "Monthly salary 月薪" if r.type == "Monthly" else "Hours worked 工作時數" }}</td>
-<td class="n">{{ "%.2f"|format(r.hours) }}</td><td class="n">{{ "%.2f"|format(r.rate) }}</td><td class="n">{{ "%.2f"|format(r.basic) }}</td></tr>
-<tr><td>Overtime 超時</td><td class="n">{{ "%.2f"|format(r.ot_hours) }}</td><td class="n"></td><td class="n">{{ "%.2f"|format(r.overtime) }}</td></tr>
+{% for l in (r.lines or [r]) %}<tr><td>{{ "Monthly salary 月薪" if l.type == "Monthly" else "Hours worked 工作時數" }}{% if l.tag %} ({{ l.tag }}){% endif %}{% if l.pro_rata %} &mdash; {{ l.pro_rata }}{% endif %}</td>
+<td class="n">{{ "%.2f"|format(l.hours) }}</td><td class="n">{{ "%.2f"|format(l.rate) }}</td><td class="n">{{ "%.2f"|format(l.basic) }}</td></tr>
+{% endfor %}<tr><td>Overtime 超時</td><td class="n">{{ "%.2f"|format(r.ot_hours) }}</td><td class="n"></td><td class="n">{{ "%.2f"|format(r.overtime) }}</td></tr>
 <tr class="total"><td>Total (relevant income) 總額</td><td></td><td></td><td class="n">{{ "%.2f"|format(r.total) }}</td></tr>
 <tr><td>Employee MPF 強積金（僱員）</td><td></td><td></td><td class="n">-{{ "%.2f"|format(r.mpf_employee) }}</td></tr>
 <tr class="total"><td>Net pay 實發薪酬</td><td></td><td></td><td class="n">{{ "%.2f"|format(r.net) }}</td></tr>

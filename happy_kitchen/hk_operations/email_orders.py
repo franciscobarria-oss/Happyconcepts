@@ -668,3 +668,14 @@ def match_outlet(text: str, customers: list[tuple]) -> str | None:
 def order_names(value: str | None) -> list[str]:
 	"""A customer's "names in order emails" field: one name per line (or separated by ";")."""
 	return [p.strip() for p in re.split(r"[\n;]+", value or "") if p.strip()]
+
+
+def fetch_pdfs(attachments: list[dict], fetch) -> tuple[list[tuple[str, bytes]], list[str]]:
+	"""(name, bytes) of each attachment `fetch` returns, and the names of those it raised on."""
+	files, failed = [], []
+	for att in attachments:
+		try:
+			files.append((att["filename"], fetch(att)))
+		except Exception:
+			failed.append(att["filename"])
+	return files, failed

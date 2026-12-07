@@ -1,0 +1,66 @@
+/* HR redesign (design of 2026-12-01). Everything is scoped under .hk-hr, so no other screen changes.
+   Colours, type, radius and padding read from the Figma file (Today dashboard frame, 2026-12-01). */
+.hk-hr {
+	--hr-bg: #f6f5f2; --hr-card: #fff; --hr-line: #e5e6e8; --hr-ink: #203047; --hr-muted: #657080;
+	--hr-accent: #a43422; --hr-accent-dark: #8a2818; --hr-tint: #f8ece6; --hr-soft: #f7f8f9;
+	--hr-radius: 14px; --hr-gap: 16px;
+	font-family: Inter, InterVariable, sans-serif; background: var(--hr-bg); color: var(--hr-ink); padding: 24px; min-height: calc(100vh - 110px);
+}
+.hk-hr h1 { font-size: 30px; font-weight: 600; line-height: 1.45; margin: 2px 0 4px; color: var(--hr-ink); }
+.hk-hr h2 { font-size: 18px; font-weight: 700; margin: 0 0 4px; color: var(--hr-ink); }
+.hk-hr h3 { font-size: 14px; font-weight: 700; margin: 0 0 8px; color: var(--hr-ink); }
+.hk-hr .hr-eyebrow { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--hr-muted); }
+.hk-hr .hr-muted { color: var(--hr-muted); font-size: 12px; }
+.hk-hr .hr-head { display: flex; justify-content: space-between; align-items: flex-end; gap: var(--hr-gap); flex-wrap: wrap; margin-bottom: 20px; }
+.hk-hr .hr-card { background: var(--hr-card); border: 1px solid var(--hr-line); border-radius: var(--hr-radius); padding: 24px; margin-bottom: var(--hr-gap); }
+.hk-hr .hr-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--hr-gap); }
+.hk-hr .hr-stats .hr-card strong { display: block; font-size: 18px; margin-top: 6px; }
+.hk-hr .hr-btn { border: 1px solid var(--hr-line); background: var(--hr-card); color: var(--hr-ink); border-radius: 8px; padding: 10px 16px; font-weight: 600; font-size: 13px; min-height: 36px; cursor: pointer; }
+.hk-hr .hr-btn:focus-visible, .hk-hr .hr-input:focus-visible { outline: 2px solid var(--hr-ink); outline-offset: 1px; }
+.hk-hr .hr-btn-primary { background: var(--hr-accent); border-color: var(--hr-accent); color: #fff; }
+.hk-hr .hr-btn-primary:hover { background: var(--hr-accent-dark); }
+.hk-hr .hr-btn:disabled { background: #eceef0; border-color: #eceef0; color: #9aa1ab; cursor: not-allowed; }
+.hk-hr .hr-link { background: none; border: 0; padding: 0; color: var(--hr-muted); font-size: 12px; cursor: pointer; }
+.hk-hr .hr-input { width: 100%; border: 1px solid var(--hr-line); background: var(--hr-soft); border-radius: 6px; padding: 9px 12px; color: var(--hr-ink); font-size: 14px; }
+.hk-hr .hr-tools { display: grid; grid-template-columns: minmax(180px, 1fr) auto auto; gap: 12px; margin-bottom: 14px; }
+.hk-hr .hr-tools .hr-input { width: auto; min-width: 150px; }
+.hk-hr .hr-scroll { overflow-x: auto; }
+.hk-hr table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.hk-hr th { background: var(--hr-soft); color: var(--hr-muted); font-size: 11px; font-weight: 600; text-align: left; padding: 10px 8px; vertical-align: bottom; }
+.hk-hr td { padding: 11px 8px; border-bottom: 1px solid var(--hr-line); vertical-align: middle; }
+.hk-hr tbody tr:hover { background: var(--hr-tint); }
+.hk-hr td a { color: var(--hr-ink); font-weight: 600; }
+.hk-hr .hr-book { color: var(--hr-accent); font-weight: 700; }
+.hk-hr .hr-foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-top: 12px; flex-wrap: wrap; }
+.hk-hr .hr-pages .hr-btn { margin-left: 4px; padding: 4px 12px; }
+.hk-hr .hr-pages .hr-btn[aria-current="page"] { background: var(--hr-tint); color: var(--hr-accent); }
+.hk-hr .hr-adjust { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 3fr); gap: var(--hr-gap); align-items: start; }
+.hk-hr .hr-two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 14px 0; }
+.hk-hr label { display: block; font-size: 12px; color: var(--hr-muted); margin-bottom: 4px; }
+.hk-hr .hr-current { font-size: 16px; }
+.hk-hr .hr-change { display: flex; justify-content: space-between; gap: 12px; background: var(--hr-tint); color: var(--hr-accent); border-radius: 6px; padding: 12px; font-weight: 600; margin-bottom: 14px; }
+.hk-hr textarea.hr-input { min-height: 110px; resize: vertical; }
+.hk-hr .hr-actions { display: flex; justify-content: flex-end; gap: 8px; margin: 14px 0 8px; }
+.hk-hr .hr-step b { display: block; color: var(--hr-accent); font-size: 11px; margin-top: 14px; }
+.hk-hr .hr-others { display: none; }
+@media (max-width: 1199px) { /* tablet: the rarely used leave types move under the person's name */
+	.hk-hr .hr-extra { display: none; }
+	.hk-hr .hr-others { display: block; }
+}
+@media (max-width: 899px) {
+	.hk-hr .hr-adjust { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+	.hk-hr { padding: 12px; }
+	.hk-hr .hr-stats, .hk-hr .hr-two, .hk-hr .hr-tools { grid-template-columns: 1fr; }
+}
+
+/* Staff Directory */
+.hk-hr .hr-count { display: flex; align-items: baseline; gap: 10px; }
+.hk-hr .hr-count strong { font-size: 32px; font-weight: 600; margin: 0; }
+.hk-hr .hr-tools-4 { grid-template-columns: minmax(180px, 1fr) auto auto auto; }
+.hk-hr .hr-chip { display: inline-block; background: var(--hr-soft); border-radius: 6px; padding: 3px 10px; font-size: 12px; font-weight: 600; }
+.hk-hr .hr-chip-ok { background: #e8f5ee; color: #246b45; }
+.hk-hr .hr-open { display: inline-block; padding: 6px 10px; font-size: 16px; }
+@media (max-width: 899px) { .hk-hr .hr-tools-4 { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 600px) { .hk-hr .hr-tools-4 { grid-template-columns: 1fr; } }

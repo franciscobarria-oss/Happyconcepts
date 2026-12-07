@@ -1,7 +1,7 @@
 {
  "app": "happy_kitchen",
  "charts": [],
- "content": "[{\"id\": \"hk-h0\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h5\\\"><b>Orders</b></span>\", \"col\": 12}}, {\"id\": \"hk-s1\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Email Orders\", \"col\": 3}}, {\"id\": \"hk-s2\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Sales Orders\", \"col\": 3}}, {\"id\": \"hk-s3\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Order Revisions\", \"col\": 3}}, {\"id\": \"hk-s4\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Delivery Notes\", \"col\": 3}}, {\"id\": \"hk-s5\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Samples Sent\", \"col\": 3}}, {\"id\": \"hk-h1\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h5\\\"><b>Customers</b></span>\", \"col\": 12}}, {\"id\": \"hk-s6\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Customers\", \"col\": 3}}, {\"id\": \"hk-s7\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Client Spec Sheets\", \"col\": 3}}, {\"id\": \"hk-h2\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h5\\\"><b>Settings</b></span>\", \"col\": 12}}, {\"id\": \"hk-s8\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Gmail Settings\", \"col\": 3}}]",
+ "content": "[{\"id\": \"hk-h0\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h5\\\"><b>Orders</b></span>\", \"col\": 12}}, {\"id\": \"hk-s1\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Email Orders\", \"col\": 3}}, {\"id\": \"hk-s2\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Sales Orders\", \"col\": 3}}, {\"id\": \"hk-s3\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Order Revisions\", \"col\": 3}}, {\"id\": \"hk-s4\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Delivery Notes\", \"col\": 3}}, {\"id\": \"hk-s5\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Samples Sent\", \"col\": 3}}, {\"id\": \"hk-sr0\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Sample Requests\", \"col\": 3}}, {\"id\": \"hk-sr1\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Sample Sheet\", \"col\": 3}}, {\"id\": \"hk-sr2\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Sample Conversion\", \"col\": 3}}, {\"id\": \"hk-h1\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h5\\\"><b>Customers</b></span>\", \"col\": 12}}, {\"id\": \"hk-s6\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Customers\", \"col\": 3}}, {\"id\": \"hk-s7\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Client Spec Sheets\", \"col\": 3}}, {\"id\": \"hk-h2\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h5\\\"><b>Settings</b></span>\", \"col\": 12}}, {\"id\": \"hk-s8\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Gmail Settings\", \"col\": 3}}]",
  "creation": "2026-11-20 12:00:00.000000",
  "custom_blocks": [],
  "docstatus": 0,
@@ -13,7 +13,7 @@
  "is_hidden": 0,
  "label": "Sales",
  "links": [],
- "modified": "2026-11-20 12:00:00.000000",
+ "modified": "2026-12-03 23:30:00.000000",
  "modified_by": "Administrator",
  "module": "HK Sales",
  "name": "Sales",
@@ -71,6 +71,25 @@
    "label": "Gmail Settings",
    "link_to": "Gmail Settings",
    "doc_view": ""
+  },
+  {
+   "type": "DocType",
+   "label": "Sample Requests",
+   "link_to": "Sample Request",
+   "doc_view": "List"
+  },
+  {
+   "type": "URL",
+   "label": "Sample Sheet",
+   "url": "/api/method/happy_kitchen.hk_operations.sample_sheet.sheet",
+   "doc_view": ""
+  },
+  {
+   "type": "Report",
+   "label": "Sample Conversion",
+   "link_to": "Sample Conversion",
+   "doc_view": "",
+   "report_ref_doctype": "Sample Request"
   }
  ],
  "title": "Sales"
