@@ -55,6 +55,7 @@ def _month_rows(e, month) -> list[dict]:
 		if hours or ot[1]:
 			row = rules.pay_row(rules.HOURLY, hourly_rate=prior, hours=hours, ot_hours=ot[0], ot_amount=ot[1])
 			row["tag"] = "PT"
+			row["no_clockout"] = rules.unclosed_shifts(checkins, first, pt_last)
 			out.append(row)
 		own_first = joined
 	if not joined or joined <= last:
@@ -64,6 +65,7 @@ def _month_rows(e, month) -> list[dict]:
 		                    rules.worked_hours(checkins, own_first, last), ot[0], ot[1],
 		                    days=days, month_days=month_days)
 		row["tag"] = "FT" if prior else ""
+		row["no_clockout"] = rules.unclosed_shifts(checkins, own_first, last)
 		if kind == rules.MONTHLY and days < month_days:
 			row["pro_rata"] = f"{days} of {month_days} days"
 		out.append(row)

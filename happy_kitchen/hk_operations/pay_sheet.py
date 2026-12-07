@@ -58,6 +58,18 @@ def worked_hours(checkins: list[tuple[str, datetime]], first: date, last: date) 
 	return round(total, 2)
 
 
+def unclosed_shifts(checkins: list[tuple[str, datetime]], first: date, last: date) -> int:
+	"""INs in [first, last] never followed by an OUT (same pairing as worked_hours). Only flagged, never filled."""
+	n, start = 0, None
+	for log_type, when in sorted(checkins, key=lambda c: c[1]):
+		if log_type == "IN":
+			n += start is not None and first <= start.date() <= last
+			start = when
+		elif log_type == "OUT":
+			start = None
+	return n + (start is not None and first <= start.date() <= last)
+
+
 def paid_days(first: date, last: date, joined: date | None = None, relieving: date | None = None) -> tuple[int, int]:
 	"""(calendar days of the month the person is on the monthly salary, days in the month)."""
 	start = max(first, joined) if joined else first
@@ -149,6 +161,8 @@ def problems(row: dict) -> list[str]:
 		out.append("No rate set")
 	if row.get("type") == HOURLY and not row.get("hours"):
 		out.append("No hours")
+	if row.get("no_clockout"):
+		out.append(f"{row['no_clockout']} shifts with no clock-out")
 	if not row.get("bank_ac_no"):
 		out.append("No bank account")
 	return out

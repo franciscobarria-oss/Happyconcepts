@@ -86,3 +86,11 @@ def test_mpf_free_period_from_first_clockin():
 	first_in = date(2026, 10, 7)   # contract only starts 10 Nov
 	assert p.mpf(11220, first_in, date(2026, 10, 31))["mpf_employee"] == 0
 	assert p.mpf(19600, first_in, date(2026, 11, 30))["mpf_note"].startswith("30-day")
+
+
+def test_unclosed_shifts_flagged_not_filled():
+	d = datetime
+	c = [("IN", d(2026, 10, 1, 9)), ("IN", d(2026, 10, 2, 9)), ("OUT", d(2026, 10, 2, 17)), ("IN", d(2026, 10, 3, 9))]
+	assert p.unclosed_shifts(c, date(2026, 10, 1), date(2026, 10, 31)) == 2
+	assert p.worked_hours(c, date(2026, 10, 1), date(2026, 10, 31)) == 8
+	assert "2 shifts with no clock-out" in p.problems({"rate": 1, "bank_ac_no": "x", "type": p.HOURLY, "hours": 8, "no_clockout": 2})
