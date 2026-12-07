@@ -70,8 +70,9 @@ def _month_rows(e, month) -> list[dict]:
 	if not out:
 		return []
 	if prior:
-		# the earlier employment started before the new joining date, so no free period is assumed
-		out = rules.month_mpf_on_last(out, check_note="Worked here before the new contract: check MPF")
+		# the 30-day free period counts from the first clock-in, not the later contract date
+		first_in = frappe.db.sql("select min(time) from `tabEmployee Checkin` where employee=%s", e.name)[0][0]
+		out = rules.month_mpf_on_last(out, getdate(first_in) if first_in else joined, last)
 	else:
 		out = rules.month_mpf_on_last(out, joined, last)
 	return out
