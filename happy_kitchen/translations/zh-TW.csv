@@ -281,6 +281,7 @@ Cost per slice,每件成本
 Cost per unit,每件成本
 Costing,成本
 Costs appear after the first save.,儲存後顯示成本。
+"Could not download these attachments, so the order was read without them: {0}",無法下載這些附件，訂單已在沒有它們的情況下讀取：{0}
 Couldn't load the roster. Reload the page to try again.,無法載入更表。請重新載入頁面再試。
 Couldn't load the sales figures.,無法載入銷售數字。
 Couldn't load today's board.,無法載入今日看板。
