@@ -57,4 +57,63 @@ doctype_js = {
 doctype_list_js = {
 	"Item": "public/js/item_list.js",
 	"Sales Order": "public/js/sales_order_list.js",
+	"Sample Request": "public/js/sample_request_list.js",
 	"Leave Allocation": "public/js/leave_allocation_list.js",
+}
+
+jinja = {
+	"methods": [
+		"happy_kitchen.recipe_management.utils.get_recipe_branding",
+		"happy_kitchen.hk_compliance.scoring.limits_text",  # HK Checklist Record print format
+	],
+}
+
+doc_events = {
+	"Leave Application": {"validate": "happy_kitchen.hk_operations.hr_api.leave_application_validate"},
+	"Item": {
+		"validate": [
+			"happy_kitchen.hk_operations.sku_api.item_validate",
+			"happy_kitchen.hk_operations.current_flag_api.item_validate",
+			"happy_kitchen.hk_operations.list_price_api.item_validate",
+		],
+		"on_update": "happy_kitchen.recipe_management.doctype.recipe.recipe.recost_recipes_for_item_weight",
+	},
+	"Item Price": {
+		"after_delete": "happy_kitchen.hk_operations.list_price_api.item_price_changed",
+		"on_update": [
+			"happy_kitchen.recipe_management.doctype.recipe.recipe.recost_recipes_for_item",
+			"happy_kitchen.hk_operations.list_price_api.item_price_changed",
+		],
+	},
+	"Employee": {
+		"validate": ["happy_kitchen.hk_operations.team_api.employee_validate",
+		             "happy_kitchen.hk_operations.hr_api.employee_validate"],
+		"on_update": "happy_kitchen.hk_operations.team_api.employee_on_update",
+	},
+	"Sales Order": {
+		# one Label Job per line (see hk_operations/labels.py)
+		"on_submit": ["happy_kitchen.hk_operations.labels.on_sales_order_submit",
+		              "happy_kitchen.hk_operations.sample_request_api.on_sales_order_submit"],
+		"on_cancel": "happy_kitchen.hk_operations.labels.on_sales_order_cancel",
+		# a change to the items after the order came from an email, or after it was submitted, is kept in Order Revision
+		"validate": "happy_kitchen.hk_operations.revisions_api.track",
+		"before_update_after_submit": "happy_kitchen.hk_operations.revisions_api.track",
+	},
+	"Purchase Order": {
+		"validate": "happy_kitchen.hk_operations.purchasing.validate_purchase_order",
+		"before_submit": "happy_kitchen.hk_operations.purchasing.before_submit_purchase_order",
+	},
+}
+
+scheduler_events = {
+	"daily": ["happy_kitchen.recipe_management.doctype.recipe.recipe.recost_recipes",
+	          "happy_kitchen.hk_operations.continuous_api.scheduled_check",
+	          "happy_kitchen.hk_operations.hr_api.scheduled_allocation",
+	          "happy_kitchen.hk_operations.order_stage_api.auto_complete_due",
+	          "happy_kitchen.recipe_management.document_reader.clean_old",
+	          "happy_kitchen.hk_operations.sample_request_api.scheduled_refresh"],
+	"cron": {"*/15 * * * *": [
+		"happy_kitchen.hk_operations.gmail_orders.scheduled_fetch",
+		"happy_kitchen.hk_compliance.api.scheduled_runs",  # Kitchen Checks: due runs, overdue alerts
+	]},
+}
