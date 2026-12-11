@@ -48,10 +48,37 @@ TEMPLATES = {
 				_t("a1", 5, 78, 90, 14, "{allergens}", 3, True),
 				_t("w1", 5, 93, 90, 6, "{net_weight}", 3.5),
 				_t("s1", 5, 100, 90, 6, "{storage}", 3.5),
-				_line("l2", 5, 108, 90),
-				_t("d1", 5, 111, 90, 9, "Production date: {made_on}", 4.5, True),
-				_t("d2", 5, 122, 90, 9, "Best before: {best_before}", 4.5, True),
+				_t("o1", 5, 106, 90, 6, "{note}", 3),
+				_line("l2", 5, 113, 90),
+				_t("d1", 5, 116, 90, 9, "Production date: {made_on}", 4.5, True),
+				_t("d2", 5, 127, 90, 9, "Best before: {best_before}", 4.5, True),
 			],
+		},
+	},
+	# The roll Francisco bought is 75 x 40 mm (2026-12-11): small type, same content.
+	"Finished product 75x40": {
+		"uses_item": 1,
+		"layout": {
+			"width_mm": 75, "height_mm": 40,
+			"inputs": DATE_INPUTS,
+			"elements": [
+				_t("n1", 2, 1.5, 71, 6, "{item_name}", 4, True),
+				_t("n2", 2, 7.5, 71, 4.5, "{item_name_zh}", 3),
+				_t("i1", 2, 12.5, 71, 11, "{ingredients}", 1.9),
+				_t("a1", 2, 23.5, 71, 4.5, "{allergens}", 1.9, True),
+				_t("s1", 2, 28, 71, 3, "{net_weight}  {storage}", 2),
+				_t("o1", 2, 31, 71, 3, "{note}", 1.8),
+				_t("d1", 2, 35, 33, 4, "Made: {made_on}", 2.4, True),
+				_t("d2", 36, 35, 37, 4, "Best before: {best_before}", 2.4, True),
+			],
+		},
+	},
+	"Simple text 75x40": {
+		"uses_item": 0,
+		"layout": {
+			"width_mm": 75, "height_mm": 40,
+			"inputs": [{"key": "text", "label": "Text", "kind": "multiline", "default": ""}],
+			"elements": [_t("t1", 2, 2, 71, 36, "{text}", 6, True, "center")],
 		},
 	},
 }

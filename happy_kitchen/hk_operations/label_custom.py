@@ -82,6 +82,7 @@ def item_values(item: str) -> dict:
 		"allergens": c.get("contains") or "",
 		"net_weight": f"Net Weight: {net:g}g" if net else "",
 		"storage": ("Storage: " + c["storage"]) if c.get("storage") else "",
+		"note": c.get("note") or "",
 	}
 
 
@@ -185,7 +186,7 @@ def sample_values(item: str | None = None) -> dict:
 		"item_code": "SKU-0001", "item_name": "Chocolate Cookie", "item_name_zh": "巧克力曲奇",
 		"ingredients": "Ingredients: Wheat flour, butter, sugar, chocolate chips, eggs.",
 		"allergens": "This product contains wheat, milk, egg, soy and their products.",
-		"net_weight": "Net Weight: 80g", "storage": "Storage: Store in a cool dry place", "made_on": "07/12/2026", "best_before": "",
+		"net_weight": "Net Weight: 80g", "storage": "Storage: Store in a cool dry place", "note": "For immediate consumption after opening", "made_on": "07/12/2026", "best_before": "",
 	}
 
 

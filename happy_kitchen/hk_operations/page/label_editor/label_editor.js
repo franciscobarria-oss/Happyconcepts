@@ -4,8 +4,8 @@
 (() => {
 const API = "happy_kitchen.hk_operations.label_custom.";
 const esc = (s) => frappe.utils.escape_html(s == null ? "" : String(s));
-const PRESETS = { "100 × 150 mm": [100, 150], "150 × 100 mm": [150, 100], "50 × 30 mm": [50, 30], "30 × 50 mm": [30, 50] };
-const ITEM_FIELDS = [["item_name", "Product name"], ["item_name_zh", "Chinese name"], ["item_code", "Item code"], ["ingredients", "Ingredients"], ["allergens", "Allergens sentence"], ["net_weight", "Net weight"], ["storage", "Storage"]];
+const PRESETS = { "100 × 150 mm": [100, 150], "150 × 100 mm": [150, 100], "75 × 40 mm": [75, 40], "50 × 30 mm": [50, 30], "30 × 50 mm": [30, 50] };
+const ITEM_FIELDS = [["item_name", "Product name"], ["item_name_zh", "Chinese name"], ["item_code", "Item code"], ["ingredients", "Ingredients"], ["allergens", "Allergens sentence"], ["net_weight", "Net weight"], ["storage", "Storage"], ["note", "Note line"]];
 const BARCODES = ["CODE-128", "CODE-39", "EAN-13"];
 const snap = (v) => Math.round(v * 2) / 2;
 

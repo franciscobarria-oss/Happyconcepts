@@ -26,7 +26,7 @@ ALIGNS = ("left", "center", "right")
 MAX_ELEMENTS = 60
 MAX_MM = 300.0
 # Things the ERP can fill in from the item (see label_custom.item_values); anything else is typed.
-ITEM_FIELDS = ("item_name", "item_name_zh", "item_code", "ingredients", "allergens", "net_weight", "storage")
+ITEM_FIELDS = ("item_name", "item_name_zh", "item_code", "ingredients", "allergens", "net_weight", "storage", "note")
 _PLACEHOLDER = re.compile(r"\{([a-z0-9_]+)\}")
 
 

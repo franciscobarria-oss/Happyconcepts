@@ -93,7 +93,7 @@ def test_fit_to_media():
 def test_starter_templates_are_valid_and_draw():
 	from happy_kitchen.hk_operations.label_template_defaults import TEMPLATES
 
-	assert set(TEMPLATES) == {"Simple text", "Simple text small", "Finished product"}
+	assert set(TEMPLATES) == {"Simple text", "Simple text small", "Finished product", "Finished product 75x40", "Simple text 75x40"}
 	for name, t in TEMPLATES.items():
 		layout = lt.clean(t["layout"])
 		assert len(layout["elements"]) == len(t["layout"]["elements"]), name
