@@ -43,6 +43,7 @@ INSTALL_PATCHES = [
 	"happy_kitchen.patches.hr_sh_adjust",
 	"happy_kitchen.patches.hr_al_carry",
 	"happy_kitchen.patches.hr_prior_hourly_rate",
+	"happy_kitchen.patches.label_templates_setup",
 ]
 
 

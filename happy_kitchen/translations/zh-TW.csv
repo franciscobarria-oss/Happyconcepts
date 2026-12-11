@@ -9,6 +9,10 @@
 (no subject),(無主旨)
 (quantity × {0}),（數量 × {0}）
 + Add Product,+ 新增產品
++ Barcode,＋條碼
++ Box,＋方框
++ Line,＋線條
++ Text,＋文字
 +{0} more,另有 {0} 項
 1 = a label on every piece. 48 = one label per carton of 48; an order of 200 prints 4 × 48 and 1 × 8.,1 = 每件一張標籤。48 = 每箱 48 件一張；訂單 200 件會印 4 張 × 48 及 1 張 × 8。
 1 to 31; a shorter month uses its last day.,1 至 31；較短的月份用該月最後一天。
@@ -143,6 +147,7 @@ Blank = item name.,留空 = 物料名稱。
 Blank = no limit.,留空 = 不設限制。
 Blank = not enrolled yet.,留空 = 尚未加入。
 Blank = offered on every checklist.,留空 = 所有檢查表都可選。
+Blank = the default printer in Label Settings.,留空 = 使用標籤設定內的預設打印機。
 Blank = the recipe's unit weight.,留空 = 食譜的單位重量。
 Books,賬簿
 Brand Name,品牌名稱
@@ -177,6 +182,7 @@ Check connection,檢查連線
 Check delivery from {0},檢查 {0} 的送貨
 Check ingredients,檢查材料
 Check lists,檢查清單
+Check print picture,檢查打印圖像
 Check product labels,核對產品標籤
 Check the label,核對標籤
 Check the leave type,檢查假期類別
@@ -257,6 +263,7 @@ Converted %,轉化率 %
 Cooking Yield %,成品率
 Copied,已複製
 Copied into every new recipe. Edit them per recipe as needed.,會複製到每個新食譜，可按需要逐個食譜修改。
+Copies must be between 1 and {0}.,份數須介乎 1 至 {0}。
 Copy (paste into Excel),複製（可貼到 Excel）
 Copy last week's shifts into this week's empty days?,將上星期的更次複製到本星期未排更的日子？
 Copy text,複製文字
@@ -282,6 +289,7 @@ Cost per unit,每件成本
 Costing,成本
 Costs appear after the first save.,儲存後顯示成本。
 "Could not download these attachments, so the order was read without them: {0}",無法下載這些附件，訂單已在沒有它們的情況下讀取：{0}
+Could not print. Try again.,未能打印，請再試一次。
 Couldn't load the roster. Reload the page to try again.,無法載入更表。請重新載入頁面再試。
 Couldn't load the sales figures.,無法載入銷售數字。
 Couldn't load today's board.,無法載入今日看板。
@@ -339,6 +347,7 @@ Default note,預設說明
 Default printer,預設打印機
 "Defaults to the item's default warehouse (Dry Stock, Fridge, Freezer).",預設為物品的預設倉庫（乾貨、雪櫃、冰格）。
 Defaults to the person's rate on the Employee record.,預設為員工紀錄上的費率。
+Delete the template {0}?,要刪除模板 {0} 嗎？
 Deliveries due,待收貨
 Deliveries in,今日收貨
 Delivery,送貨
@@ -412,9 +421,11 @@ Extra line on label,標籤附加說明
 Factory statement,工場致敏原聲明
 Fail,不合格
 Failed answers,不合格答案
+Failed: {0},打印失敗：{0}
 "Fallback only: each ingredient is taken from its own default warehouse (Dry Stock, Fridge or Freezer) set on the Item.",只作後備：每項食材會從物品上設定的預設倉庫（乾貨、雪櫃或冰格）扣除。
 Feedback and result,意見及結果
 Feedback received,已收到意見
+"Field name (letters, no spaces), e.g. made_on, best_before, weight",欄位名稱（英文字母，不可有空格），例如 made_on、best_before、weight
 Files,檔案
 Fill,填入
 Fill pack sizes from items,從物品填入包裝規格
@@ -465,6 +476,7 @@ Gemini could not read the file. Try again in a minute.,Gemini 無法讀取此檔
 Gemini model,Gemini 模型
 Gemini sent an answer that could not be understood. Try again.,Gemini 的回覆無法解讀，請再試一次。
 Give the cake a name,請為蛋糕命名
+Give the template a name.,請為模板命名。
 Gmail Settings,Gmail 設定
 Gmail Settings is missing the Google sign-in,Gmail 設定缺少 Google 登入資料
 Gmail Settings is missing: {0}.,Gmail 設定缺少:{0}。
@@ -558,6 +570,7 @@ Ingredients row {0}: a recipe can't use itself,食材第 {0} 行：食譜不能�
 Ingredients row {0}: {1},食材第 {0} 行：{1}
 Ingredients to Count,需盤點材料
 Ingredients whose actual usage differs from expected usage by more than this (either way) are flagged in the Inventory Variance report.,實際用量與預計用量相差超過此百分比（多或少）的食材，會在盤點差異報表中標示。
+Insert field,插入欄位
 Instructions,說明
 Internal only (not sent),只供內部（不寄出）
 Inventory Variance,盤點差異
@@ -586,11 +599,13 @@ Kitchen date labels,廚房日期標籤
 Know what's available,了解可用假期
 Label,標籤
 Label Artwork,標籤設計
+Label Editor,標籤編輯器
 Label Job,標籤列印
 Label Printer,標籤打印機
 Label Printers,標籤打印機
 Label Queue,標籤列印隊列
 Label Settings,標籤設定
+Label Template,標籤模板
 Label checked,標籤已核對
 Label checked. Print labels from an order's Labels menu when you want them.,標籤已檢查。需要時可在訂單的「標籤」選單列印標籤。
 Label checked. {0} waiting label job(s) sent to the printer.,標籤已檢查。{0} 個等候中的標籤工作已送往打印機。
@@ -603,6 +618,7 @@ Label preview,標籤預覽
 Label queue,標籤列印隊列
 Label queued. Use by {0},標籤已排隊。使用期限 {0}
 Label sent to the printer,標籤已送往打印機
+Label size,標籤尺寸
 Label text,標籤文字
 Label width (mm),標籤寬度（毫米）
 Label: {0},標籤：{0}
@@ -633,6 +649,7 @@ Late,逾期
 Late: the delivery date has passed.,逾期：已過送貨日期。
 Later,稍後
 Launch date,推出日期
+Layout (edited in the Label Editor),版面（在標籤編輯器內編輯）
 Leave balances,假期結餘
 Leave blank to use the cheapest supplier on the buying price list.,留空即使用採購價格表中最便宜的供應商。
 Leave management,假期管理
@@ -756,6 +773,8 @@ No ingredients found,找不到材料
 No ingredients to issue: this log only has Batch Preparation recipes.,沒有食材需要發料：此紀錄只有半成品食譜。
 No item found,找不到貨品
 No kitchen label printer is set up (Label Printer > Use = Kitchen date labels).,尚未設定廚房標籤打印機（標籤打印機 > 用途 = 廚房日期標籤）。
+No label printer is set. A manager sets the default in Label Settings.,未設定標籤打印機。請由經理在標籤設定內選擇預設打印機。
+No label templates yet. A manager makes them in the Label Editor.,尚未有標籤模板。請由經理在標籤編輯器內建立。
 No open counts.,沒有進行中的盤點。
 No open orders,沒有未完成訂單
 "No order lines were found in the email text and it has no PDF. Read it, then enter the order by hand if it is one.",電郵文字沒有訂單行，也沒有 PDF。請閱讀內容，如是訂單請人手輸入。
@@ -781,6 +800,7 @@ No staff in this group.,此組別沒有員工。
 No staff match these filters.,沒有符合篩選條件的員工。
 "No storage area set on these items, so nothing was taken out of stock.",這些物品未設定儲存位置，所以未有扣除庫存。
 No such employee for that month.,該月沒有此員工。
+No templates yet.,尚未有模板。
 No value,沒有金額
 Not allowed,不允許
 Not an order,非訂單
@@ -854,6 +874,7 @@ Only for staff who joined before the new contract. Years of service count from t
 Only for staff who moved from part-time to monthly: hours before the Date of Joining are paid at this rate.,只適用於由兼職轉為月薪的員工：入職日期前的工時按此時薪計算。
 Only ingredients with something to do,只顯示需要處理的材料
 Only mail under this label is read. Create the label in Gmail and apply it with a filter or by hand.,"只會讀取此標籤下的郵件。請在 Gmail 建立標籤,並用篩選器或手動套用。"
+Only managers can change label templates.,只有經理可更改標籤模板。
 "Only problems (missed, late, failed)",只顯示問題（錯過、遲、不合格）
 Only these senders,只限這些寄件人
 Open Count Screen,開啟盤點畫面
@@ -861,6 +882,7 @@ Open and print label,開封並打印標籤
 Open on the tablet screen,在平板畫面開啟
 Open purchase orders,未完成採購單
 Open tablet checks,開啟平板檢查
+Open template,開啟模板
 Open without a label,開封（不打印標籤）
 Open {0},開啟 {0}
 Opened,已開封
@@ -977,6 +999,7 @@ Photo,相片
 Photo needed,需要相片
 Pi reports a problem,Raspberry Pi 報告問題
 Pick a method: {0} or {1}.,請選擇計算方法：{0} 或 {1}。
+Pick a product first.,請先選擇產品。
 Pick a rate (or set a default overtime rate on the Employee).,請選擇費率（或在員工資料設定預設加班費率）。
 Pick an item,請選擇貨品
 Pick the item this recipe is for,請選擇此食譜所屬貨品
@@ -992,6 +1015,7 @@ Planned Batches,計劃批數
 Please give a reason for the change.,請填寫更改原因。
 Please log in first.,請先登入。
 Prep fresh: {0},即日準備：{0}
+Preview not available,未能預覽
 Price / Base Unit,每單位價格
 Price / Unit,每單位價格
 Price / kg,每公斤價格
@@ -1014,6 +1038,7 @@ Primary Colour,主色
 Print A4,列印 A4
 Print Count Sheet,列印盤點表
 Print Footer,列印頁尾
+Print Labels,打印標籤
 Print again,重新列印
 Print batch labels,打印批次標籤
 Print batch labels when production is logged,記錄生產時打印批次標籤
@@ -1028,6 +1053,7 @@ Printed at,列印時間
 "Printed under ""Manufacturers:"", one line each: company name, then address.",印在「Manufacturers:」下方，每行一項：公司名稱，然後地址。
 "Printed under the column name, e.g. 銅鑼灣.",印在欄名下方，例如 銅鑼灣。
 Printed under the item name on opened and batch labels.,印在開封及批次標籤的貨品名稱下方。
+Printed ✓,已打印 ✓
 Printer,打印機
 Printer error,打印機錯誤
 Printer language,打印機語言
@@ -1218,6 +1244,7 @@ Say who the samples are for: pick a customer or type a name.,請說明樣辦給�
 Scan or search an item,掃描或搜尋貨品
 Schedules,時間表
 Search SKU or name,搜尋產品編號或名稱
+Search a product,搜尋產品
 Search employee,搜尋員工
 Search name or employee ID,搜尋姓名或員工編號
 Search products,搜尋產品
@@ -1234,6 +1261,7 @@ Sent by,送出者
 Sent on,寄出日期
 Sent to,送給
 Sent to printer,已送往打印機
+Sent to the printer…,已送往打印機…
 Service / Expense,服務／費用
 Services,服務
 Services & Overheads,服務及雜費
@@ -1294,6 +1322,7 @@ Standard list,標準列表
 Start Stock Take,開始盤點
 Start a new count,開始新盤點
 Starts at,開始時間
+Starts from an item,由貨品開始
 Status: {0},狀態:{0}
 Statutory,法定假期
 Statutory Holiday Correction,法定假期更正
@@ -1302,6 +1331,7 @@ Statutory holidays,法定假期
 Statutory holidays do not apply to this person yet.,此員工暫未適用法定假期。
 Steps,步驟
 Still to approve,待審批
+Still waiting for the printer. Check that it is on.,仍在等候打印機，請檢查打印機是否已開啟。
 Stock,庫存
 Stock Levels,庫存
 Stock Note,庫存備註
@@ -1343,6 +1373,7 @@ Supplier SKUs,供應商貨號
 Supplier delivery note / invoice no.,送貨單號／發票號碼
 Suppliers,供應商
 Table,表格
+Tablet asks for a product,平板會詢問產品
 Tablet screen,平板畫面
 Tagline,標語
 Take a photo of a handwritten recipe (English or Chinese). The system reads it into text and a draft recipe you can check.,拍下手寫食譜（中文或英文），系統會讀成文字及食譜草稿供你檢查。
@@ -1356,10 +1387,12 @@ Tasks,工作
 Team,團隊
 Team & Clients,員工及客戶
 Temperature,溫度
+Template name,模板名稱
 Test label,測試標籤
 Test label {0} sent. It prints within a few seconds if the Pi is online.,測試標籤 {0} 已送出。如 Pi 在線，數秒內會列印。
 Test the reader,測試讀取功能
 Testing...,測試中…
+Text (use {fields}),文字（可用 {欄位}）
 "The PDF has no table or item lines this reader knows yet. Enter the order by hand from the PDF, then mark it entered by hand.",系統尚未認得此 PDF 的表格或項目行。請按 PDF 人手輸入訂單，然後標為已人手輸入。
 The PIN must be exactly 4 digits.,密碼必須是 4 位數字。
 The Raspberry Pi has never connected.,Raspberry Pi 從未連線。
@@ -1389,6 +1422,7 @@ The sender's email belongs to several customers ({0}); {1} was used: check it.,�
 The sheet {0} has no active ingredients,盤點表 {0} 沒有啟用的材料
 The start date is after the end date.,開始日期晚於結束日期。
 The supplier's own product code. Our SKU is the item code the system gives it.,供應商自己的產品編號。我們的貨號是系統給此貨品的貨品編號。
+"The tablet asks for an item and fills the name, ingredients and allergens from it.",平板會要求選擇貨品，並自動填入名稱、成分及致敏原。
 The test failed: check the keys in Gmail Settings and Recipe Settings.,測試失敗：請檢查 Gmail 設定及食譜設定內的金鑰。
 The unit price on the customer's PO (orders picked up from email).,客戶採購單上的單價（由電郵讀取的訂單）。
 The user whose API key the Pi uses. It only needs the Label Printer role.,Pi 使用其 API 金鑰的用戶。只需要 Label Printer 角色。
@@ -1409,6 +1443,7 @@ This order is already completed.,此訂單已完成。
 This order is on hold. Take it off hold first.,此訂單已暫停，請先取消暫停。
 This order was changed after it came in. Check the changes before delivering.,此訂單在收到後被修改。送貨前請檢查修改內容。
 This order was revised. Mark the revision as checked before delivering.,此訂單已被修改，請先標記修訂已檢查再送貨。
+This template is switched off.,此模板已停用。
 Thrown away and logged as wastage,已丟棄並記錄為報廢
 "Tick after checking the allergens against the supplier's pack or spec sheet, even if there are none.",按供應商包裝或規格表核對致敏物後勾選，即使沒有致敏物亦然。
 Tick at least one day.,請最少剔選一天。
@@ -1455,6 +1490,8 @@ Try another photo,試另一張相片
 Type the name of someone who is not a customer yet.,輸入尚未成為客戶的人或公司名稱。
 Type the name when the product is not in the system yet.,產品未在系統內時，請輸入名稱。
 Typed,手動輸入
+Typed field,手動輸入欄位
+Typed on the tablet…,在平板上輸入…
 Typed price,手動輸入價格
 Unexplained Cost,未能解釋成本
 Unexplained Loss,未能解釋損失
@@ -1536,6 +1573,7 @@ What applies today under the Employment Ordinance. Worked out by the system.,根
 What changed,修改內容
 "What customers read, without brand or pack size, e.g. Wheat flour, Unsalted butter. Blank = item name.",顧客看到的名稱，不含品牌或包裝尺寸，例如 Wheat flour、Unsalted butter。留空 = 物料名稱。
 "What the extra time was for (big order, stock count, cover).",加班原因（大訂單、盤點、代更）。
+What the printer gets,打印機收到的圖像
 What the reader got from the PDFs,系統從 PDF 讀到的文字
 What the system understood,系統的理解
 What they asked for,他們的要求

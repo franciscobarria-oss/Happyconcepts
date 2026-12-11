@@ -95,3 +95,6 @@ The report **Ingredient Label Check** (Recipes workspace → Reports) lists ever
 | A job is **Needs check** | Open the product and check its label (section 4). Waiting jobs print as soon as you do. |
 | The print is offset or skips labels | Re-run the printer's media calibration. |
 | Not a Zebra | Set up the printer in CUPS on the Pi (`sudo apt install cups`). In the settings file, empty `device` and set `cups_queue`. Set **Printer language** to *PNG (CUPS)* in the ERP. |
+
+## LAN printer (Zebra ZT411 and other network ZPL printers)
+Give the printer a fixed IP (router reservation). On the machine that runs the agent, set `network_host = <printer ip>` in `/etc/hk-label-agent.conf` (port 9100 is the default) and restart `hk-label-agent`. No USB, driver or CUPS is needed; the agent sends raw ZPL to TCP 9100 and reports "printer not reachable" in the ERP when it can't connect. In the ERP set the Label Printer to **ZPL / 300 dpi** and its media size (e.g. 100 x 150 mm). Keep port 9100 inside the LAN; never expose it through the tunnel.

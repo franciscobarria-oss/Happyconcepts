@@ -291,6 +291,13 @@ def suggest_allergens(item_code: str) -> list[str]:
 def job_preview(job: str):
 	doc = frappe.get_doc("Label Job", job)
 	doc.check_permission("read")
+	if doc.kind == "Custom":
+		from happy_kitchen.hk_operations import label_template as lt
+
+		c = json.loads(doc.label_json or "{}")
+		_, _, dpi = _printer_size(doc.printer)
+
+		return {"png": lr.to_png_b64(lt.render(lt.clean(c.get("layout") or {}), c.get("values") or {}, dpi)), "labels": cint(doc.label_count) or 1}
 	content = json.loads(doc.label_json or "{}") or label_content(doc.item, doc.customer)
 	if doc.kind in KITCHEN_KINDS:
 		w, h, dpi = _printer_size(doc.printer)
@@ -465,6 +472,8 @@ def agent_poll(printer: str, agent_version: str | None = None, host: str | None 
 	job = frappe.get_doc("Label Job", rows[0][0])
 	content = json.loads(job.label_json or "{}")
 	made_on = _made_on(job)
+	if job.kind == "Custom":
+		return _custom_job(job, p)
 	if job.kind in KITCHEN_KINDS:
 		return _kitchen_job(job, content, p)
 	qtys = ld.label_quantities(job.qty, content.get("units_per_label") or 1) or [0]
@@ -488,6 +497,16 @@ def agent_poll(printer: str, agent_version: str | None = None, host: str | None 
 	})
 	frappe.db.commit()
 	return {"job": job.name, "format": "png" if p.mode == "PNG (CUPS)" else "zpl", "labels": labels, "count": len(qtys)}
+
+
+def _custom_job(job, p) -> dict:
+	"""A tablet label from an editor template: one picture, printed `label_count` times."""
+	from happy_kitchen.hk_operations import label_custom
+
+	label = label_custom.agent_label(job, p)
+	job.db_set({"status": "Printing", "claimed_at": now_datetime(), "printer": p.name, "attempts": cint(job.attempts) + 1, "error": ""})
+	frappe.db.commit()
+	return {"job": job.name, "format": "png" if "png" in label else "zpl", "labels": [label], "count": label["copies"]}
 
 
 def _kitchen_job(job, content: dict, p) -> dict:
