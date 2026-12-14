@@ -1,0 +1,21 @@
+{
+ "content": null,
+ "creation": "2026-12-14 17:00:00.000000",
+ "docstatus": 0,
+ "doctype": "Page",
+ "idx": 0,
+ "modified": "2026-12-14 17:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "HK Operations",
+ "name": "hr-pay-sheet",
+ "owner": "Administrator",
+ "page_name": "hr-pay-sheet",
+ "roles": [
+  {"role": "HR Manager"},
+  {"role": "System Manager"}
+ ],
+ "script": null,
+ "standard": "Yes",
+ "style": null,
+ "title": "Monthly pay sheet"
+}

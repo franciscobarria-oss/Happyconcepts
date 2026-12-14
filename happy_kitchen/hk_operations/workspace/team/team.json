@@ -85,9 +85,9 @@
    "doc_view": ""
   },
   {
-   "type": "Report",
+   "type": "Page",
    "label": "Monthly Pay Sheet",
-   "link_to": "Monthly Pay Sheet",
+   "link_to": "hr-pay-sheet",
    "doc_view": ""
   }
  ],
