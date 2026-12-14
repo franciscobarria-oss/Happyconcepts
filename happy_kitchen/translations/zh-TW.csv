@@ -248,6 +248,7 @@ Completing the order...,正在完成訂單...
 Compliance Settings,合規設定
 Component,組件
 Confirm PO items,確認此採購單的產品
+Confirm and mark as Left,確認並標記為已離職
 Confirm and next,確認並下一張
 Confirm email orders automatically,自動確認電郵訂單
 Confirm item,確認產品
@@ -329,6 +330,7 @@ Daily,日常
 Daily Sales Overview,每日送貨總覽
 Daily overview,每日概覽
 Daily tasks,日常工作
+Daily wage,日薪
 Date requested,要求日期
 Date sent,送出日期
 Dates and price,日期及價格
@@ -431,6 +433,7 @@ Fill,填入
 Fill pack sizes from items,從物品填入包裝規格
 Filled from the Supplier Items table above so the item is found by any supplier's SKU.,"由上方「供應商項目」表自動填寫,讓任何供應商的貨號都能搜尋到此貨品。"
 Filled from the selling price list when blank.,留空時會從銷售價格表填入。
+Final month salary,最後一個月薪金
 Find ingredient,搜尋材料
 Find item,搜尋物品
 Find recipe,搜尋食譜
@@ -452,6 +455,7 @@ Food Cost per Unit,每件食物成本
 Food cost,食材成本率
 Food safety,食物安全
 Food-handler certificate expires,食物處理員證書到期
+For HR and the payroll provider to check. Earlier months are taken as paid. Nothing is posted.,供人事及薪資供應商核對。較早月份視為已發放。不會入帳。
 "For delivery charges, services and other non-food lines.",用於運費、服務及其他非食品項目。
 For example 60 x 40 x 1.5 cm.,例如 60 x 40 x 1.5 厘米。
 "For example: $10 big piece, $10 small piece.",例如：大件 $10，小件 $10。
@@ -645,6 +649,7 @@ Last checked,上次檢查
 Last error,上次錯誤
 Last heard from {0},最後聯絡：{0}
 Last seen,最後連線
+Last working day,最後工作日
 Late,逾期
 Late: the delivery date has passed.,逾期：已過送貨日期。
 Later,稍後
@@ -653,7 +658,9 @@ Layout (edited in the Label Editor),版面（在標籤編輯器內編輯）
 Leave balances,假期結餘
 Leave blank to use the cheapest supplier on the buying price list.,留空即使用採購價格表中最便宜的供應商。
 Leave management,假期管理
+Leave owed,應付假期
 Leave to approve,待批假期
+Leave total (estimate),假期合計（估算）
 "Leave, without the guesswork.",假期一目了然。
 Length (cm),長度 (厘米)
 Less,收起
@@ -684,6 +691,7 @@ Lot,批次
 "Lot printed on the label (the batch, or a lot from the production log).",標籤上印的批號（批次，或生產紀錄的批號）。
 "Lower numbers first. Blank = after the numbered ones, by heading and name.",數字小的排先。留空＝排在有數字的後面，按標題及名稱。
 Lowest allowed,最低容許
+MPF (employee),強積金（僱員）
 MPF Enrolment Due,強積金加入限期
 MPF Member No.,強積金成員編號
 MPF Scheme,強積金計劃
@@ -709,9 +717,12 @@ Margin,毛利
 Margin / Unit,每件毛利
 Margin per unit,每件毛利
 Mark as entered by hand,標為已人手輸入
+Mark as left,標記為已離職
 Mark as reviewed,標為已覆核
 Mark label as checked,標記標籤已核對
 Mark revision as checked,標記修訂已檢查
+Mark {0} as left,將 {0} 標記為已離職
+Marked as Left on {0} by {1}. Owed at that point: {2}. Final month net pay {3}.,{1} 已於 {0} 將其標記為已離職。當時應付：{2}。最後一個月實付薪金 {3}。
 Marked as entered by hand by {0}.,{0} 已標為人手輸入。
 Marked as not an order by {0}.,{0} 已標為非訂單。
 Masters,主檔
@@ -748,6 +759,7 @@ Net Base Qty,淨用量（基本單位）
 Net Qty,淨用量
 Net Qty Used,淨用量
 Net pay,實發薪酬
+Net pay for the month,當月實付薪金
 Net weight per piece (g),每件淨重（克）
 New balance (days),新餘額（天）
 New cake,新蛋糕
@@ -782,6 +794,7 @@ No order lines were read.,沒有讀到訂單行。
 No orders,沒有訂單
 No orders going out today.,今日沒有出貨訂單。
 No pack size,沒有包裝規格
+No pay found for this month,本月沒有薪金紀錄
 No price,沒有價格
 No price of ours: PO price {0} used,我們沒有價格：已用採購單價 {0}
 No price on the PO or ours,採購單和我們都沒有價格
@@ -802,6 +815,7 @@ No staff match these filters.,沒有符合篩選條件的員工。
 No such employee for that month.,該月沒有此員工。
 No templates yet.,尚未有模板。
 No value,沒有金額
+"Not a full-time employee: annual leave is not worked out here, please check it by hand.",非全職員工：此處不計算年假，請人手核對。
 Not allowed,不允許
 Not an order,非訂單
 Not changed,未更改
@@ -859,6 +873,7 @@ One per line; picking one of these asks what was done about it.,每行一個；�
 One piece (g),每件重量 (克)
 One row per ingredient and storage area. Drag rows to change the counting order; the count screen groups them by storage area in this order. Untick Active to hide a row.,每項食材及儲存位置一行。拖動行可更改盤點次序；盤點畫面會按此次序以儲存位置分組。取消勾選「使用中」可隱藏該行。
 Online,在線
+Only HR Manager or System Manager can mark someone as left.,只有人事經理或系統管理員可將員工標記為已離職。
 Only HR Manager or System Manager can open pay figures.,只有人事經理或系統管理員可查看薪酬數字。
 Only HR can open this.,只有人力資源可開啟此頁。
 Only Out of Tolerance,只顯示超出容差
@@ -1293,6 +1308,7 @@ Shortage,不足
 Show all SKUs,顯示所有產品編號
 Show details,顯示詳情
 Show less,收起詳情
+Show what is owed,顯示應付款項
 Showing {0}-{1} of {2} staff,顯示 {2} 名員工中的第 {0}-{1} 名
 Shown on the Team page 30 days before it expires.,到期前 30 日會在團隊頁面顯示。
 Shown on the roster and the clock-in tablet.,顯示於更表及打卡平板。
@@ -1403,9 +1419,11 @@ The balance stays unchanged until you save.,儲存前餘額不會改變。
 The closing stock take must be after the opening one,期末盤點必須在期初盤點之後
 The customer's unit price on the PO (0 = none).,客戶採購單上的單價（0 = 沒有）。
 The email this order was picked up from.,建立此訂單的電郵。
+The employee needs a Date of Joining first.,請先填寫員工的入職日期。
 "The file could not be read. Try again, or try a sharper file.",無法讀取檔案。請再試一次，或使用更清晰的檔案。
 The file is empty or larger than 15 MB.,檔案是空的或超過 15 MB。
 The last check failed,上次檢查失敗
+The last day cannot be before the Date of Joining.,最後一天不能早於入職日期。
 "The lines were read but the order is held back, usually because it follows an order already submitted. Check it by hand.",行已讀取但訂單被擱置，通常因為它跟隨一張已提交的訂單。請人手檢查。
 The order matches the PDF? This confirms the items and submits the draft sales order.,訂單與 PDF 相符？這會確認產品並提交銷售訂單草稿。
 The photo could not be read. Add the ingredients by hand.,無法讀取相片，請手動加入材料。
@@ -1435,6 +1453,7 @@ This count is {0} and can't be changed.,此盤點狀態為 {0}，不能修改。
 This email cannot be marked as order confirmed.,這封電郵不能標為訂單已確認。
 This email changed an earlier order. The draft sales order now shows the new lines.,這封電郵修改了先前的訂單，銷售訂單草稿已顯示新的行。
 This email is already closed.,此電郵已結案。
+This employee is already marked as Left.,此員工已標記為已離職。
 This file is already being read.,此檔案正在讀取中。
 This ingredient appears on product labels as <b>{0}</b>.,此材料在產品標籤上顯示為 <b>{0}</b>。
 This job belongs to another printer.,此工作屬於另一部打印機。
@@ -1483,6 +1502,7 @@ Total Qty Used (gross),總用量（毛）
 Total Used (kg),總用量（公斤）
 Total Variance Cost,總差異成本
 Total cost,總成本率
+Total estimate,估算總額
 Total staff,員工總數
 Tray / board size,盤／底板尺寸
 Try again,重試
@@ -1722,6 +1742,7 @@ waiting for the printer,等待打印機
 "{0} ingredients have no pack size on their Item yet, so they are counted in loose units only.",{0} 項材料的物品尚未設定包裝規格，只會以散裝數量盤點。
 {0} is listed twice with the SKU {1}.,{0} 重複列出貨號 {1}。
 {0} is not an approved stock take,{0} 不是已批准的盤點
+{0} is now marked as Left,{0} 已標記為已離職
 {0} isn't used in any active recipe.,{0} 沒有用於任何使用中的食譜。
 {0} items have no count and will be set to 0:,"有 {0} 項貨品沒有盤點數量,將會設為 0:"
 {0} items have no count: {1}. Confirm to count them as 0.,有 {0} 項貨品沒有盤點數量:{1}。請確認按 0 計算。
@@ -1733,6 +1754,8 @@ waiting for the printer,等待打印機
 {0} label(s) are waiting: the product label has not been checked yet. Open the item's Label tab to check it.,{0} 張標籤正在等候：產品標籤尚未檢查。請打開物料的「標籤」分頁進行檢查。
 {0} label(s). The first one is shown.,{0} 張標籤。顯示第一張。
 {0} late,{0} 個逾期
+{0} leave allocation(s) start after the last day: check them.,有 {0} 項假期分配在最後一天之後開始：請核對。
+{0} leave application(s) start after the last day: check them.,有 {0} 項假期申請在最後一天之後開始：請核對。
 {0} line(s) differ from the order. Stock is received at the ordered price; the differences are flagged on the receipt for the office.,{0} 行與訂單不符。貨品按訂單價格入庫，差異會標記在收貨單上交辦公室跟進。
 {0} lines,{0} 行
 {0} lines are not confirmed yet. Confirm the whole order anyway? This confirms the items and submits the draft sales order.,仍有 {0} 行未確認。要確認整張訂單嗎？這會確認產品並提交銷售訂單草稿。

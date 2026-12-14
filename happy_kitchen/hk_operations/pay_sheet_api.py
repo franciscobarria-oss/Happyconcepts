@@ -18,10 +18,13 @@ def _check():
 		frappe.throw(_("Only HR Manager or System Manager can open pay figures."), frappe.PermissionError)
 
 
-def _employees(month, employee=None):
+def _employees(month, employee=None, relieving=None):
 	first, last = rules.month_bounds(month)
 	rows = frappe.get_all("Employee", filters={"name": employee} if employee else {}, fields=FIELDS,
 	                      order_by="employee_name")
+	if relieving:  # "what if they leave on this day" (leaver preview), nothing is saved
+		for e in rows:
+			e["relieving_date"] = relieving
 	# someone with an earlier part-time rate may have hours before their (new) joining date
 	return [e for e in rows if (e.get("hk_prior_hourly_rate") or not e.date_of_joining
 	                            or getdate(e.date_of_joining) <= last)
@@ -80,9 +83,9 @@ def _month_rows(e, month) -> list[dict]:
 	return out
 
 
-def sheet_rows(month, employee=None) -> list[dict]:
+def sheet_rows(month, employee=None, relieving=None) -> list[dict]:
 	out = []
-	for e in _employees(month, employee):
+	for e in _employees(month, employee, relieving):
 		for row in _month_rows(e, month):
 			name = f"{e.employee_name} ({row['tag']})" if row.get("tag") else e.employee_name
 			row.update({"employee": e.name, "employee_name": name, "bank_name": e.bank_name,
