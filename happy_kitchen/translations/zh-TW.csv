@@ -395,6 +395,7 @@ Employee MPF,僱員強積金
 Employee Name,員工姓名
 Employee not found.,找不到該員工。
 Employer MPF,僱主強積金
+Employment,僱傭類別
 Employment filter,僱用篩選
 Enter a different balance and a reason to enable saving.,輸入不同的餘額及原因後才可儲存。
 Enter a quantity,請輸入數量
@@ -591,6 +592,7 @@ Item {0} does not exist.,產品 {0} 不存在。
 Items after,修改後貨品
 Items before,修改前貨品
 Items in these groups (or their sub-groups) count as Packaging.,屬於這些組別（或其子組別）的物品會計作包裝。
+Joined,入職日期
 Just over target,略高於目標
 Keep a clear record,保留清晰記錄
 Keeps {0} {1} once opened,開封後可存放 {0} {1}
