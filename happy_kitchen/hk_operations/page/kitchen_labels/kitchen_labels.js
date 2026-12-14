@@ -50,6 +50,9 @@ class Labels {
 			$(`<button class="hkl-tile" data-n="${esc(t.name)}">${esc(t.name)}<small>${esc(t.width_mm)} × ${esc(t.height_mm)} mm</small></button>`)
 				.on("click", () => this.choose(t)).appendTo($t);
 		});
+		const want = frappe.route_options && this.templates.find((t) => t.name === frappe.route_options.template);
+		frappe.route_options = null;
+		if (want) return this.choose(want);
 		if (this.tpl) this.choose(this.templates.find((t) => t.name === this.tpl.name) || this.templates[0], true);
 	}
 	choose(t, keep) {
@@ -70,7 +73,8 @@ class Labels {
 			<div class="hkl-row hkl-step"><b>${__("Copies")}</b><button data-d="-1">−</button><span class="hkl-n">${this.copies}</span><button data-d="1">+</button><button data-d="10" style="width:auto;padding:0 14px;font-size:18px">+10</button></div>
 		</div>
 		<div class="hkl-card"><div class="hkl-prev"><span class="hkl-muted">${__("Preview")}</span></div></div>
-		<button class="btn btn-primary hkl-go">${__("Print")}</button><div class="hkl-msg"></div>`);
+		<button class="btn btn-primary hkl-go">${__("Print")}</button>
+		<button class="btn btn-default hkl-go hkl-here" style="margin-top:10px">${__("Print on this tablet")}</button><div class="hkl-msg"></div>`);
 		const $f = this.$b.find(".hkl-form");
 		let timer;
 		$f.on("input", ".hkl-input[data-k]", (e) => { this.values[e.target.dataset.k] = this.fmt(e.target); clearTimeout(timer); timer = setTimeout(() => this.preview(), 300); });
@@ -79,7 +83,8 @@ class Labels {
 			this.copies = Math.max(1, Math.min(200, this.copies + d));
 			$f.find(".hkl-n").text(this.copies);
 		});
-		$f.find(".hkl-go").on("click", () => this.print());
+		$f.find(".hkl-go").not(".hkl-here").on("click", () => this.print());
+		$f.find(".hkl-here").on("click", () => this.printHere());
 		let st;
 		$f.find(".hkl-q").on("input", (e) => { clearTimeout(st); st = setTimeout(() => this.search(e.target.value), 250); });
 		this.preview();
@@ -114,6 +119,29 @@ class Labels {
 			this.watch(r.job, 0);
 		} catch (e) { $m.text(__("Could not print. Try again.")); }
 		$go.prop("disabled", false);
+	}
+	// Android's print screen (e.g. the Zebra Print app): one page per copy, at the label's size. No print server.
+	async printHere() {
+		const $m = this.$b.find(".hkl-msg");
+		if (this.tpl.uses_item && !this.item) { $m.text(__("Pick a product first.")); return; }
+		let r;
+		try {
+			r = await frappe.xcall(API + "preview", { template: this.tpl.name, values: JSON.stringify(this.values), item: this.item ? this.item.name : null });
+		} catch (e) { $m.text(__("Could not print. Try again.")); return; }
+		const w = Number(r.width_mm), h = Number(r.height_mm);
+		$("#hkl-print, #hkl-print-css").remove();
+		$(`<style id="hkl-print-css">#hkl-print { display: none; }
+		@media print {
+			@page { size: ${w}mm ${h}mm; margin: 0; }
+			html, body { margin: 0 !important; padding: 0 !important; height: auto !important; min-height: 0 !important; }
+			body > *:not(#hkl-print) { display: none !important; }
+			#hkl-print { display: block; }
+			#hkl-print img { display: block; width: ${w}mm; height: ${h - 0.5}mm; object-fit: contain; break-after: page; }
+			#hkl-print img:last-child { break-after: auto; }
+		}</style>`).appendTo("head");
+		const $p = $(`<div id="hkl-print">${`<img src="data:image/png;base64,${r.png}" alt="">`.repeat(this.copies)}</div>`).appendTo("body");
+		await Promise.all($p.find("img").get().map((i) => i.decode()));
+		window.print();
 	}
 	async watch(job, n) {
 		const $m = this.$b.find(".hkl-msg");
