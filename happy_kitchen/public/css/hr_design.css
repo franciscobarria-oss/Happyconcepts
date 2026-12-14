@@ -96,3 +96,12 @@ body[data-route^="Form/Employee/"] .page-head .btn-default:hover, body[data-rout
 body[data-route^="Form/Employee/"] .page-head .btn-primary, body[data-route^="Form/Employee/"] .page-head .btn-primary:focus { background: #a43422; border: 1px solid #a43422; color: #fff; }
 body[data-route^="Form/Employee/"] .page-head .btn-primary:hover { background: #8a2818; border-color: #8a2818; color: #fff; }
 body[data-route^="Form/Employee/"] .page-head .btn:focus-visible { outline: 2px solid #203047; outline-offset: 1px; }
+/* Frappe v16 header buttons are .es-button, not .btn. */
+body[data-route^="Form/Employee/"] .page-head .es-button { border-radius: 8px; height: auto; min-height: 44px; padding: 0 16px; font-size: 13px; font-weight: 600; background: #fff; border: 1px solid #e5e6e8; color: #203047; box-shadow: none; }
+body[data-route^="Form/Employee/"] .page-head .es-button:hover { background: #f8ece6; color: #a43422; }
+body[data-route^="Form/Employee/"] .page-head .es-button[data-variant="solid"] { background: #a43422; border-color: #a43422; color: #fff; }
+body[data-route^="Form/Employee/"] .page-head .es-button[data-variant="solid"]:hover { background: #8a2818; color: #fff; }
+body[data-route^="Form/Employee/"] .page-head .es-button[data-variant="solid"] use { stroke: #fff; }
+body[data-route^="Form/Employee/"] .page-head .es-button[data-icon-button] { min-width: 44px; padding: 0; }
+body[data-route^="Form/Employee/"] .page-head .es-button.hide { display: none; }
+body[data-route^="Form/Employee/"] .page-head .es-button:focus-visible { outline: 2px solid #203047; outline-offset: 1px; }
