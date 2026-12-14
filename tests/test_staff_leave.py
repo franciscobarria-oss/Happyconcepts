@@ -11,7 +11,7 @@ def test_groups():
 	assert s.group_of("Active", "Full-time", None) == "ft"
 	assert s.group_of("Active", "Part-time", "Reached") == "pt"
 	assert s.group_of("Active", None, "Reached") == "pt"
-	assert s.group_of("Active", "Part-time", "Below") is None
+	assert s.group_of("Active", "Part-time", "Below") == "pt"
 	assert s.group_of("Left", "Full-time", None) == "inactive"
 
 

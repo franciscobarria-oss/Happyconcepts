@@ -5,7 +5,7 @@ frappe.pages["staff-leave"].on_page_load = function (wrapper) {
 	const esc = (v) => frappe.utils.escape_html(String(v == null ? "" : v));
 	const num = (v) => String(Math.round(v * 100) / 100);
 	const PER_PAGE = 8;
-	const GROUPS = [["ft", __("Full-time")], ["pt", __("Part-time (passed 468, was 418)")],
+	const GROUPS = [["ft", __("Full-time")], ["pt", __("Part-time")],
 		["inactive", __("Inactive staff")], ["all", __("All active staff")]];
 	const state = { group: "ft", department: "", search: "", page: 1, adjust: null };
 	let data = null;
@@ -36,7 +36,10 @@ frappe.pages["staff-leave"].on_page_load = function (wrapper) {
 		};
 		const cell = (t, cls) => `<td class="${cls || ""}">${show(balanceOf(r, t))}${note(t)}</td>`;
 		const asOf = r.as_of !== data.today ? ` · ${__("as of {0}", [frappe.datetime.str_to_user(r.as_of)])}` : "";
-		return `<tr><td><a href="/desk/employee/${encodeURIComponent(r.employee)}">${esc(r.name)}</a>` +
+		const tag = r.group === "pt" ? ` <span class="hr-pill" title="${esc(__("Continuous contract: 68 hours in 4 weeks"))}">` +
+			`${esc(r.continuous === "Reached" ? __("PT · 468 reached") : r.continuous === "Close" ? __("PT · 468 close") :
+				r.continuous === "Below" ? __("PT · 468 below") : __("PT · 468 not calculated"))}</span>` : "";
+		return `<tr><td><a href="/desk/employee/${encodeURIComponent(r.employee)}">${esc(r.name)}</a>${tag}` +
 			`<div class="hr-muted">${esc(r.employee + asOf)}</div>` +
 			(others ? `<div class="hr-muted hr-others">${esc(others)}</div>` : "") + "</td>" +
 			cell(data.types[0]) + `<td class="hr-book">${show(r.al_can_book)}</td><td>${show(r.sh)}</td>` +
