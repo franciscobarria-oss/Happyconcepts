@@ -74,6 +74,21 @@ function hk_mark_left(frm, last_day) {
 	);
 }
 
+// Summary card above the tabs (Figma screens 03 and 04).
+function hk_emp_head(frm) {
+	frm.layout.wrapper.find(".hk-emp-head").remove();
+	if (frm.is_new()) return;
+	const d = frm.doc, e = frappe.utils.escape_html;
+	const fact = (label, value) => `<div><small>${label}</small>${e(value || "-")}</div>`;
+	frm.layout.wrapper.prepend(`<div class="hk-emp-head">
+		<span class="pill ${d.status === "Active" ? "on" : ""}">${e(__(d.status))}</span>
+		<h2>${e(d.employee_name)}</h2>
+		<div class="sub">${e([d.designation, d.department].filter(Boolean).join(" · "))}</div>
+		<div class="facts">${fact(__("Company"), d.company)}${fact(__("Employment"), d.employment_type && __(d.employment_type))}
+		${fact(__("Joined"), d.date_of_joining && frappe.datetime.str_to_user(d.date_of_joining))}</div>
+	</div>`);
+}
+
 frappe.ui.form.on("Employee", {
 	status(frm) {
 		// choosing Left in the Status box goes through the same prompt instead of saving straight away
@@ -89,6 +104,7 @@ frappe.ui.form.on("Employee", {
 	hk_hours_per_day: hk_preview_hourly_cost,
 
 	refresh(frm) {
+		hk_emp_head(frm);
 		frm.hk_status_before = frm.doc.status;
 		if (!frm.is_new() && frm.doc.status !== "Left" && frappe.user.has_role(["System Manager", "HR Manager"])) {
 			frm.add_custom_button(__("Mark as left"), () => hk_mark_left(frm));

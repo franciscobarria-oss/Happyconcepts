@@ -65,3 +65,27 @@
 .hk-hr .hr-open { display: inline-block; padding: 6px 10px; font-size: 16px; }
 @media (max-width: 899px) { .hk-hr .hr-tools-4 { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 600px) { .hk-hr .hr-tools-4 { grid-template-columns: 1fr; } }
+
+/* Employee record (Figma screens 03 and 04). Scoped to the Employee form. */
+body[data-route^="Form/Employee/"] .layout-main-section { background: #f6f5f2; padding: 16px; font-family: Inter, InterVariable, sans-serif; color: #203047; border: 0; box-shadow: none; }
+body[data-route^="Form/Employee/"] .form-layout, body[data-route^="Form/Employee/"] .form-page { background: transparent; border: 0; box-shadow: none; }
+body[data-route^="Form/Employee/"] .hk-emp-head { background: #fff; border: 1px solid #e5e6e8; border-radius: 14px; padding: 24px; margin-bottom: 16px; }
+body[data-route^="Form/Employee/"] .hk-emp-head h2 { font-size: 24px; font-weight: 600; margin: 0 0 2px; color: #203047; }
+body[data-route^="Form/Employee/"] .hk-emp-head .sub { color: #657080; font-size: 13px; }
+body[data-route^="Form/Employee/"] .hk-emp-head .pill { float: right; border-radius: 6px; padding: 4px 12px; font-size: 12px; font-weight: 600; background: #f8ece6; color: #a43422; }
+body[data-route^="Form/Employee/"] .hk-emp-head .pill.on { background: #e9f6ee; color: #1f7a45; }
+body[data-route^="Form/Employee/"] .hk-emp-head .facts { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 16px; }
+body[data-route^="Form/Employee/"] .hk-emp-head .facts div { flex: 1; min-width: 160px; font-weight: 600; }
+body[data-route^="Form/Employee/"] .hk-emp-head .facts small { display: block; color: #657080; font-weight: 400; font-size: 11px; }
+body[data-route^="Form/Employee/"] .form-tabs-list { background: transparent; border: 0; padding: 0; margin-bottom: 16px; }
+body[data-route^="Form/Employee/"] .form-tabs { gap: 8px; border: 0; flex-wrap: wrap; }
+body[data-route^="Form/Employee/"] .form-tabs .nav-link { background: #fff; border: 0; border-radius: 8px; padding: 0 24px; margin: 0; min-height: 44px; display: flex; align-items: center; color: #657080; }
+body[data-route^="Form/Employee/"] .form-tabs .nav-link.active { background: #203047; color: #fff; border: 0; }
+body[data-route^="Form/Employee/"] .form-section { background: #fff; border: 1px solid #e5e6e8; border-radius: 14px; padding: 16px 8px; margin-bottom: 16px; }
+body[data-route^="Form/Employee/"] .form-section.hide-control, body[data-route^="Form/Employee/"] .form-section.empty-section { display: none; }
+body[data-route^="Form/Employee/"] .form-section .section-head { font-size: 16px; font-weight: 600; color: #203047; border: 0; }
+body[data-route^="Form/Employee/"] .control-label { color: #657080; font-size: 12px; }
+body[data-route^="Form/Employee/"] .form-layout .form-control, body[data-route^="Form/Employee/"] .form-layout .like-disabled-input { background: #fcfcfc; border: 1px solid #e5e6e8; border-radius: 8px; color: #203047; min-height: 40px; }
+body[data-route^="Form/Employee/"] .form-layout .form-control:focus { outline: 2px solid #203047; outline-offset: 1px; }
+body[data-route^="Form/Employee/"] .form-layout input[type="checkbox"].form-control, body[data-route^="Form/Employee/"] .form-layout input[type="checkbox"] { min-height: 0; }
+body[data-route^="Form/Employee/"] .page-head .btn-primary { background: #a43422; border-color: #a43422; border-radius: 8px; }
