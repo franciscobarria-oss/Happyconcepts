@@ -84,8 +84,8 @@ def test_leave_year():
 
 
 def test_company_annual_leave_pro_rata():
-	for joined, days in [(D(2026, 4, 1), 10), (D(2026, 9, 7), 6), (D(2026, 11, 1), 4),
-	                     (D(2026, 11, 10), 4), (D(2026, 12, 1), 4)]:
+	for joined, days in [(D(2026, 4, 1), 10), (D(2026, 9, 7), 5.64), (D(2026, 11, 1), 4.14),
+	                     (D(2026, 11, 10), 3.89), (D(2026, 12, 1), 3.32)]:
 		assert h.company_annual_leave(joined, D(2026, 12, 1)) == (joined, D(2027, 3, 31), days)
 
 
@@ -101,19 +101,30 @@ def test_round_days():
 
 
 def test_accrued_to_the_leave_date():
-	assert h.accrued_annual_leave(D(2026, 4, 1), D(2026, 12, 1)) == 7  # 6.71
-	assert h.accrued_annual_leave(D(2026, 4, 1), D(2027, 2, 1)) == 9  # 8.41
+	assert h.accrued_annual_leave(D(2026, 4, 1), D(2026, 12, 1)) == 6.71
+	assert h.accrued_annual_leave(D(2026, 4, 1), D(2027, 2, 1)) == 8.41
 	assert h.accrued_annual_leave(D(2026, 12, 1), D(2026, 11, 30)) == 0
+
+
+def test_accrual_sheet_7_dec():
+	on = D(2026, 12, 7)
+	assert h.accrued_annual_leave(D(2026, 4, 1), on) == 6.88
+	assert h.accrued_annual_leave(D(2026, 9, 7), on) == 2.52
+	for joined in (D(2026, 11, 1), D(2026, 11, 10), D(2026, 12, 1)):  # under 3 months
+		assert h.accrued_annual_leave(joined, on) == 0
+	assert h.accrued_annual_leave(D(2026, 9, 7), D(2026, 12, 6)) == 0
+	assert h.accrued_annual_leave(D(2026, 9, 7), D(2026, 12, 7)) == 2.52  # 3 months complete
+	assert h.accrued_annual_leave(D(2026, 4, 1), D(2026, 11, 18)) == 6.36
 
 
 def test_accrual_shortfall():
 	joined, feb = D(2026, 4, 1), D(2027, 2, 1)
-	assert h.accrual_shortfall(joined, [(feb, 9)], feb) is None
-	assert h.accrual_shortfall(joined, [(feb, 10)], feb) == (feb, 9, 10)
-	assert h.accrual_shortfall(joined, [(feb, 14)], feb, carried=5) is None
-	assert h.accrual_shortfall(joined, [(feb, 15)], feb, carried=5) == (feb, 14, 15)
+	assert h.accrual_shortfall(joined, [(feb, 8.41)], feb) is None
+	assert h.accrual_shortfall(joined, [(feb, 10)], feb) == (feb, 8.41, 10)
+	assert h.accrual_shortfall(joined, [(feb, 13.41)], feb, carried=5) is None
+	assert h.accrual_shortfall(joined, [(feb, 15)], feb, carried=5) == (feb, 13.41, 15)
 	dec = D(2026, 12, 1)
-	assert h.accrual_shortfall(joined, [(feb, 9), (dec, 1)], dec) == (feb, 9, 10)
+	assert h.accrual_shortfall(joined, [(feb, 8), (dec, 1.5)], dec) == (feb, 8.41, 9.5)
 
 
 def test_original_start_day_counts_service():

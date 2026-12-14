@@ -31,6 +31,7 @@ SICK_PAY_FRACTION = 0.8  # four fifths of the average daily wages
 # by the first day of that leave.
 FULL_TIME = "Full-time"
 COMPANY_AL_DAYS = 10
+AL_MIN_MONTHS = 3  # annual leave starts to count after 3 months of service
 COMPANY_AL_CARRY_MAX = 5
 LEAVE_YEAR_START_MONTH = 4
 
@@ -83,14 +84,22 @@ def round_days(days: float) -> int:
 	return down + 1 if round(days - down, 6) > 0.25 else down
 
 
-def accrued_annual_leave(joined: date, on: date, original: date | None = None) -> float:
-	"""A full-timer's annual leave earned in the leave year of `on`, from its start up to and including `on`."""
+def _pro_rata(joined: date, on: date, original: date | None = None) -> float:
 	first, last = leave_year(on)
 	start = max(first, joined)
 	if on < start:
 		return 0
 	yearly = max(COMPANY_AL_DAYS, annual_leave_days(service_start(joined, original), last))
-	return round_days(yearly * ((on - start).days + 1) / ((last - first).days + 1))
+	return round(yearly * ((on - start).days + 1) / ((last - first).days + 1), 2)
+
+
+def accrued_annual_leave(joined: date, on: date, original: date | None = None) -> float:
+	"""A full-timer's annual leave earned in the leave year of `on`, from its start up to and including `on`:
+	calendar-day pro rata in decimals (two places), and nothing until 3 months of service are done
+	(Francisco's AL accrual sheet of 7 Dec 2026, which replaced the whole-day rounding of 1 Dec)."""
+	if on < add_months(joined, AL_MIN_MONTHS):
+		return 0
+	return _pro_rata(joined, on, original)
 
 
 def accrual_shortfall(joined: date, bookings: list[tuple[date, float]], new_from: date, original: date | None = None,
@@ -113,7 +122,7 @@ def company_annual_leave(joined: date, on: date, original: date | None = None) -
 		return None
 	first, last = leave_year(on)
 	start = max(first, joined)
-	return start, last, accrued_annual_leave(joined, last, original)
+	return start, last, _pro_rata(joined, last, original)
 
 
 def sick_days_per_month(joined: date, on: date) -> int:
