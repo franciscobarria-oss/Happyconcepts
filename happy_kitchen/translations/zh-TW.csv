@@ -67,6 +67,7 @@ After Usage,使用後
 Agent version,程式版本
 All,全部
 All active staff,所有在職員工
+All amounts in HK$,所有金額為港幣
 All arrived as ordered,全部按單收貨
 All clear.,全部處理完畢。
 All departments,所有部門
@@ -121,6 +122,7 @@ Bag of N,N件一包
 Balance unit,餘額單位
 Balances as of today,今天的餘額
 "Balances today, {0}. Click a figure to change it.",今天（{0}）的餘額。按數字可修改。
+Bank / Fixes,銀行／待修正
 Bank account,銀行戶口
 Base Unit,基本單位
 Based On,計算基礎
@@ -291,6 +293,7 @@ Cost per unit,每件成本
 Costing,成本
 Costs appear after the first save.,儲存後顯示成本。
 "Could not download these attachments, so the order was read without them: {0}",無法下載這些附件，訂單已在沒有它們的情況下讀取：{0}
+Could not load the pay sheet.,無法載入薪酬表。
 Could not print. Try again.,未能打印，請再試一次。
 Couldn't load the roster. Reload the page to try again.,無法載入更表。請重新載入頁面再試。
 Couldn't load the sales figures.,無法載入銷售數字。
@@ -368,6 +371,7 @@ Document reader,文件讀取
 Don't print labels for this item,此項目不列印標籤
 Done,完成
 Done by hand,已人手處理
+Download,下載
 Download CSV,下載 CSV
 Download Excel (all),下載 Excel（全部）
 Download text,下載文字
@@ -391,6 +395,7 @@ Email customer,電郵客戶
 Email orders,電郵訂單
 Email text,電郵內容
 Emails to read by hand,需人手處理的電郵
+Employee / hours,員工／工時
 Employee MPF,僱員強積金
 Employee Name,員工姓名
 Employee not found.,找不到該員工。
@@ -419,6 +424,7 @@ Expected but not counted,預計有但未盤點
 Expiry after opening,開封後保質期
 Explain the adjustment,說明調整原因
 Explain why this balance needs to change...,請說明為何需要更改此餘額...
+Export,匯出
 External SKU,外部貨號
 External SKUs,外部貨號
 Extra line on label,標籤附加說明
@@ -502,6 +508,7 @@ Grams,克數
 Grams per Piece,每件克數
 Gross Base Qty,毛用量（基本單位）
 Gross Qty (issue),毛用量（發料）
+Gross pay,總薪酬
 Guess from photo,由相片推測
 Guessed from photo,由相片推測
 HK Clock In,HK 打卡
@@ -695,9 +702,11 @@ Lot,批次
 "Lower numbers first. Blank = after the numbered ones, by heading and name.",數字小的排先。留空＝排在有數字的後面，按標題及名稱。
 Lowest allowed,最低容許
 MPF (employee),強積金（僱員）
+MPF / Net,強積金／淨額
 MPF Enrolment Due,強積金加入限期
 MPF Member No.,強積金成員編號
 MPF Scheme,強積金計劃
+MPF deduction,強積金扣款
 MPF enrolment due,強積金加入限期
 MPF note,強積金備註
 Made From Recipe,按食譜製作
@@ -745,6 +754,7 @@ Money out,付款
 Month (YYYY-MM),月份（YYYY-MM）
 Monthly Base Salary,每月底薪
 Monthly Pay Sheet,每月薪酬表
+Monthly pay sheet,每月薪酬表
 Most emails per run,每次最多電郵數
 Move to {0},移至 {0}
 Multiple of own hourly wage,本人時薪倍數
@@ -786,6 +796,7 @@ No default supplier,未設預設供應商
 No deliveries expected today.,今日沒有預計收貨。
 No ingredients found,找不到材料
 No ingredients to issue: this log only has Batch Preparation recipes.,沒有食材需要發料：此紀錄只有半成品食譜。
+No issues,沒有問題
 No item found,找不到貨品
 No kitchen label printer is set up (Label Printer > Use = Kitchen date labels).,尚未設定廚房標籤打印機（標籤打印機 > 用途 = 廚房日期標籤）。
 No label printer is set. A manager sets the default in Label Settings.,未設定標籤打印機。請由經理在標籤設定內選擇預設打印機。
@@ -798,6 +809,7 @@ No orders,沒有訂單
 No orders going out today.,今日沒有出貨訂單。
 No pack size,沒有包裝規格
 No pay found for this month,本月沒有薪金紀錄
+No pay rows for this month.,本月沒有薪酬記錄。
 No price,沒有價格
 No price of ours: PO price {0} used,我們沒有價格：已用採購單價 {0}
 No price on the PO or ours,採購單和我們都沒有價格
@@ -860,6 +872,7 @@ Nothing yet.,暫無記錄。
 Notify managers when a checklist is overdue,檢查逾時時通知經理
 Number of packs,包數
 OEM Spec Sheet,客戶產品規格表
+OT / Gross,加班／總額
 Off,已關閉
 "Off until the Google steps are done. Read-only: the system never sends, labels or deletes mail.",完成 Google 步驟前保持關閉。只讀:系統不會發送、標記或刪除郵件。
 Off: Complete closes the order without moving stock. Turn on once stock is counted.,關閉：按「完成」只會關閉訂單，不會扣減庫存。盤點庫存後再開啟。
@@ -1011,6 +1024,7 @@ Past use-by,已過期
 Pay,薪酬
 Pay Method,計算方法
 Payment slip,薪酬單
+Payroll · restricted,薪酬 · 受限
 Per,每
 Per Batch,每批
 Per Hour (HK$),每小時（港元）
@@ -1129,6 +1143,7 @@ Quiet day,清閒
 Raspberry Pi user,Raspberry Pi 用戶
 Rate ($/hr),時薪
 Rate (per basis),費率（按計算方式）
+Rate / Basic,時薪／基本薪金
 Rate Name,費率名稱
 Rates,費率
 Rating (1-5),評分（1-5）
@@ -1199,6 +1214,7 @@ Resulting balance: {0} days,調整後餘額：{0} 天
 Results are kept for 30 days. Check the result against the original.,結果保留 30 天。請對照原件檢查結果。
 Review,檢查
 Review note,覆核備註
+"Review the month's pay, deductions and payment details.",查看本月薪酬、扣款及付款資料。
 Reviewed,已覆核
 Reviewed at,覆核時間
 Reviewed by,覆核人
@@ -1279,6 +1295,7 @@ Selling Price List,銷售價目表
 Selling price,售價
 Send to printer,送往打印機
 Sender email,寄件人電郵
+Sensitive payroll information · HR Manager / System Manager only,敏感薪酬資料 · 僅限人力資源經理／系統管理員
 Sent,上傳時間
 Sent back,已退回
 Sent by,送出者
@@ -1331,6 +1348,7 @@ Simple,簡易
 Size / shape,大小／形狀
 Skip plain replies from these senders,略過這些寄件人的純回覆郵件
 Slices,件數
+Slip,薪酬單
 Some counts aren't saved yet. Check the connection and try again.,部分盤點未儲存。請檢查網絡後再試。
 Someone checked this order against the PDF and confirmed it.,已有人對照 PDF 檢查並確認此訂單。
 Someone entered this order by hand and closed the email.,此訂單已由人手輸入並關閉電郵。
