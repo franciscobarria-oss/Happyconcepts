@@ -1271,6 +1271,7 @@ ZH_TW = {
 	"Pick a product first.": "請先選擇產品。",
 	"Preview not available": "未能預覽",
 	"Print Labels": "打印標籤",
+	"Print on this tablet": "用此平板打印",
 	"Printed ✓": "已打印 ✓",
 	"Search a product": "搜尋產品",
 	"Sent to the printer…": "已送往打印機…",
