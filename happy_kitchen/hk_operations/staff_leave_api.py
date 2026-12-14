@@ -77,6 +77,7 @@ def get_data() -> dict:
 		              "pending": flt(v["leaves_pending_approval"])} for lt, v in found.items()}
 		rows.append({"employee": e.name, "name": e.hk_short_name or e.employee_name, "full_name": e.employee_name,
 		             "status": e.status, "employment_type": e.employment_type, "department": e.department, "as_of": str(on),
+		             "continuous": e.hk_continuous_status or "",
 		             "group": pure.group_of(e.status, e.employment_type, e.hk_continuous_status),
 		             "leave": leave, "sh": _sh(e, on, cache),
 		             "al_can_book": _al_can_book(e, on, found.get(ANNUAL_LEAVE))})

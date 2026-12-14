@@ -259,6 +259,7 @@ Confirmed. No more draft orders from email to check.,已確認。沒有其他待
 Connected to {0}. Read-only access.,已連接 {0}(唯讀)。
 Contact person,聯絡人
 Continue a count,繼續盤點
+Continuous contract: 68 hours in 4 weeks,連續性合約：4 週 68 小時
 Contract Type,合約類別
 Converted %,轉化率 %
 Cooking Yield %,成品率
@@ -982,6 +983,10 @@ PO {0} changed ({1}) but {2} could not be amended automatically: {3},採購單 {
 PO {0} changed ({1}) but {2}: check {3} by hand.,採購單 {0} 有更改（{1}），但{2}：請手動檢查 {3}。
 "PO {0}: no delivery date read from the PO, order dated {1}: check the delivery date.",採購單 {0}：讀不到送貨日期，訂單日期為 {1}，請檢查送貨日期。
 PO {0}: sales order {1} amended automatically ({2}).,採購單 {0}：銷售訂單 {1} 已自動修訂（{2}）。
+PT · 468 below,兼職 · 未達 468
+PT · 468 close,兼職 · 接近 468
+PT · 468 not calculated,兼職 · 468 未計算
+PT · 468 reached,兼職 · 已達 468
 Pack Size 1,包裝規格 1
 Pack Size 2,包裝規格 2
 Pack Size 3,包裝規格 3
@@ -993,6 +998,7 @@ Packaging Item Groups,包裝物品組別
 Packaging and Case Pack,包裝及箱規
 Packaging note,包裝備註
 Packed as,包裝方式
+Part-time,兼職
 "Part-time (passed 468, was 418)",兼職（已達 468，舊制 418）
 Part-time / hourly staff only.,只適用於兼職／時薪員工。
 Part-timer close to 68 hours: {0},兼職員工接近 68 小時：{0}

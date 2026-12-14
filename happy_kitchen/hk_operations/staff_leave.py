@@ -13,13 +13,13 @@ INACTIVE_GROUP = "inactive"
 
 
 def group_of(status: str | None, employment_type: str | None, continuous_status: str | None) -> str | None:
-	"""ft: active full-timers. pt: other active staff who reached the continuous contract (68 hours in
-	4 weeks, the old "418"). inactive: not Active. None: other active staff (shown under All only)."""
+	"""ft: active full-timers. pt: every other active member of staff (Part-time); the row's 468 status
+	(68 hours in 4 weeks, the old "418") says who has reached the continuous contract. inactive: not Active."""
 	if status != "Active":
 		return INACTIVE_GROUP
 	if employment_type == r.FULL_TIME:
 		return FULL_TIME_GROUP
-	return PART_TIME_GROUP if continuous_status == "Reached" else None
+	return PART_TIME_GROUP
 
 
 def sh_left(holidays: list[date], joined: date, today: date, adjustment: float = 0) -> float:

@@ -11,6 +11,7 @@
 .hk-hr h3 { font-size: 14px; font-weight: 700; margin: 0 0 8px; color: var(--hr-ink); }
 .hk-hr .hr-eyebrow { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--hr-muted); }
 .hk-hr .hr-muted { color: var(--hr-muted); font-size: 12px; }
+.hk-hr .hr-pill { display: inline-block; margin-left: 6px; padding: 1px 8px; border-radius: 999px; background: #eef2ff; color: #3730a3; font-size: 11px; font-weight: 600; white-space: nowrap; }
 .hk-hr .hr-head { display: flex; justify-content: space-between; align-items: flex-end; gap: var(--hr-gap); flex-wrap: wrap; margin-bottom: 20px; }
 .hk-hr .hr-card { background: var(--hr-card); border: 1px solid var(--hr-line); border-radius: var(--hr-radius); padding: 24px; margin-bottom: var(--hr-gap); }
 .hk-hr .hr-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--hr-gap); }
