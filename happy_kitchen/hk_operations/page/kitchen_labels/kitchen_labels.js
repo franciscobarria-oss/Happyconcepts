@@ -50,6 +50,9 @@ class Labels {
 			$(`<button class="hkl-tile" data-n="${esc(t.name)}">${esc(t.name)}<small>${esc(t.width_mm)} × ${esc(t.height_mm)} mm</small></button>`)
 				.on("click", () => this.choose(t)).appendTo($t);
 		});
+		const want = frappe.route_options && this.templates.find((t) => t.name === frappe.route_options.template);
+		frappe.route_options = null;
+		if (want) return this.choose(want);
 		if (this.tpl) this.choose(this.templates.find((t) => t.name === this.tpl.name) || this.templates[0], true);
 	}
 	choose(t, keep) {

@@ -50,6 +50,7 @@ class Editor {
 		this.page.set_primary_action(__("Save"), () => this.save());
 		this.page.add_inner_button(__("New"), () => this.reset());
 		this.page.add_inner_button(__("Open"), () => this.open());
+		this.page.add_inner_button(__("Print"), () => this.print());
 		this.page.add_inner_button(__("Check print picture"), () => this.check());
 		this.page.add_inner_button(__("Delete"), () => this.remove());
 		this.$b.html(`<div class="hke"><div class="hke-side"></div><div class="hke-stage"><div class="hke-label"></div></div></div><div class="hke-out" style="margin-top:12px"></div>`);
@@ -81,6 +82,13 @@ class Editor {
 		this.syncInputs();
 		await frappe.xcall(API + "save_template", { template: m.name.trim(), layout: JSON.stringify(this.layout), enabled: m.enabled ? 1 : 0, uses_item: m.uses_item ? 1 : 0, printer: m.printer || "" });
 		frappe.show_alert({ message: __("Saved"), indicator: "green" });
+		return true;
+	}
+	async print() {  // printing itself (product, copies) stays on the Print Labels page
+		if (!(await this.save())) return;
+		if (!this.meta.enabled) return frappe.msgprint(__("This template is switched off."));
+		frappe.route_options = { template: this.meta.name.trim() };
+		frappe.set_route("kitchen-labels");
 	}
 	async remove() {
 		if (!this.meta.name) return;
