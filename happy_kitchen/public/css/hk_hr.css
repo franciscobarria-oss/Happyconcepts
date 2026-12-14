@@ -1,0 +1,110 @@
+/* HR redesign (Figma "Happy Concepts - People & operations", HR screens 02-10).
+   Applies only under html.hk-theme and only on HR routes, so no other desk screen changes.
+   Tokens are read from the Figma frames: ink #203047, muted #657080, line #e5e6e8,
+   page #f6f5f2, accent red #a43422 (tint #f8ece6), good #247153 on #eaf5ee, Inter, radii 5/9/14. */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
+
+html.hk-theme body:is(
+	[data-route^="List/Employee"], [data-route^="Form/Employee"],
+	[data-route^="List/Leave"], [data-route^="Form/Leave"],
+	[data-route^="List/Attendance"], [data-route^="Form/Attendance"],
+	[data-route^="List/Overtime"], [data-route^="Form/Overtime"],
+	[data-route^="List/Holiday"], [data-route^="Form/Holiday"]
+) {
+	--hr-ink: #203047;
+	--hr-muted: #657080;
+	--hr-line: #e5e6e8;
+	--hr-page: #f6f5f2;
+	--hr-card: #ffffff;
+	--hr-soft: #f7f8f9;
+	--hr-accent: #a43422;
+	--hr-accent-soft: #f8ece6;
+	--hr-good: #247153;
+	--hr-good-soft: #eaf5ee;
+	--hr-radius: 14px;
+	--hr-radius-sm: 9px;
+	--hr-radius-xs: 5px;
+	font-family: "Inter", var(--font-stack, sans-serif);
+	color: var(--hr-ink);
+	background: var(--hr-page);
+}
+
+/* ---------- page header: small caps kicker, big title, red primary button ---------- */
+html.hk-theme body:is([data-route^="List/Employee"], [data-route^="Form/Employee"], [data-route^="List/Leave"],
+	[data-route^="Form/Leave"], [data-route^="List/Attendance"], [data-route^="List/Overtime"]) {
+	.page-head { background: var(--hr-page); border-bottom: 0; }
+	.page-title .title-text { font-size: 28px; font-weight: 600; letter-spacing: -0.01em; color: var(--hr-ink); }
+	.page-title .indicator-pill { border-radius: var(--hr-radius-xs); font-size: 12px; font-weight: 500; }
+	.btn-primary, .btn-primary:hover, .btn-primary:focus {
+		background: var(--hr-accent); border-color: var(--hr-accent); color: #fff;
+		border-radius: var(--hr-radius-xs); font-weight: 600; font-size: 13px; padding: 9px 16px; box-shadow: none;
+	}
+	.btn-default, .btn-secondary {
+		background: var(--hr-card); border: 1px solid var(--hr-line); color: var(--hr-ink);
+		border-radius: var(--hr-radius-xs); font-weight: 500; font-size: 13px; box-shadow: none;
+	}
+	.page-body, .layout-main-section { background: var(--hr-page); }
+}
+
+/* ---------- list views: one white card, soft header row, roomy rows ---------- */
+html.hk-theme body:is([data-route^="List/Employee"], [data-route^="List/Leave"], [data-route^="List/Attendance"],
+	[data-route^="List/Overtime"], [data-route^="List/Holiday"]) {
+	.layout-main-section {
+		background: var(--hr-card); border: 1px solid var(--hr-line); border-radius: var(--hr-radius);
+		padding: 20px 20px 12px; box-shadow: none;
+	}
+	.standard-filter-section .form-control, .filter-section .form-control {
+		background: var(--hr-soft); border: 1px solid transparent; border-radius: var(--hr-radius-sm); height: 40px; font-size: 13px;
+	}
+	.list-row-head {
+		background: var(--hr-soft); border: 0; border-radius: var(--hr-radius-sm);
+		color: var(--hr-muted); font-size: 11px; font-weight: 600; letter-spacing: 0.02em; min-height: 40px;
+	}
+	.list-row-container .list-row { min-height: 64px; border-bottom: 1px solid var(--hr-line); font-size: 13px; color: var(--hr-ink); }
+	.list-row-container:last-child .list-row { border-bottom: 0; }
+	.list-row .level-item.bold, .list-subject a { font-weight: 600; color: var(--hr-ink); }
+	.list-row .text-muted, .list-row .small { color: var(--hr-muted); font-size: 11px; }
+	.list-row-container:hover .list-row { background: var(--hr-soft); }
+	.list-paging-area { border: 0; color: var(--hr-muted); font-size: 12px; }
+	.sidebar-section .sidebar-label, .list-sidebar .sidebar-label { color: var(--hr-muted); font-size: 11px; letter-spacing: 0.04em; }
+}
+
+/* status pills: green for good states, red tint for waiting / problems, grey otherwise */
+html.hk-theme body:is([data-route^="List/Employee"], [data-route^="Form/Employee"], [data-route^="List/Leave"],
+	[data-route^="Form/Leave"], [data-route^="List/Attendance"]) {
+	.indicator-pill, .list-row .indicator-pill { border-radius: var(--hr-radius-xs); font-weight: 500; font-size: 12px; padding: 4px 10px; }
+	.indicator-pill.green, .indicator-pill.blue.green { background: var(--hr-good-soft); color: var(--hr-good); }
+	.indicator-pill.red, .indicator-pill.orange, .indicator-pill.yellow { background: var(--hr-accent-soft); color: var(--hr-accent); }
+	.indicator-pill.gray, .indicator-pill.grey { background: var(--hr-soft); color: var(--hr-muted); }
+}
+
+/* ---------- forms (Employee, Leave Application ...): each section is a card, tabs are pills ---------- */
+html.hk-theme body:is([data-route^="Form/Employee"], [data-route^="Form/Leave"], [data-route^="Form/Attendance"],
+	[data-route^="Form/Overtime"]) {
+	.form-layout .form-page, .form-layout .form-tabs-list { background: transparent; }
+	.form-layout .form-section, .form-layout .form-dashboard-section {
+		background: var(--hr-card); border: 1px solid var(--hr-line); border-radius: var(--hr-radius);
+		margin-bottom: 16px; padding: 20px 24px; box-shadow: none;
+	}
+	.form-section .section-head { font-size: 14px; font-weight: 600; color: var(--hr-ink); }
+	.form-tabs-list .nav-link { color: var(--hr-muted); font-size: 13px; font-weight: 500; border: 0; border-radius: var(--hr-radius-xs); }
+	.form-tabs-list .nav-link.active { background: var(--hr-ink); color: #fff; }
+	.frappe-control .control-label, .frappe-control .label-area { color: var(--hr-muted); font-size: 11px; font-weight: 500; }
+	.frappe-control .control-value, .frappe-control .like-disabled-input { color: var(--hr-ink); font-size: 13px; font-weight: 500; }
+	.frappe-control input.form-control, .frappe-control select.form-control, .frappe-control textarea.form-control {
+		background: var(--hr-soft); border: 1px solid transparent; border-radius: var(--hr-radius-sm); font-size: 13px;
+	}
+	.frappe-control input.form-control:focus { border-color: var(--hr-ink); box-shadow: none; }
+	.form-sidebar { border: 0; }
+}
+
+/* ---------- tablet: tighter gutters, tap-sized controls ---------- */
+@media (max-width: 1024px) {
+	html.hk-theme body:is([data-route^="List/Employee"], [data-route^="List/Leave"], [data-route^="Form/Employee"],
+		[data-route^="Form/Leave"]) {
+		.layout-main-section, .form-layout .form-section { padding: 14px 16px !important; }
+		.page-title .title-text { font-size: 24px; }
+		.btn { min-height: 40px; }
+		.list-row-container .list-row { min-height: 56px; }
+	}
+}
