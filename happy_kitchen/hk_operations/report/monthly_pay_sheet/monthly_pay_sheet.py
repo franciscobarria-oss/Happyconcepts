@@ -31,4 +31,6 @@ def execute(filters=None):
 		{"label": _("Bank account"), "fieldname": "bank_ac_no", "width": 150},
 		{"label": _("To fix"), "fieldname": "problems", "width": 200},
 	]
-	return columns, rows
+	summary = [{"label": label, "value": sum(x.get(key) or 0 for x in rows), "datatype": "Currency", "currency": cur}
+	           for label, key in ((_("Gross pay"), "total"), (_("MPF deduction"), "mpf_employee"), (_("Net pay"), "net"))]
+	return columns, rows, None, None, summary

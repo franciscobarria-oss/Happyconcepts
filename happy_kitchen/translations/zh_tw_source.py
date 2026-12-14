@@ -210,6 +210,8 @@ ZH_TW = {
 	"Marked as entered by hand by {0}.": "{0} 已標為人手輸入。",
 	"Marked as not an order by {0}.": "{0} 已標為非訂單。",
 	"Employment": "僱傭類別",
+	"Gross pay": "總薪酬",
+	"MPF deduction": "強積金扣款",
 	"Joined": "入職日期",
 	"Could not download these attachments, so the order was read without them: {0}": "無法下載這些附件，訂單已在沒有它們的情況下讀取：{0}",
 	"No order lines were read.": "沒有讀到訂單行。",

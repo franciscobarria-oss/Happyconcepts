@@ -89,3 +89,12 @@ body[data-route^="Form/Employee/"] .form-layout .form-control, body[data-route^=
 body[data-route^="Form/Employee/"] .form-layout .form-control:focus { outline: 2px solid #203047; outline-offset: 1px; }
 body[data-route^="Form/Employee/"] .form-layout input[type="checkbox"].form-control, body[data-route^="Form/Employee/"] .form-layout input[type="checkbox"] { min-height: 0; }
 body[data-route^="Form/Employee/"] .page-head .btn-primary { background: #a43422; border-color: #a43422; border-radius: 8px; }
+
+/* Monthly pay sheet (Figma screen 24). */
+body[data-route^="query-report/Monthly Pay Sheet"] .layout-main-section { background: #f6f5f2; padding: 16px; font-family: Inter, InterVariable, sans-serif; color: #203047; }
+body[data-route^="query-report/Monthly Pay Sheet"] .report-summary { gap: 12px; border: 0; }
+body[data-route^="query-report/Monthly Pay Sheet"] .report-summary .summary-item { flex: 1; background: #fff; border: 1px solid #e5e6e8; border-radius: 14px; padding: 16px; margin: 0; align-items: flex-start; }
+body[data-route^="query-report/Monthly Pay Sheet"] .report-summary .summary-value { font-size: 24px; font-weight: 600; color: #203047; }
+body[data-route^="query-report/Monthly Pay Sheet"] .report-wrapper { background: #fff; border-radius: 14px; }
+body[data-route^="query-report/Monthly Pay Sheet"] .dt-cell--header { background: #f7f8f9; color: #657080; }
+body[data-route^="query-report/Monthly Pay Sheet"] .page-head .btn-primary { background: #a43422; border-color: #a43422; }
