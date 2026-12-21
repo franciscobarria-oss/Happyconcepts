@@ -942,11 +942,14 @@ Order Revisions,訂單修訂
 Order completed.,訂單已完成。
 Order confirmed,訂單已確認
 Order confirmed by {0}.,{0} 已確認訂單。
+Order handoff,訂單交接
 Order in Multiples Of,訂貨倍數
 Order line,訂單行
 Order lines,訂單行
 Order on labels,標籤排序
+Order progress,訂單進度
 Order quantity not allowed,訂貨數量不符
+Order total,訂單總額
 Ordered,訂購
 Ordering,訂貨
 Ordering (optional),訂貨（選填）
@@ -1124,6 +1127,7 @@ Production sheet,生產單
 Production sheet (A4),生產單（A4）
 "Production, last 7 days",近 7 日生產
 Products,產品
+"Proposed, not applied to the order",建議修改，尚未套用到訂單
 Prospect,潛在客戶
 Purchase Orders,採購單
 Purchase orders to send,待發出採購單
@@ -1224,9 +1228,11 @@ Revised,已修訂
 Revised by,修訂人
 Revised on,修訂時間
 Revised orders to check,待檢查的修訂訂單
+Revised total,修訂後總額
 Revised: check before delivering,已修訂:送貨前請檢查
 Revises email order,修訂的電郵訂單
 Revision,修訂
+Revision checked,修訂已檢查
 Revision checked by {0}.,{0} 已檢查修訂。
 Revision history,修訂記錄
 Revisions,修訂次數

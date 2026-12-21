@@ -15,3 +15,27 @@ body[data-route^="List/Email Order"] .list-row .indicator-pill.gray { background
 body[data-route^="List/Email Order"] .list-row .indicator-pill.green { background: #e7f1ea; color: #295c45; }
 body[data-route^="List/Email Order"] .list-row .indicator-pill::before { display: none; }
 body[data-route^="List/Email Order"] .standard-filter-section .form-control { background: #f6f5f2; border: 1px solid #e5e6e8; border-radius: 8px; min-height: 40px; }
+
+/* Sales Order form (Figma "Sales order revision" / "ready to complete"): progress chips, handoff banner,
+   before / after card. Rendered into the form dashboard by public/js/sales_order.js. */
+.hk-so { color: #203047; }
+.hk-so-card { background: #fff; border: 1px solid #e5e6e8; border-radius: 14px; padding: 20px 24px; margin-bottom: 12px; }
+.hk-so-card h4 { font-size: 20px; font-weight: 600; margin: 0 0 8px; }
+.hk-so-sub { color: #657080; font-size: 14px; margin: 8px 0; }
+.hk-so-steps { display: flex; gap: 8px; flex-wrap: wrap; }
+.hk-so-step { border: 1px solid #e5e6e8; border-radius: 8px; padding: 8px 14px; font-size: 13px; font-weight: 600; background: #fff; }
+.hk-so-step.now { background: #f8ece6; color: #a43422; border-color: #f8ece6; }
+.hk-so-step.done { color: #295c45; }
+.hk-so-banner { background: #f8ece6; border-radius: 10px; padding: 15px 18px; margin-bottom: 12px; }
+.hk-so-banner small { display: block; color: #a43422; font-size: 11px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; }
+.hk-so-banner b { display: block; font-size: 17px; font-weight: 600; margin: 4px 0; }
+.hk-so-row { display: grid; grid-template-columns: minmax(0, 3fr) 1fr 1fr 1fr; gap: 12px; align-items: center; padding: 12px; border-top: 1px solid #e5e6e8; font-size: 14px; }
+.hk-so-head { background: #f6f5f2; border: 0; border-radius: 6px; color: #657080; font-size: 11px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; padding: 8px 12px; }
+.hk-so-item { font-weight: 600; overflow-wrap: anywhere; }
+.hk-so-changed { font-weight: 700; color: #a43422; }
+.hk-so-total { margin-top: 12px; }
+.hk-so-total small { display: block; color: #657080; font-size: 11px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; }
+.hk-so-total b { font-size: 20px; font-weight: 600; }
+.hk-so-btn { margin-top: 12px; min-height: 36px; padding: 6px 14px; border: 1px solid #e5e6e8; border-radius: 8px; background: #fff; font-size: 13px; font-weight: 600; cursor: pointer; }
+.hk-so-btn.primary { background: #a43422; border-color: #a43422; color: #fff; }
+.hk-so-btn:disabled { opacity: .5; cursor: default; }
