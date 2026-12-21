@@ -738,6 +738,7 @@ Marked as Left on {0} by {1}. Owed at that point: {2}. Final month net pay {3}.,
 Marked as entered by hand by {0}.,{0} 已標為人手輸入。
 Marked as not an order by {0}.,{0} 已標為非訂單。
 Masters,主檔
+Matched,已配對
 Matched by the reader,系統已配對
 Material Issue (ingredients),發料單（食材）
 Method,製作方法
@@ -1213,6 +1214,7 @@ Required. This reason is kept in the record's history.,必填。原因會保留�
 Resulting balance: {0} days,調整後餘額：{0} 天
 Results are kept for 30 days. Check the result against the original.,結果保留 30 天。請對照原件檢查結果。
 Review,檢查
+Review PO items,檢視訂單項目
 Review note,覆核備註
 "Review the month's pay, deductions and payment details.",查看本月薪酬、扣款及付款資料。
 Reviewed,已覆核
