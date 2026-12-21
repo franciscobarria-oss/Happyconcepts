@@ -188,3 +188,98 @@ a.row:hover { background: var(--k-sunken); text-decoration: none; color: inherit
 .hk.tablet .tile { border: 0; }
 .log-batch { display: none; }
 .hk.tablet .log-batch { display: inline-flex; align-items: center; justify-content: center; height: 48px; padding: 0 24px; border-radius: 8px; background: var(--k-brand); color: var(--k-on-brand); font: 600 15px/20px var(--k-sans); white-space: nowrap; align-self: center; }
+
+/* Figma "Today / This week" (2026-12-21). A block has its own shadow root, so the tokens of
+   public/css/hr_design.css are repeated here. Appended last so it wins over the rules above. */
+:host {
+	--k-surface: #fff; --k-sunken: #f6f5f2; --k-line: #e5e6e8; --k-line-strong: #e5e6e8;
+	--k-ink: #203047; --k-muted: #657080; --k-brand: #a43422; --k-brand-hover: #8a2818;
+	--k-on-brand: #fff; --k-brand-soft: #f8ece6;
+	--k-display: Inter, InterVariable, sans-serif; --k-sans: Inter, InterVariable, sans-serif;
+}
+.hk { gap: 20px; }
+h1 { font: 600 30px/42px var(--k-sans); margin: 2px 0; }
+.hk .eyebrow { color: var(--k-muted); font-size: 11px; font-weight: 700; letter-spacing: .07em; }
+.hk .head > div:first-child .cap { font-size: 14px; line-height: 20px; }
+.hk .updated.stale { color: var(--k-brand); font-weight: 600; }
+h2.section { font: 600 20px/28px var(--k-sans); letter-spacing: 0; text-transform: none; color: var(--k-ink); margin: 4px 0 -8px; }
+h3 { font: 600 20px/28px var(--k-sans); margin: 0 0 8px; }
+h3 .cap { margin-top: 2px; font-size: 13px; line-height: 18px; }
+h3 .count { background: var(--k-brand-soft); color: var(--k-brand); border-radius: 6px; font: 600 12px/17px var(--k-sans); height: auto; padding: 4px 8px; }
+.card { border-radius: 14px; padding: 24px; }
+.btn { min-height: 38px; height: auto; padding: 8px 12px; border-color: var(--k-line); }
+.btn.small { min-height: 38px; height: auto; padding: 8px 12px; font-size: 13px; }
+.btn.primary { border-color: var(--k-brand); }
+.seg { border-radius: 10px; padding: 3px; gap: 2px; background: var(--k-surface); border-color: var(--k-line); }
+.seg button { border-radius: 8px; min-height: 38px; background: transparent; font-weight: 600; }
+.seg button + button { border-left: 0; }
+.seg button[aria-pressed="true"] { background: var(--k-brand-soft); color: var(--k-brand); }
+.seg button:not([aria-pressed="true"]) { color: var(--k-brand); }
+
+/* Waiting on you: first, tinted, one row per exception with its own next action */
+.card.waiting { background: #fffaf7; border-color: #efd9ce; }
+.card.waiting.clear { background: var(--k-surface); border-color: var(--k-line); }
+.row.wait { align-items: center; padding: 12px 0; gap: 12px; border-radius: 0; }
+.row.wait .grow b { font-size: 15px; line-height: 21px; }
+.row.wait .cap { font-size: 13px; line-height: 18px; }
+a.row.wait:hover { background: transparent; }
+a.row.wait:hover .go { background: var(--k-brand-soft); }
+a.row.wait:hover .go.primary { background: var(--k-brand-hover); }
+.expand-more { align-self: flex-start; margin-top: 8px; min-height: 38px; background: none; border: 0; color: var(--k-brand); font: 600 13px/18px var(--k-sans); cursor: pointer; }
+
+/* metric cards */
+.tile { border-radius: 14px; }
+.tile .label { font: 500 13px/18px var(--k-sans); letter-spacing: 0; text-transform: none; color: var(--k-ink); }
+.tile .value { font: 600 32px/45px var(--k-sans); margin: 6px 0; }
+.tile.warning .value, .tile.danger .value { color: var(--k-brand); }
+.tile.warning, .tile.danger { border-color: var(--k-line); }
+.tile.warning .detail, .tile.danger .detail { color: var(--k-muted); font-weight: 400; }
+
+.grid.one { grid-template-columns: minmax(0, 1fr); }
+.badge { border-radius: 6px; height: auto; padding: 4px 8px; font: 600 12px/17px var(--k-sans); background: #f1f2f3; color: var(--k-muted); }
+.badge::before { display: none; }
+.badge.danger { background: var(--k-brand-soft); color: var(--k-brand); }
+.badge.warning, .badge.info { background: #f8f0e1; color: #75531c; }
+.badge.success { background: #e8f5ee; color: #246b45; }
+
+/* week ahead: seven day cards */
+.week { align-items: stretch; gap: 8px; }
+.wk { align-items: flex-start; gap: 5px; padding: 12px; border-radius: 8px; background: var(--k-sunken); }
+.wk.today { background: var(--k-brand-soft); }
+.wk .dn { font: 600 12px/17px var(--k-sans); color: var(--k-muted); }
+.wk .n { font: 600 16px/22px var(--k-sans); color: var(--k-ink); }
+.wk .lv { font: 500 12px/17px var(--k-sans); letter-spacing: 0; text-transform: none; color: var(--k-muted); }
+.wk .dl { font: 400 12px/17px var(--k-sans); color: var(--k-muted); }
+.wk.today .dn, .wk.today .lv { color: var(--k-brand); }
+.wk.busy .n { color: var(--k-ink); }
+@media (max-width: 900px) { .week { grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); } }
+
+/* tablet keeps its own sizes: 44-48 px targets; the card rules above must not shrink them */
+.hk.tablet .btn, .hk.tablet .btn.small, .hk.tablet .seg button { min-height: 48px; }
+.hk.tablet .btn.small { min-height: 44px; }
+.hk.tablet .card { border: 1px solid var(--k-line); padding: 24px; }
+.hk.tablet h1 { font-size: 30px; line-height: 42px; }
+.hk.tablet h3 { font-size: 22px; line-height: 31px; }
+.hk.tablet h3 .cap { font-size: 15px; line-height: 21px; }
+.hk.tablet .tile { border: 1px solid var(--k-line); }
+
+/* Figma "Today, portrait tablet, kitchen": production first. Office items (approvals, email, orders
+   by day, week, tasks, KPI tiles) are not shown on the shared tablet; they stay on the laptop. */
+.hk.tablet .tiles, .hk.tablet .card.waiting, .hk.tablet [data-part="email"], .hk.tablet [data-part="days"],
+.hk.tablet [data-part="week"], .hk.tablet [data-part="fortnight"], .hk.tablet .grid.tasks { display: none !important; }
+.hk.tablet .grid.one { display: none; }
+.hk.tablet .grid.now { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.hk.tablet .grid.now [data-part="production"] { grid-column: 1 / -1; grid-row: 1; }
+.hk.tablet .grid.now [data-part="orders"] { grid-column: 1; grid-row: 2; }
+.hk.tablet .grid.now [data-part="deliveries"] { grid-column: 2; grid-row: 2; }
+.hk.tablet .grid.now [data-part="team"] { grid-column: 1 / -1; grid-row: 3; }
+.hk.tablet .row { min-height: 56px; padding: 12px 2px; align-items: center; }
+.hk.tablet .row .grow b { font-size: 18px; line-height: 25px; }
+.hk.tablet .row .cap { font-size: 16px; line-height: 22px; }
+.hk.tablet [data-part="orders"] .row .grow b, .hk.tablet [data-part="deliveries"] .row .grow b { font-size: 16px; line-height: 22px; }
+.hk.tablet [data-part="orders"] .row .cap, .hk.tablet [data-part="deliveries"] .row .cap { font-size: 14px; line-height: 20px; }
+.next-tag { display: block; font: 700 11px/15px var(--k-sans); letter-spacing: .07em; text-transform: uppercase; color: var(--k-brand); }
+.hk.tablet .row.next { background: var(--k-brand-soft); border: 1px solid #efd9ce; border-radius: 10px; padding: 16px 18px; margin-bottom: 8px; }
+.hk.tablet .log-batch { background: var(--k-surface); border: 1px solid var(--k-line); color: var(--k-ink); min-width: 48px; }
+.hk.tablet .row.next .log-batch { background: var(--k-brand); border-color: var(--k-brand); color: var(--k-on-brand); }
+.hk.tablet .row.next .log-batch::before { content: "+"; margin-right: 8px; }

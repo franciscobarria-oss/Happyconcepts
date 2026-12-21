@@ -299,6 +299,7 @@ Couldn't load the roster. Reload the page to try again.,無法載入更表。請
 Couldn't load the sales figures.,無法載入銷售數字。
 Couldn't load today's board.,無法載入今日看板。
 Couldn't load today's figures.,未能載入今日數據。
+Couldn't refresh. Showing figures from {0}.,無法更新，顯示 {0} 的數字。
 Count Date,盤點日期
 Count Screen (iPad),盤點畫面（iPad）
 Count Sheet,盤點表
@@ -419,6 +420,7 @@ Every N hours,每 N 小時
 "Every line was read and a draft sales order was made. Check it against the PDF, then submit it.",所有行都已讀取並建立銷售訂單草稿。請對照 PDF 檢查後提交。
 Everything is in stock,全部有貨
 Everything matches the order.,與訂單相符。
+Exceptions to review before the day's work.,開工前需要檢視的異常項目。
 Expected Used,預計用量
 Expected but not counted,預計有但未盤點
 Expiry after opening,開封後保質期
@@ -781,6 +783,7 @@ New count,新盤點
 "New draft orders made from email are confirmed at once. Orders with no value, a line with no price, or that look like a duplicate stay as drafts for a person.",由電郵建立的新草稿訂單會即時確認。沒有金額、有項目沒有價格或疑似重複的訂單會保留為草稿，由人員檢查。
 New item,新貨品
 New product made,已新增產品
+Next batch,下一批
 No Gemini key is set in Gmail Settings,Gmail 設定中未填寫 Gemini 金鑰
 No Gemini key is set up: add it in Gmail Settings.,尚未設定 Gemini 金鑰：請在 Gmail 設定中加入。
 No Price,未有價格
@@ -1803,6 +1806,7 @@ waiting for the printer,等待打印機
 {0} requests,{0} 個申請
 "{0} requires a minimum order of {1}. This order is {2}, so {3} more is needed.",{0} 的最低訂貨額為 {1}。此訂單為 {2}，尚欠 {3}。
 {0} shifts copied,已複製 {0} 個更次
+{0} to review,{0} 項待檢視
 "{0} to review, {1} with issues",{0} 個待覆核，{1} 個有問題
 {0} units,{0} 件
 {0} units a week on average,平均每週 {0} 件
