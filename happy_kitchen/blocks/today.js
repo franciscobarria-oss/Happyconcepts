@@ -91,7 +91,7 @@
 	};
 
 	function render(d) {
-		$(".date").textContent = `${__("Happy Kitchen")} · ${__(moment(d.today).format("dddd"))} ${frappe.datetime.str_to_user(d.today)}`;
+		$(".date").textContent = `${__(moment(d.today).format("dddd"))} · ${frappe.datetime.str_to_user(d.today)}`;
 
 		// KPI tiles: simple = figure + one line; detailed adds the breakdown
 		$(".tiles").innerHTML = d.tiles
@@ -119,10 +119,11 @@
 		}).join(""), __("No orders going out today."));
 
 		const p = d.now.production;
-		show('[data-part="production"]', p, (p || []).map((x) => {
+		const nextIdx = (p || []).findIndex((x) => !x.done); // the batch to make next (tablet highlights it)
+		show('[data-part="production"]', p, (p || []).map((x, i) => {
 			const pct = x.units ? Math.min(100, Math.round((100 * x.made) / x.units)) : 100;
-			return `<a class="row${x.done ? " done" : ""}" href="#" data-route="kitchen-production">
-				<span class="grow"><b>${esc(x.name)}</b>
+			return `<a class="row${x.done ? " done" : ""}${i === nextIdx ? " next" : ""}" href="#" data-route="kitchen-production">
+				<span class="grow">${i === nextIdx ? `<span class="next-tag">${esc(__("Next batch"))}</span>` : ""}<b>${esc(x.name)}</b>
 					<span class="cap">${esc(__("{0} of {1} made", [x.made_fmt, x.units_fmt]))} · ${esc(__("{0} batches", [x.batches]))}</span>
 					<span class="bar"><i style="width:${pct}%"></i></span></span>
 				${x.done ? `<span class="badge success">${esc(__("Done"))}</span>` : `<span class="log-batch">${esc(__("Log batch"))}</span>`}
@@ -211,16 +212,17 @@
 		// --- waiting on you: simple = the first few, titles only; detailed = everything with the reason ---
 		const w = d.waiting || [];
 		$('[data-part="waiting"] .list').innerHTML = w.length
-			? w.map((x, i) => `<a class="row${i >= WAIT_SIMPLE ? " only-detail" : ""}" href="#" data-route="${esc(x.route)}">
+			? w.map((x, i) => `<a class="row wait${i >= WAIT_SIMPLE ? " only-detail" : ""}" href="#" data-route="${esc(x.route)}">
+					<span class="grow"><b>${esc(x.label)}</b><span class="cap only-detail">${esc(x.detail)}</span></span>
 					<span class="badge ${TONES[x.tone] ? x.tone : ""}">${esc(
 						__({ warning: "To approve", danger: "Check", info: "To do", success: "Done" }[x.tone] || "To do")
 					)}</span>
-					<span class="grow"><b>${esc(x.label)}</b><span class="cap only-detail">${esc(x.detail)}</span></span>
-					<span class="chev">›</span>
+					<span class="btn small go${i === 0 && x.tone === "danger" ? " primary" : ""}">${esc(__("Open"))}</span>
 				</a>`).join("") +
 				(w.length > WAIT_SIMPLE ? `<button type="button" class="expand-more only-simple">${esc(__("+{0} more", [w.length - WAIT_SIMPLE]))}</button>` : "")
 			: empty(__("All clear."));
-		$('[data-part="waiting"] .count').textContent = w.length;
+		$('[data-part="waiting"] .count').textContent = w.length ? __("{0} to review", [w.length]) : "";
+		$('[data-part="waiting"]').classList.toggle("clear", !w.length);
 
 		// --- opened items and batches near their use-by date ---
 		const useby = d.dates || [];
@@ -240,16 +242,14 @@
 		const wk = d.week;
 		$('[data-part="week"]').hidden = !wk;
 		if (wk) {
-			const peak = Math.max(1, ...wk.days.map((x) => x.load));
 			$('[data-part="week"] .legend').textContent = [wk.orders ? __("orders out") : "", wk.deliveries ? __("deliveries in") : ""].filter(Boolean).join(" + ");
 			$(".week").innerHTML = wk.days.map((x, i) => {
 				const tip = `${day(x.date)}: ${__("{0} orders", [x.orders])}, ${__("{0} deliveries", [x.deliveries])}${x.orders ? " · " + money(x.order_amount) : ""}`;
-				const h = (n) => Math.round((100 * n) / peak);
 				return `<div class="wk ${esc(x.level)}${i === 0 ? " today" : ""}" title="${esc(tip)}">
-					<span class="n">${x.load}</span>
-					<span class="stack"><i class="out" style="height:${h(x.orders)}%"></i><i class="in" style="height:${h(x.deliveries)}%"></i></span>
-					<span class="dn">${esc(i === 0 ? __("Today") : __(moment(x.date).format("ddd")))}</span>
-					<span class="lv">${x.level === "busy" ? esc(__("Busy day")) : x.level === "quiet" ? esc(__("Quiet day")) : "&nbsp;"}</span>
+					<span class="dn">${esc(__(moment(x.date).format("ddd")))} ${esc(moment(x.date).format("D"))}</span>
+					<span class="n">${esc(__("{0} orders", [x.orders]))}</span>
+					<span class="lv">${i === 0 ? esc(__("Today")) : x.level === "busy" ? esc(__("Busy day")) : x.level === "quiet" ? esc(__("Quiet day")) : "&nbsp;"}</span>
+					${x.deliveries ? `<span class="dl">${esc(__("{0} deliveries", [x.deliveries]))}</span>` : ""}
 				</div>`;
 			}).join("");
 		}
@@ -294,7 +294,7 @@
 				: empty(key === "receiving" ? __("Nothing to receive today or tomorrow.") : __("Nothing left to make today."));
 			$(`[data-task="${key}"] .count`).textContent = t.length;
 		}
-		$(".updated").textContent = __("Updated {0}", [moment().format("HH:mm")]);
+		$(".updated").textContent = __("Updated {0}", [data.at]);
 	}
 
 	async function close_date(btn) {
@@ -352,9 +352,17 @@
 		try {
 			data = (await frappe.call("happy_kitchen.recipe_management.today.today")).message;
 		} catch (e) {
+			if (data) {
+				// keep what is on screen, but say it is old: never show stale figures as fresh
+				$(".updated").textContent = __("Couldn't refresh. Showing figures from {0}.", [data.at || ""]);
+				$(".updated").classList.add("stale");
+				return;
+			}
 			$(".tiles").innerHTML = `<div class="note"><b>${esc(__("Couldn't load today's figures."))}</b> ${esc(__("Reload the page to try again."))}</div>`;
 			return;
 		}
+		data.at = moment().format("HH:mm");
+		$(".updated").classList.remove("stale");
 		render(data);
 	}
 	load();
