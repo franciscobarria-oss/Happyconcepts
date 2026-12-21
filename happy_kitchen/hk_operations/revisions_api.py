@@ -70,3 +70,27 @@ def mark_checked(sales_order: str) -> None:
 	frappe.get_doc({"doctype": "Comment", "comment_type": "Info", "reference_doctype": "Sales Order",
 	                "reference_name": sales_order,
 	                "content": _("Revision checked by {0}.").format(frappe.utils.get_fullname(frappe.session.user))}).insert(ignore_permissions=True)
+
+
+@frappe.whitelist()
+def latest_revision(sales_order: str) -> dict | None:
+	"""The newest Order Revision of an order for the form: when, who, why, and every item's quantity
+	before and after with the order's current unit price. Read only; None when there is none."""
+	order = frappe.get_doc("Sales Order", sales_order)
+	order.check_permission("read")
+	rev = frappe.get_all(
+		"Order Revision", filters={"sales_order": sales_order},
+		fields=["name", "source", "applied", "revised_on", "revised_by", "summary", "previous_items", "proposed_items"],
+		order_by="revised_on desc, creation desc", limit_page_length=1,
+	)
+	if not rev:
+		return None
+	rev = rev[0]
+	before = dict(json.loads(rev.previous_items or "[]"))
+	after = dict(json.loads(rev.proposed_items or "[]"))
+	rates = {i.item_code: i.rate for i in order.items}
+	item_names = names(set(before) | set(after))
+	rows = [{"item_code": c, "item_name": item_names.get(c) or c, "before": before.get(c, 0), "after": after.get(c, 0), "rate": rates.get(c)}
+	        for c in sorted(set(before) | set(after))]
+	return {"name": rev.name, "source": rev.source, "applied": rev.applied, "revised_on": str(rev.revised_on or ""),
+	        "revised_by": rev.revised_by, "summary": rev.summary, "rows": rows}

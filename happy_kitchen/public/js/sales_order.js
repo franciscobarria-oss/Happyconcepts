@@ -72,19 +72,46 @@ function hk_print_labels_dialog(frm, jobs) {
 	d.show();
 }
 
-// Revised orders: flag, "Mark revision as checked" (managers) and the history of changes.
+// Revised orders: handoff banner, before / after card and "Mark revision as checked" (managers).
+// "Revision checked" is not a workflow status: the banner follows the saved hk_needs_review flag and
+// the history stays. Nothing here blocks delivery; that rule is enforced where it already was.
 function hk_revision_buttons(frm) {
 	if (frm.is_new() || !(frm.doc.hk_revision_count || frm.doc.hk_needs_review)) return;
 	frm.add_custom_button(__("Revision history"), () => frappe.set_route("List", "Order Revision", { sales_order: frm.doc.name }), __("Revision"));
-	if (!frm.doc.hk_needs_review) return;
-	frm.dashboard.add_comment(
-		__("This order was changed after it came in. Check the changes before delivering."), "orange", true
-	);
-	if (frappe.user.has_role("Sales Manager") || frappe.user.has_role("System Manager"))
-		frm.add_custom_button(__("Mark revision as checked"), async () => {
-			await frappe.xcall("happy_kitchen.hk_operations.revisions_api.mark_checked", { sales_order: frm.doc.name });
-			frm.reload_doc();
-		}, __("Revision")).addClass("btn-primary");
+	const manager = frappe.user.has_role("Sales Manager") || frappe.user.has_role("System Manager");
+	const mark = async (btn) => {
+		if (btn) btn.disabled = true; // one write at a time
+		await frappe.xcall("happy_kitchen.hk_operations.revisions_api.mark_checked", { sales_order: frm.doc.name });
+		frm.reload_doc();
+	};
+	if (frm.doc.hk_needs_review && manager)
+		frm.add_custom_button(__("Mark revision as checked"), () => mark(), __("Revision")).addClass("btn-primary");
+	frappe.xcall("happy_kitchen.hk_operations.revisions_api.latest_revision", { sales_order: frm.doc.name }).then((rev) => {
+		const esc = frappe.utils.escape_html;
+		const money = (v) => format_currency(v, frm.doc.currency, 2);
+		const qty = (v) => `${flt(v)} ${__("pcs")}`;
+		const flagged = !!frm.doc.hk_needs_review;
+		const banner = `<div class="hk-so-banner"><small>${__("Order handoff")}</small>
+			<b>${flagged ? __("Revised: check before delivering") : __("Revision checked")}</b>
+			<div>${rev ? esc(rev.summary) : __("This order was changed after it came in. Check the changes before delivering.")}</div></div>`;
+		let card = "";
+		if (rev) {
+			const rows = rev.rows.map((r) => `<div class="hk-so-row"><span class="hk-so-item">${esc(r.item_name)}</span>
+				<span>${qty(r.before)}</span><span${flt(r.before) !== flt(r.after) ? ' class="hk-so-changed"' : ""}>${qty(r.after)}</span>
+				<span>${r.rate == null ? "" : money(r.rate)}</span></div>`).join("");
+			card = `<div class="hk-so-card"><h4>${__("Revision history")}</h4>
+				<div class="hk-so-sub">${esc(frappe.datetime.str_to_user(rev.revised_on.slice(0, 10)))} ${esc(rev.revised_on.slice(11, 16))} &middot; ${esc(__(rev.source === "Email" ? "Customer email" : "Staff"))}${rev.applied ? "" : " &middot; " + esc(__("Proposed, not applied to the order"))}</div>
+				<div class="hk-so-row hk-so-head"><span class="hk-so-item">${__("Item")}</span><span>${__("Before")}</span><span>${__("After")}</span><span>${__("Unit price")}</span></div>
+				${rows}<div class="hk-so-total"><small>${flagged ? __("Revised total") : __("Order total")}</small><b>${money(frm.doc.grand_total)}</b></div>
+				${flagged && manager ? `<button class="hk-so-btn primary hk-so-mark">${__("Mark revision as checked")}</button>` : ""}</div>`;
+		}
+		frm.dashboard.add_section(`<div class="hk-so">${banner}${card}</div>`, "");
+		frm.dashboard.wrapper.find(".hk-so-mark").on("click", (e) => mark(e.currentTarget));
+	}).catch(() => {
+		// permission or network: keep the plain flag so the warning is never lost
+		if (frm.doc.hk_needs_review)
+			frm.dashboard.add_comment(__("This order was changed after it came in. Check the changes before delivering."), "orange", true);
+	});
 }
 
 // Draft -> Confirmed -> Completed: a step bar on top and one button for the next step.
@@ -105,19 +132,14 @@ function hk_order_stage(frm) {
 	const s = hk_so_stage(frm.doc);
 	const steps = ["Draft", "Confirmed", "Completed"];
 	const at = steps.indexOf(s.stage);
-	const bar = steps.map((name, i) => {
-		const done = at >= 0 && i <= at;
-		const now = i === at;
-		return `<span style="display:inline-flex;align-items:center;gap:6px;${now ? "font-weight:600;" : done ? "" : "opacity:.45;"}">
-			<span class="indicator-pill ${now ? s.color : done ? "green" : "gray"}" style="padding:2px 10px">${i + 1}. ${__(name)}</span></span>`;
-	}).join(`<span style="opacity:.4;margin:0 6px">&rarr;</span>`);
+	const bar = steps.map((name, i) => `<span class="hk-so-step${i === at ? " now" : ""}${at >= 0 && i < at ? " done" : ""}" aria-current="${i === at ? "step" : "false"}">${__(name)}</span>`).join("");
 	const notes = [];
 	if (at < 0) notes.push(`<b>${__(s.stage)}</b>`);
 	if (s.late) notes.push(`<span class="text-danger">${__("Late: the delivery date has passed.")}</span>`);
 	if (s.part) notes.push(__("{0}% delivered so far.", [Math.round(flt(frm.doc.per_delivered))]));
 	if (s.no_dn) notes.push(__("Completed without a delivery note."));
 	if (s.stage === "Completed" && !s.invoiced) notes.push(__("Not invoiced yet."));
-	frm.dashboard.add_comment(`<b>${__("Order")}:</b> ${bar}${notes.length ? " &nbsp; " + notes.join(" ") : ""}`, "blue", true);
+	frm.dashboard.add_section(`<div class="hk-so"><div class="hk-so-card"><h4>${__("Order progress")}</h4><div class="hk-so-steps">${bar}</div>${notes.length ? `<div class="hk-so-sub">${notes.join(" ")}</div>` : ""}</div></div>`, "");
 
 	// The one main button in the top bar: Confirm on a draft, Complete on a confirmed order.
 	if (frm.is_dirty()) return;
