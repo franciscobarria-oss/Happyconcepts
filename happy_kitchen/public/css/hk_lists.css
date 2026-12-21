@@ -1,0 +1,17 @@
+/* Shared list pattern from the Figma "Email orders queue": a white card with a grey header row,
+   roomy rows and the design's status pills. Scoped by route so other lists keep their look until
+   each is reviewed. Not yet checked in a browser: Frappe list markup is .list-row-head / .list-row. */
+body[data-route="List/Email Order"] .layout-main-section,
+body[data-route="List/Email Order/List"] .layout-main-section { background: #fff; border: 1px solid #e5e6e8; border-radius: 14px; padding: 8px 12px 12px; }
+body[data-route^="List/Email Order"] .list-row-head { background: #f6f5f2; border-radius: 6px; border-bottom: 0; min-height: 38px; }
+body[data-route^="List/Email Order"] .list-row-head .list-row-col { color: #657080; font-size: 11px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; }
+body[data-route^="List/Email Order"] .list-row-container { border-bottom: 1px solid #e5e6e8; }
+body[data-route^="List/Email Order"] .list-row-container:last-child { border-bottom: 0; }
+body[data-route^="List/Email Order"] .list-row { min-height: 60px; padding: 8px 12px; color: #203047; }
+body[data-route^="List/Email Order"] .list-row .level-item.bold, body[data-route^="List/Email Order"] .list-row .list-subject a { font-weight: 600; font-size: 14px; color: #203047; }
+body[data-route^="List/Email Order"] .list-row .indicator-pill { border-radius: 6px; padding: 5px 8px; font-size: 12px; font-weight: 600; }
+body[data-route^="List/Email Order"] .list-row .indicator-pill.orange { background: #f8efdc; color: #745019; }
+body[data-route^="List/Email Order"] .list-row .indicator-pill.gray { background: #f6f5f2; color: #657080; }
+body[data-route^="List/Email Order"] .list-row .indicator-pill.green { background: #e7f1ea; color: #295c45; }
+body[data-route^="List/Email Order"] .list-row .indicator-pill::before { display: none; }
+body[data-route^="List/Email Order"] .standard-filter-section .form-control { background: #f6f5f2; border: 1px solid #e5e6e8; border-radius: 8px; min-height: 40px; }
