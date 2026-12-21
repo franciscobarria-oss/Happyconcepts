@@ -1140,6 +1140,8 @@ ZH_TW = {
 	"Couldn't refresh. Showing figures from {0}.": "無法更新，顯示 {0} 的數字。",
 	"{0} to review": "{0} 項待檢視",
 	"Next batch": "下一批",
+	"Matched": "已配對",
+	"Review PO items": "檢視訂單項目",
 	"Exceptions to review before the day's work.": "開工前需要檢視的異常項目。",
 	"in since {0}": "{0} 上班",
 	"out at {0}": "{0} 下班",
