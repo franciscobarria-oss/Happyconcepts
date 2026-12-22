@@ -7,6 +7,17 @@
 # to list the strings that still need a translation here.
 
 ZH_TW = {
+	"Check before continuing": "繼續前請先檢查",
+	"Current order value: {0} · Supplier minimum: {1}. Adjust item quantities before submitting.": "目前訂單金額：{0} · 供應商最低訂購額：{1}。提交前請調整品項數量。",
+	"Matches the order": "與訂單相符",
+	"Minimum order": "最低訂購額",
+	"Order is {0} below the supplier minimum": "訂單低於供應商最低訂購額 {0}",
+	"PO price": "採購單價格",
+	"Receive delivery": "收貨",
+	"Received quantity": "收貨數量",
+	"Receiving note": "收貨備註",
+	"Stock is received at the ordered price; the differences are flagged on the receipt for the office.": "庫存按訂購價入帳；差異會在收貨單上標示，供辦公室跟進。",
+	"{0} line(s) differ from the order": "{0} 項與訂單不符",
 	"Order multiple": "訂購倍數",
 	"Our SKU": "本公司 SKU",
 	"Couldn't load the roster. Reload the page to try again.": "無法載入更表。請重新載入頁面再試。",
