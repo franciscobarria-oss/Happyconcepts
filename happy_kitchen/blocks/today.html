@@ -2,7 +2,8 @@
 	<div class="head">
 		<div>
 			<div class="eyebrow date"></div>
-			<h1 data-t>Today</h1>
+			<h1 data-t>Today / This week</h1>
+			<p class="cap updated" aria-live="polite"></p>
 		</div>
 		<div class="acts">
 			<div class="seg" role="group">
@@ -13,9 +14,13 @@
 			<button type="button" class="btn refresh" data-t>Refresh</button>
 		</div>
 	</div>
-	<div class="tiles"></div>
+	<section class="card waiting" data-part="waiting">
+		<h3><span><span data-t>Waiting on you</span><span class="cap" data-t>Exceptions to review before the day's work.</span></span><span class="count"></span></h3>
+		<div class="list"></div>
+	</section>
 
 	<h2 class="section" data-t>Happening today</h2>
+	<div class="tiles"></div>
 	<div class="grid now">
 		<section class="card" data-part="orders" hidden>
 			<h3><span data-t>Orders going out</span><a class="more" href="/app/sales-order?status=To%20Deliver%20and%20Bill" data-t>All orders</a></h3>
@@ -40,14 +45,10 @@
 		<div class="list"></div>
 	</section>
 
-	<div class="grid two">
+	<div class="grid one">
 		<section class="card" data-part="days" hidden>
 			<h3><span data-t>Orders by day</span><a class="more" href="/app/sales-order?status=To%20Deliver%20and%20Bill" data-t>View all</a></h3>
 			<div class="days"></div>
-		</section>
-		<section class="card" data-part="waiting">
-			<h3><span data-t>Waiting on you</span><span class="count"></span></h3>
-			<div class="list"></div>
 		</section>
 	</div>
 
@@ -81,5 +82,4 @@
 			<div class="list"></div>
 		</section>
 	</div>
-	<p class="cap updated"></p>
 </div>
