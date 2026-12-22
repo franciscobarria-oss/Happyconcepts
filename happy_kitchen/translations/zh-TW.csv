@@ -304,7 +304,6 @@ Couldn't load the roster. Reload the page to try again.,無法載入更表。請
 Couldn't load the sales figures.,無法載入銷售數字。
 Couldn't load today's board.,無法載入今日看板。
 Couldn't load today's figures.,未能載入今日數據。
-Couldn't refresh. Showing figures from {0}.,無法更新，顯示 {0} 的數字。
 Count Date,盤點日期
 Count Screen (iPad),盤點畫面（iPad）
 Count Sheet,盤點表
@@ -425,7 +424,6 @@ Every N hours,每 N 小時
 "Every line was read and a draft sales order was made. Check it against the PDF, then submit it.",所有行都已讀取並建立銷售訂單草稿。請對照 PDF 檢查後提交。
 Everything is in stock,全部有貨
 Everything matches the order.,與訂單相符。
-Exceptions to review before the day's work.,開工前需要檢視的異常項目。
 Expected Used,預計用量
 Expected but not counted,預計有但未盤點
 Expiry after opening,開封後保質期
@@ -748,7 +746,6 @@ Marked as Left on {0} by {1}. Owed at that point: {2}. Final month net pay {3}.,
 Marked as entered by hand by {0}.,{0} 已標為人手輸入。
 Marked as not an order by {0}.,{0} 已標為非訂單。
 Masters,主檔
-Matched,已配對
 Matched by the reader,系統已配對
 Material Issue (ingredients),發料單（食材）
 Method,製作方法
@@ -794,7 +791,6 @@ New count,新盤點
 New item,新貨品
 New product made,已新增產品
 Next actions,下一步
-Next batch,下一批
 No Gemini key is set in Gmail Settings,Gmail 設定中未填寫 Gemini 金鑰
 No Gemini key is set up: add it in Gmail Settings.,尚未設定 Gemini 金鑰：請在 Gmail 設定中加入。
 No Price,未有價格
@@ -957,14 +953,11 @@ Order Revisions,訂單修訂
 Order completed.,訂單已完成。
 Order confirmed,訂單已確認
 Order confirmed by {0}.,{0} 已確認訂單。
-Order handoff,訂單交接
 Order in Multiples Of,訂貨倍數
 Order line,訂單行
 Order lines,訂單行
 Order on labels,標籤排序
-Order progress,訂單進度
 Order quantity not allowed,訂貨數量不符
-Order total,訂單總額
 Ordered,訂購
 Ordering,訂貨
 Ordering (optional),訂貨（選填）
@@ -1147,7 +1140,6 @@ Production sheet,生產單
 Production sheet (A4),生產單（A4）
 "Production, last 7 days",近 7 日生產
 Products,產品
-"Proposed, not applied to the order",建議修改，尚未套用到訂單
 Prospect,潛在客戶
 Purchase Orders,採購單
 Purchase orders to send,待發出採購單
@@ -1241,7 +1233,6 @@ Required. This reason is kept in the record's history.,必填。原因會保留�
 Resulting balance: {0} days,調整後餘額：{0} 天
 Results are kept for 30 days. Check the result against the original.,結果保留 30 天。請對照原件檢查結果。
 Review,檢查
-Review PO items,檢視訂單項目
 Review note,覆核備註
 "Review the month's pay, deductions and payment details.",查看本月薪酬、扣款及付款資料。
 Reviewed,已覆核
@@ -1251,11 +1242,9 @@ Revised,已修訂
 Revised by,修訂人
 Revised on,修訂時間
 Revised orders to check,待檢查的修訂訂單
-Revised total,修訂後總額
 Revised: check before delivering,已修訂:送貨前請檢查
 Revises email order,修訂的電郵訂單
 Revision,修訂
-Revision checked,修訂已檢查
 Revision checked by {0}.,{0} 已檢查修訂。
 Revision history,修訂記錄
 Revisions,修訂次數
@@ -1842,7 +1831,6 @@ waiting for the printer,等待打印機
 {0} requests,{0} 個申請
 "{0} requires a minimum order of {1}. This order is {2}, so {3} more is needed.",{0} 的最低訂貨額為 {1}。此訂單為 {2}，尚欠 {3}。
 {0} shifts copied,已複製 {0} 個更次
-{0} to review,{0} 項待檢視
 "{0} to review, {1} with issues",{0} 個待覆核，{1} 個有問題
 {0} units,{0} 件
 {0} units a week on average,平均每週 {0} 件

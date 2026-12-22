@@ -1137,13 +1137,6 @@ ZH_TW = {
 	"some already on order": "部分已訂購",
 	"{0} of {1} made": "已製作 {0} / {1}",
 	"Updated {0}": "更新於 {0}",
-<<<<<<< HEAD
-=======
-	"Couldn't refresh. Showing figures from {0}.": "無法更新，顯示 {0} 的數字。",
-	"{0} to review": "{0} 項待檢視",
-	"Next batch": "下一批",
-	"Matched": "已配對",
-	"Order handoff": "訂單交接",
 	"Add a recipe to enter batches and review ingredient needs.": "新增食譜以輸入批次並檢視材料需求。",
 	"Add recipe": "新增食譜",
 	"Added": "已新增",
@@ -1172,14 +1165,6 @@ ZH_TW = {
 	"{0} is submitted.": "{0} 已提交。",
 	"{0} is submitted. No stock entry was made.": "{0} 已提交，未建立庫存單據。",
 	"{0} is submitted. The stock entry below is still a draft and has not posted stock.": "{0} 已提交。以下庫存單據仍為草稿，尚未過帳。",
-	"Order progress": "訂單進度",
-	"Order total": "訂單總額",
-	"Proposed, not applied to the order": "建議修改，尚未套用到訂單",
-	"Revised total": "修訂後總額",
-	"Revision checked": "修訂已檢查",
-	"Review PO items": "檢視訂單項目",
-	"Exceptions to review before the day's work.": "開工前需要檢視的異常項目。",
->>>>>>> e11ad85 (Production page: Figma recipe finder, run card and submitted-result view (production_result API))
 	"in since {0}": "{0} 上班",
 	"out at {0}": "{0} 下班",
 	"due today": "今日到期",
@@ -1933,13 +1918,7 @@ ZH_TW = {
 # Left to Frappe / ERPNext's own translation, or never translated (unit symbols).
 # Overriding these would change them everywhere in ERPNext.
 LEAVE_AS_IS = {
-<<<<<<< HEAD
-=======
 	"Reference",
-	"Before",
-	"After",
-	"Unit price",
->>>>>>> e11ad85 (Production page: Figma recipe finder, run card and submitted-result view (production_result API))
 	"Line",
 	"Net",
 	"days",
