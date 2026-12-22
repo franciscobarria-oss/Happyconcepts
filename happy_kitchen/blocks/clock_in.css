@@ -38,3 +38,12 @@
 .hk-clock.tablet .keys { grid-template-columns: repeat(3, 104px); gap: 16px; }
 .hk-clock.tablet .key { height: 88px; font-size: 34px; border-radius: 18px; }
 .hk-clock.tablet .dot { width: 22px; height: 22px; }
+
+/* Figma tokens (2026-12): same look as the other kitchen tablet screens */
+.hk-clock { --card-bg: #ffffff; --border-color: #e5e6e8; --text-color: #203047; --text-muted: #657080; font-family: Inter, "Noto Sans TC", sans-serif; }
+.hk-clock .tile.is-in { border-color: #cfe3d6; background: #e7f1ea; }
+.hk-clock .in { color: #295c45; }
+.hk-clock .tile:active, .hk-clock .tile:focus-visible { background: #f8ece6; border-color: #f8ece6; color: #a43422; }
+.hk-clock .key { border-radius: 8px; }
+.hk-clock.tablet .key { border-radius: 10px; }
+.hk-clock .done-mark { color: #295c45; }
