@@ -944,6 +944,7 @@ Order confirmed by {0}.,{0} 已確認訂單。
 Order in Multiples Of,訂貨倍數
 Order line,訂單行
 Order lines,訂單行
+Order multiple,訂購倍數
 Order on labels,標籤排序
 Order quantity not allowed,訂貨數量不符
 Ordered,訂購
@@ -956,6 +957,7 @@ Orders to deliver,待送貨訂單
 Origin line,產地
 Original Starting Day,最初入職日期
 Original Starting Day cannot be after the Date of Joining.,最初入職日期不可遲於入職日期。
+Our SKU,本公司 SKU
 Our price,我們的價格
 Our price for the item when the order was made (price list or pricing rule).,建立訂單時此產品的我方價格（價目表或定價規則）。
 Out of Tolerance,超出容差

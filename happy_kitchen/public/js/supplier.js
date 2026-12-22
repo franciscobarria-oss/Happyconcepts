@@ -41,11 +41,12 @@ async function hk_render_supplier_products(frm) {
 				flt(it.hk_order_multiple) ? `${__("multiples of")} ${format_number(it.hk_order_multiple, null, 0)}` : "",
 			].filter(Boolean).join(" · ");
 			const q = esc(`${it.name} ${it.item_name} ${it.supplier_sku || ""} ${it.item_group || ""}`.toLowerCase());
-			return `<tr class="hk-sp-row${it.disabled ? " text-muted" : ""}" data-q="${q}">
-				<td><a href="/app/item/${encodeURIComponent(it.name)}"><b>${esc(it.item_name)}</b></a><br><small class="text-muted">${esc(it.name)}${it.supplier_sku ? " · " + __("Supplier SKU") + " " + esc(it.supplier_sku) : ""}</small></td>
-				<td>${esc(__(it.item_group || ""))}</td>
-				<td class="text-right" style="white-space:nowrap">${price}</td>
-				<td class="text-right text-muted" style="white-space:nowrap">${ordering}</td>
+			return `<tr class="hk-sp-row${it.disabled ? " text-muted" : ""}" data-q="${q}" style="border-bottom:1px solid #e5e6e8">
+				<td style="padding:16px 12px"><a href="/app/item/${encodeURIComponent(it.name)}" style="color:#203047"><b>${esc(it.item_name)}</b></a></td>
+				<td style="padding:16px 12px">${esc(it.name)}</td>
+				<td style="padding:16px 12px">${esc(it.supplier_sku || "-")}</td>
+				<td style="padding:16px 12px">${ordering || "-"}</td>
+				<td style="padding:16px 12px;white-space:nowrap">${price}</td>
 			</tr>`;
 		})
 		.join("");
@@ -56,18 +57,17 @@ async function hk_render_supplier_products(frm) {
 		<div class="flex justify-between align-center" style="margin-bottom: var(--margin-sm); gap: 10px; flex-wrap: wrap">
 			<span class="text-muted">${__("{0} products from this supplier", [items.length])}${minimum}</span>
 			<span style="display:flex; gap:8px">
-				<input type="search" class="form-control hk-sp-search" style="width:240px" placeholder="${__("Search products")}">
-				<button class="btn btn-primary btn-sm hk-add-product">${__("+ Add Product")}</button>
+				<input type="search" class="form-control hk-sp-search" style="width:280px;min-height:44px;background:#f6f5f2" placeholder="${__("Search products")}">
+				<button class="btn btn-primary hk-add-product" style="background:#a43422;border-color:#a43422;min-height:44px">${__("+ Add Product")}</button>
 			</span>
 		</div>`;
 	const body = items.length
-		? `<table class="table table-hover"><thead><tr>
-				<th>${__("Product")}</th><th>${__("Group")}</th>
-				<th class="text-right">${__("Buying Price")}</th><th class="text-right">${__("Ordering")}</th>
+		? `<table class="table" style="margin:0"><thead style="background:#f6f5f2"><tr>
+				<th style="padding:8px 12px;font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:#657080">${__("Product")}</th><th style="padding:8px 12px;font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:#657080">${__("Our SKU")}</th><th style="padding:8px 12px;font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:#657080">${__("Supplier SKU")}</th><th style="padding:8px 12px;font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:#657080">${__("Order multiple")}</th><th style="padding:8px 12px;font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:#657080">${__("Buying Price")}</th>
 			</tr></thead><tbody>${rows}</tbody></table>`
 		: `<p class="text-muted">${__("No products are linked to this supplier yet.")}</p>`;
 
-	$w.html(header + body);
+	$w.html(`<div style="background:#fff;border:1px solid #e5e6e8;border-radius:14px;padding:20px">${header}${body}</div>`);
 	$w.find(".hk-sp-search").on("input", (e) => {
 		const q = e.target.value.trim().toLowerCase();
 		$w.find(".hk-sp-row").each((_, tr) => $(tr).toggle(!q || tr.dataset.q.includes(q)));

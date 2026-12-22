@@ -7,6 +7,8 @@
 # to list the strings that still need a translation here.
 
 ZH_TW = {
+	"Order multiple": "訂購倍數",
+	"Our SKU": "本公司 SKU",
 	"Couldn't load the roster. Reload the page to try again.": "無法載入更表。請重新載入頁面再試。",
 	"Daily overview": "每日概覽",
 	"For review only. This does not mark an absence.": "僅供檢視，不會記錄為缺勤。",
