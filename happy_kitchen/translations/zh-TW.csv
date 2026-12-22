@@ -51,6 +51,7 @@ Add,加入
 Add Batch Preparations to Stock,半成品入庫
 Add Product from {0},從 {0} 新增產品
 Add a photo first,請先加入相片
+Add a recipe to enter batches and review ingredient needs.,新增食譜以輸入批次並檢視材料需求。
 Add all stocked ingredients,加入所有庫存材料
 Add at least one item,請最少加入一項物品
 Add at least one item.,請至少加入一項產品。
@@ -58,6 +59,8 @@ Add at least one product.,請至少加入一項產品。
 Add employee,新增員工
 Add ingredient,加入材料
 Add line,新增行
+Add recipe,新增食譜
+Added,已新增
 "Addresses or @domains, separated by commas or lines. Blank = anyone whose mail carries the label.","電郵地址或 @網域,以逗號或換行分隔。留空 = 凡帶有此標籤的郵件皆可。"
 "Addresses or domains (happyconceptsfood.hk), separated by commas or lines. A reply (Re:) from them without a PDF is skipped; forwards and replies with a PDF are still read.",地址或網域（happyconceptsfood.hk），以逗號或換行分隔。其不含 PDF 的回覆（Re:）會略過；轉寄及附有 PDF 的回覆仍會讀取。
 "Addresses or domains (plaza-network.com), separated by commas or lines. Their mail is read even without the label.",地址或網域（plaza-network.com），以逗號或換行分隔。即使沒有標籤，也會讀取其郵件。
@@ -116,6 +119,7 @@ Areas,區域
 "As printed after CONTAINS: on labels, e.g. Milk.",標籤上 CONTAINS: 之後的寫法，例如 Milk。
 Assumed price,假設價格
 Back to orders,返回採購單
+Back to production,返回生產
 Back to the list,返回清單
 "Backup reader for photos of handwritten recipes (English / Chinese), used when Gemini (key in Gmail Settings) fails. Blank = no backup.",手寫食譜相片（中英文）的後備讀取，Gemini（金鑰在 Gmail 設定）失敗時使用。留空 = 不設後備。
 Bag of N,N件一包
@@ -216,6 +220,7 @@ Choose a customer.,請選擇客戶。
 Choose a different ingredient to replace {0} with.,請選擇另一項材料取代 {0}。
 Choose a month (YYYY-MM).,請選擇月份（YYYY-MM）。
 Choose a reason,請選擇原因
+Choose a recipe to add to the run.,選擇要加入今日生產的食譜。
 Choose an opening and a closing approved stock take.,請選擇已批准的期初及期末盤點。
 Choose at least one recipe and a number of batches,請選擇最少一個食譜及批數
 Claude API key,Claude API 金鑰
@@ -299,6 +304,7 @@ Couldn't load the roster. Reload the page to try again.,無法載入更表。請
 Couldn't load the sales figures.,無法載入銷售數字。
 Couldn't load today's board.,無法載入今日看板。
 Couldn't load today's figures.,未能載入今日數據。
+Couldn't refresh. Showing figures from {0}.,無法更新，顯示 {0} 的數字。
 Count Date,盤點日期
 Count Screen (iPad),盤點畫面（iPad）
 Count Sheet,盤點表
@@ -419,6 +425,7 @@ Every N hours,每 N 小時
 "Every line was read and a draft sales order was made. Check it against the PDF, then submit it.",所有行都已讀取並建立銷售訂單草稿。請對照 PDF 檢查後提交。
 Everything is in stock,全部有貨
 Everything matches the order.,與訂單相符。
+Exceptions to review before the day's work.,開工前需要檢視的異常項目。
 Expected Used,預計用量
 Expected but not counted,預計有但未盤點
 Expiry after opening,開封後保質期
@@ -435,6 +442,7 @@ Failed: {0},打印失敗：{0}
 "Fallback only: each ingredient is taken from its own default warehouse (Dry Stock, Fridge or Freezer) set on the Item.",只作後備：每項食材會從物品上設定的預設倉庫（乾貨、雪櫃或冰格）扣除。
 Feedback and result,意見及結果
 Feedback received,已收到意見
+Fewer batches,減少批次
 "Field name (letters, no spaces), e.g. made_on, best_before, weight",欄位名稱（英文字母，不可有空格），例如 made_on、best_before、weight
 Files,檔案
 Fill,填入
@@ -695,6 +703,7 @@ Log batch,記錄批次
 Log production,記錄生產
 Log {0} recipe(s) as produced on {1}?,確認記錄於 {1} 生產 {0} 個食譜？
 Logged By,記錄人
+Logging the run creates a production record. Stock entries follow the settings. Batch labels are optional afterwards.,記錄生產會建立生產記錄，庫存單據依設定產生。批次標籤之後可自行選擇是否列印。
 Look back (days),回溯日數
 Looks like a duplicate,疑似重複
 Lot,批次
@@ -709,6 +718,7 @@ MPF Scheme,強積金計劃
 MPF deduction,強積金扣款
 MPF enrolment due,強積金加入限期
 MPF note,強積金備註
+Made,已製作
 Made From Recipe,按食譜製作
 Made by (bottom of label),製造商（標籤底部）
 Made for the team to check. Not sent to the customer.,供團隊檢查，不寄給客戶。
@@ -738,6 +748,7 @@ Marked as Left on {0} by {1}. Owed at that point: {2}. Final month net pay {3}.,
 Marked as entered by hand by {0}.,{0} 已標為人手輸入。
 Marked as not an order by {0}.,{0} 已標為非訂單。
 Masters,主檔
+Matched,已配對
 Matched by the reader,系統已配對
 Material Issue (ingredients),發料單（食材）
 Method,製作方法
@@ -755,6 +766,7 @@ Month (YYYY-MM),月份（YYYY-MM）
 Monthly Base Salary,每月底薪
 Monthly Pay Sheet,每月薪酬表
 Monthly pay sheet,每月薪酬表
+More batches,增加批次
 Most emails per run,每次最多電郵數
 Move to {0},移至 {0}
 Multiple of own hourly wage,本人時薪倍數
@@ -781,6 +793,8 @@ New count,新盤點
 "New draft orders made from email are confirmed at once. Orders with no value, a line with no price, or that look like a duplicate stay as drafts for a person.",由電郵建立的新草稿訂單會即時確認。沒有金額、有項目沒有價格或疑似重複的訂單會保留為草稿，由人員檢查。
 New item,新貨品
 New product made,已新增產品
+Next actions,下一步
+Next batch,下一批
 No Gemini key is set in Gmail Settings,Gmail 設定中未填寫 Gemini 金鑰
 No Gemini key is set up: add it in Gmail Settings.,尚未設定 Gemini 金鑰：請在 Gmail 設定中加入。
 No Price,未有價格
@@ -819,6 +833,7 @@ No purchase orders waiting for delivery.,沒有待收貨的採購單。
 No reader is set up: add a Claude key in Recipe Settings or a Gemini key in Gmail Settings.,尚未設定讀取功能：請在食譜設定加入 Claude 金鑰，或在 Gmail 設定加入 Gemini 金鑰。
 No reason,未註明原因
 No recipe found for this product. Link one with Made From Recipe on the Sales tab.,找不到此產品的食譜。請在「銷售」分頁的「Made From Recipe」連結一個。
+No recipes added yet,尚未新增食譜
 No recipes found,找不到食譜
 No row in this log has a lot (only batch preparations and products do).,此紀錄沒有任何帶批號的行（只有批量預製品和成品有）。
 No sales in this range.,此期間沒有銷售。
@@ -839,6 +854,7 @@ Not checked for over an hour,已超過一小時沒有檢查
 Not checked yet,尚未檢查
 Not checked yet. Labels asked for on an order wait until a manager checks this label.,尚未檢查。訂單上要求列印的標籤會等候經理檢查此標籤。
 Not clocked in,未打卡
+Not confirmed,未能確認
 Not confirmed automatically: {0},未能自動確認：{0}
 Not confirmed automatically: {0} ({1}).,未自動確認：{0}（{1}）。
 Not counted (no price or pack size),未計算 (沒有價格或包裝規格)
@@ -941,11 +957,14 @@ Order Revisions,訂單修訂
 Order completed.,訂單已完成。
 Order confirmed,訂單已確認
 Order confirmed by {0}.,{0} 已確認訂單。
+Order handoff,訂單交接
 Order in Multiples Of,訂貨倍數
 Order line,訂單行
 Order lines,訂單行
 Order on labels,標籤排序
+Order progress,訂單進度
 Order quantity not allowed,訂貨數量不符
+Order total,訂單總額
 Ordered,訂購
 Ordering,訂貨
 Ordering (optional),訂貨（選填）
@@ -1083,6 +1102,7 @@ Print date,列印日期
 Print label again,重新打印標籤
 Print labels,列印標籤
 Print labels for {0},為 {0} 列印標籤
+Print labels only if you need them.,僅在需要時才列印標籤。
 Print on this tablet,用此平板打印
 Print resolution (dpi),列印解析度（dpi）
 Print sample invoice,列印樣辦發票
@@ -1117,12 +1137,17 @@ Product sent out as a sample on no order. It shows in the Samples box of the Dai
 Production,生產
 Production Date,生產日期
 Production Log,生產紀錄
+Production date,生產日期
 Production log,生產紀錄
+Production log saved,生產記錄已儲存
+Production log submitted,生產記錄已提交
+Production log {0},生產記錄 {0}
 Production logged,已記錄生產
 Production sheet,生產單
 Production sheet (A4),生產單（A4）
 "Production, last 7 days",近 7 日生產
 Products,產品
+"Proposed, not applied to the order",建議修改，尚未套用到訂單
 Prospect,潛在客戶
 Purchase Orders,採購單
 Purchase orders to send,待發出採購單
@@ -1181,15 +1206,18 @@ Recipe Overhead,食譜雜費
 Recipe Packaging Group,食譜包裝組別
 Recipe Production Log,生產紀錄
 Recipe Production Log Item,生產紀錄項目
+Recipe Production Logs,食譜生產記錄
 Recipe Settings,食譜設定
 Recipe Step,製作步驟
 Recipe Type,食譜類型
 Recipe Units per Sales Unit,每銷售單位的食譜單位數
 Recipe Utensil,食譜器具
 Recipe costing and testing,食譜成本與測試
+Recipe finder,食譜搜尋
 Recipe photo reader,食譜相片讀取
 Recipe weight (g),配方重量 (克)
 Recipes,食譜
+Recipes & kitchen,食譜與廚房
 Recipes Produced,已生產食譜
 Recorded Wastage,已記錄報廢
 Recorded Waste,已記錄報廢
@@ -1213,6 +1241,7 @@ Required. This reason is kept in the record's history.,必填。原因會保留�
 Resulting balance: {0} days,調整後餘額：{0} 天
 Results are kept for 30 days. Check the result against the original.,結果保留 30 天。請對照原件檢查結果。
 Review,檢查
+Review PO items,檢視訂單項目
 Review note,覆核備註
 "Review the month's pay, deductions and payment details.",查看本月薪酬、扣款及付款資料。
 Reviewed,已覆核
@@ -1222,9 +1251,11 @@ Revised,已修訂
 Revised by,修訂人
 Revised on,修訂時間
 Revised orders to check,待檢查的修訂訂單
+Revised total,修訂後總額
 Revised: check before delivering,已修訂:送貨前請檢查
 Revises email order,修訂的電郵訂單
 Revision,修訂
+Revision checked,修訂已檢查
 Revision checked by {0}.,{0} 已檢查修訂。
 Revision history,修訂記錄
 Revisions,修訂次數
@@ -1245,6 +1276,7 @@ Row {0}: recipe {1} yields {2} but item {3} is stocked in {4}. Make them the sam
 "Row {0}: the allowed limits must be numbers, lowest not above highest.",第 {0} 行：容許範圍必須是數字，最低不可高於最高。
 Row {0}: {1} is already on the sheet for {2},第 {0} 行：{1} 已在 {2} 的盤點表上
 Run,記錄
+Run details,生產詳情
 Run key,記錄鍵
 Run kitchen checks,進行廚房檢查
 SH is the statutory holidays still to come up to 31 March; earlier ones count as taken.,法定假期為至 3 月 31 日尚未到的假期；之前的視作已放。
@@ -1285,6 +1317,7 @@ Scan or search an item,掃描或搜尋貨品
 Schedules,時間表
 Search SKU or name,搜尋產品編號或名稱
 Search a product,搜尋產品
+Search by name or SKU,以名稱或 SKU 搜尋
 Search employee,搜尋員工
 Search name or employee ID,搜尋姓名或員工編號
 Search products,搜尋產品
@@ -1388,6 +1421,7 @@ Stock Takes,盤點紀錄
 Stock Units per Pack 1,規格 1 每包庫存單位數量
 Stock Units per Pack 2,規格 2 每包庫存單位數量
 Stock Units per Pack 3,規格 3 每包庫存單位數量
+Stock entries,庫存單據
 Storage,儲存方式
 Storage Area,儲存位置
 Storage once opened,開封後存放方式
@@ -1461,6 +1495,7 @@ The reading was lost. Please try again.,讀取結果已遺失，請再試一次�
 The recipe this client version is made from.,此客戶版本所用的食譜。
 "The recipe, an ingredient or a label field changed since the last check. Labels wait until it is checked again.",自上次檢查後，食譜、材料或標籤欄位已更改。標籤會等候再次檢查。
 The review could not be shown.,無法顯示檢查畫面。
+The run was not confirmed as saved. Check the {0} before logging it again.,未能確認此次生產已儲存。重新記錄前請先查看 {0}。
 The sales order {0} is already submitted. Change it on the order itself.,銷售訂單 {0} 已提交，請在訂單上直接修改。
 The sales order {0} is already submitted. Change the item on the order itself.,銷售訂單 {0} 已提交，請在訂單上直接更改產品。
 The sender's email belongs to several customers ({0}); {1} was used: check it.,寄件人電郵屬於多個客戶（{0}）；已使用 {1}：請檢查。
@@ -1645,6 +1680,7 @@ Yield,份量
 Yield %,可用率
 Yield Loss,可用率損耗
 Yield Unit,份量單位
+Yield per batch,每批產量
 "You are changing the balance, not the amount that can be booked today.",你更改的是餘額，而非今天可申請的日數。
 You are not allowed to submit a Delivery Note.,你沒有權限提交送貨單。
 You can't create purchase orders.,你沒有權限建立採購單。
@@ -1769,6 +1805,9 @@ waiting for the printer,等待打印機
 {0} is listed twice with the SKU {1}.,{0} 重複列出貨號 {1}。
 {0} is not an approved stock take,{0} 不是已批准的盤點
 {0} is now marked as Left,{0} 已標記為已離職
+{0} is submitted.,{0} 已提交。
+{0} is submitted. No stock entry was made.,{0} 已提交，未建立庫存單據。
+{0} is submitted. The stock entry below is still a draft and has not posted stock.,{0} 已提交。以下庫存單據仍為草稿，尚未過帳。
 {0} isn't used in any active recipe.,{0} 沒有用於任何使用中的食譜。
 {0} items have no count and will be set to 0:,"有 {0} 項貨品沒有盤點數量,將會設為 0:"
 {0} items have no count: {1}. Confirm to count them as 0.,有 {0} 項貨品沒有盤點數量:{1}。請確認按 0 計算。
@@ -1803,6 +1842,7 @@ waiting for the printer,等待打印機
 {0} requests,{0} 個申請
 "{0} requires a minimum order of {1}. This order is {2}, so {3} more is needed.",{0} 的最低訂貨額為 {1}。此訂單為 {2}，尚欠 {3}。
 {0} shifts copied,已複製 {0} 個更次
+{0} to review,{0} 項待檢視
 "{0} to review, {1} with issues",{0} 個待覆核，{1} 個有問題
 {0} units,{0} 件
 {0} units a week on average,平均每週 {0} 件
