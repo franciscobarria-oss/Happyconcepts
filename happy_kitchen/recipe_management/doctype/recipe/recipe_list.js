@@ -1,12 +1,10 @@
 frappe.listview_settings["Recipe"] = {
 	add_fields: ["recipe_type", "status", "missing_price_count"],
+	// Figma "Recipes": status pill (Active green, Draft / Archived grey); the type stays in the label.
 	get_indicator(doc) {
-		if (doc.status === "Archived") return [__("Archived"), "gray", "status,=,Archived"];
-		if (doc.recipe_type === "Recipe Component")
-			return [__("Recipe Component"), "purple", "recipe_type,=,Recipe Component"];
-		if (doc.recipe_type === "Batch Preparation")
-			return [__("Batch Preparation"), "orange", "recipe_type,=,Batch Preparation"];
-		return [__("Finished Product"), "blue", "recipe_type,=,Finished Product"];
+		const type = __(doc.recipe_type || "");
+		const colour = { Active: "green", Draft: "gray", Archived: "gray" }[doc.status] || "gray";
+		return [`${__(doc.status || "")} · ${type}`, colour, "status,=," + doc.status];
 	},
 	onload(listview) {
 		listview.page.add_inner_button(__("Finished Products"), () =>
