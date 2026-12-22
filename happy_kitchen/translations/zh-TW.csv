@@ -151,6 +151,7 @@ Blank = not enrolled yet.,留空 = 尚未加入。
 Blank = offered on every checklist.,留空 = 所有檢查表都可選。
 Blank = the default printer in Label Settings.,留空 = 使用標籤設定內的預設打印機。
 Blank = the recipe's unit weight.,留空 = 食譜的單位重量。
+Blank on count sheet,盤點表留空
 Books,賬簿
 Brand Name,品牌名稱
 Brand line,品牌行
@@ -256,6 +257,7 @@ Confirm and next,確認並下一張
 Confirm email orders automatically,自動確認電郵訂單
 Confirm item,確認產品
 Confirmed (late),已確認（逾期）
+Confirmed as zero,已確認為零
 Confirmed automatically: {0}.,已自動確認：{0}。
 "Confirmed orders from email are assumed prepared and sent: the day after the delivery date they are completed. Revised, on-hold and unreadable orders stay for a person.",電郵訂單確認後，視為已準備及送出：送貨日翌日自動完成。已修訂、暫停及無法閱讀的訂單仍由人員處理。
 Confirmed. No more draft orders from email to check.,已確認。沒有其他待檢查的電郵草稿訂單。
@@ -307,6 +309,8 @@ Count Sheets,盤點表
 Count Stock,盤點
 Count Time,盤點時間
 Count Unit,盤點單位
+Count details,盤點詳情
+Count method,盤點方式
 Counted,已盤點
 Counted At,盤點時間
 Counted By,盤點人
@@ -316,6 +320,7 @@ Counted Packs 3,規格 3 已盤點包數
 Counted Qty,已盤點數量
 Counted as 0 when submitted (no quantity entered): {0},提交時按 0 計算(未輸入數量):{0}
 Counts,盤點
+Counts to review,待檢視的盤點
 Create Material Issue,建立發料單
 Create a Stock Take Sheet first.,請先建立盤點表。
 Create checklist runs,建立檢查記錄
@@ -1226,6 +1231,7 @@ Results are kept for 30 days. Check the result against the original.,結果保�
 Review,檢查
 Review note,覆核備註
 "Review the month's pay, deductions and payment details.",查看本月薪酬、扣款及付款資料。
+Review zero quantities before approving,批准前請檢視零數量
 Reviewed,已覆核
 Reviewed at,覆核時間
 Reviewed by,覆核人
@@ -1299,6 +1305,7 @@ Search a product,搜尋產品
 Search employee,搜尋員工
 Search name or employee ID,搜尋姓名或員工編號
 Search products,搜尋產品
+See what was entered and what was confirmed as zero.,查看已輸入及已確認為零的數量。
 Selected weekdays,指定星期
 Selling Price,售價
 Selling Price / Unit,每件售價
@@ -1819,6 +1826,7 @@ waiting for the printer,等待打印機
 "{0} to review, {1} with issues",{0} 個待覆核，{1} 個有問題
 {0} units,{0} 件
 {0} units a week on average,平均每週 {0} 件
+"{0} was left blank, then explicitly confirmed as zero by the submitter.",{0} 原本留空，其後由提交者明確確認為零。
 {0} · {1} lines{2},{0} · {1} 行{2}
 {0}% delivered,已送貨 {0}%
 {0}% delivered so far.,目前已送 {0}%。

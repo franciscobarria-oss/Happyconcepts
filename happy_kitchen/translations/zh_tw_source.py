@@ -7,6 +7,14 @@
 # to list the strings that still need a translation here.
 
 ZH_TW = {
+	"Blank on count sheet": "盤點表留空",
+	"Confirmed as zero": "已確認為零",
+	"Count details": "盤點詳情",
+	"Count method": "盤點方式",
+	"Counts to review": "待檢視的盤點",
+	"Review zero quantities before approving": "批准前請檢視零數量",
+	"See what was entered and what was confirmed as zero.": "查看已輸入及已確認為零的數量。",
+	"{0} was left blank, then explicitly confirmed as zero by the submitter.": "{0} 原本留空，其後由提交者明確確認為零。",
 	"Check before continuing": "繼續前請先檢查",
 	"Current order value: {0} · Supplier minimum: {1}. Adjust item quantities before submitting.": "目前訂單金額：{0} · 供應商最低訂購額：{1}。提交前請調整品項數量。",
 	"Matches the order": "與訂單相符",
