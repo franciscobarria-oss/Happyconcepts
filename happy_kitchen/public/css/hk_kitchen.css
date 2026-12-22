@@ -1,0 +1,40 @@
+/* Kitchen tablet screens (Figma 2026-12; also Cake costing .hkcc and Document reader .hkdr): one set of tokens for every screen that uses the kitchen
+ * classes (.hkk production / wastage / receiving, .hko opened items, .hkl labels, .hkc kitchen checks).
+ * Those screens already read these CSS variables, so overriding them here restyles all of them at once. */
+.hkk, .hko, .hkl, .hkc, .hkcc, .hkdr {
+	--card-bg: #ffffff;
+	--control-bg: #f6f5f2;
+	--border-color: #e5e6e8;
+	--text-muted: #657080;
+	--primary: #a43422;
+	--hk-on-brand: #ffffff;
+	color: #203047;
+	font-family: Inter, "Noto Sans TC", var(--font-stack, sans-serif);
+}
+.hkk-card, .hko-card, .hkl-card, .hkcc-card, .hkdr-card, .hkc-q, .hkc-card, .hkk-tile, .hko-tile, .hkl-tile {
+	border-radius: 14px;
+	padding-top: 16px;
+	padding-bottom: 16px;
+}
+.hkk-input, .hkk-select, .hko-input, .hkl-input, .hkcc-in, .hkc-in, .hkc-text {
+	background: #f6f5f2;
+	border-radius: 8px;
+	min-height: 48px;
+}
+.hkk-chip.on, .hkc-opt.on, .hkc-chip.on { background: #f8ece6; color: #a43422; border-color: #f8ece6; }
+.hkc-opt.on.bad { background: #f8efdc; color: #745019; border-color: #f8efdc; }
+.hkc-q.fail { border-color: #efd9ce; box-shadow: none; background: #fffaf7; }
+.hkc-q.pass { border-color: #e5e6e8; }
+.hkc-band.overdue .hkc-card { border-left-color: #a43422; }
+.hkc-band.due .hkc-card { border-left-color: #745019; }
+.hkc-band.done .hkc-card { border-left-color: #295c45; }
+.hkc-band.overdue .hkc-pill { background: #f8ece6; color: #a43422; }
+.hkc-band.due .hkc-pill { background: #f8efdc; color: #745019; }
+.hkc-band.done .hkc-pill { background: #e7f1ea; color: #295c45; }
+.hkk .btn-primary, .hko .btn-primary, .hkl .btn-primary, .hkc .btn-primary {
+	background: #a43422; border-color: #a43422; color: #fff; border-radius: 8px; min-height: 48px;
+}
+.hkk .btn-default, .hko .btn-default, .hkl .btn-default, .hkc .btn-default { border-radius: 8px; min-height: 48px; }
+.hkk-flag { background: #f8efdc; color: #745019; }
+.hkcc .btn-primary, .hkdr .btn-primary { background: #a43422; border-color: #a43422; color: #fff; border-radius: 8px; }
+.hkcc-steps i.on { background: #a43422; }
