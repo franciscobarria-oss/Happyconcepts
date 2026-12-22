@@ -328,7 +328,9 @@ Current Purchase,目前採購
 Current balance,現時餘額
 Customer / prospect,客戶／潛在客戶
 Customer PO price,客戶採購單價
+Customer PO {0},客戶採購單 {0}
 Customer name,客戶名稱
+Customer reference,客戶參考編號
 "Customers with the same heading sit together, e.g. IKEA, SODEXO.",相同標題的客戶排在一起，例如 IKEA、SODEXO。
 Daily,日常
 Daily Sales Overview,每日送貨總覽
@@ -1080,6 +1082,7 @@ Print again,重新列印
 Print batch labels,打印批次標籤
 Print batch labels when production is logged,記錄生產時打印批次標籤
 Print date,列印日期
+Print delivery note,列印送貨單
 Print label again,重新打印標籤
 Print labels,列印標籤
 Print labels for {0},為 {0} 列印標籤
@@ -1254,6 +1257,7 @@ Sales Order you made (optional),你建立的銷售訂單（可選）
 Sales Order {0} could not be submitted: {1},銷售訂單 {0} 無法提交：{1}
 Sales Order {0} does not exist.,銷售訂單 {0} 不存在。
 Sales Orders,銷售訂單
+Sales order {0},銷售訂單 {0}
 "Sales, next 2 weeks",未來兩週銷售
 Sample Conversion,樣辦轉化
 Sample Request,樣辦要求
@@ -1353,6 +1357,7 @@ Some counts aren't saved yet. Check the connection and try again.,部分盤點�
 Someone checked this order against the PDF and confirmed it.,已有人對照 PDF 檢查並確認此訂單。
 Someone entered this order by hand and closed the email.,此訂單已由人手輸入並關閉電郵。
 Source must be one of {0},來源必須是 {0} 其中之一
+Source records,來源記錄
 Specification,規格
 Square,方形
 Staff,員工
