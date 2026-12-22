@@ -51,6 +51,7 @@ doctype_js = {
 	"Gmail Settings": "public/js/gmail_settings.js",
 	"Email Order": "public/js/email_order.js",
 	"Sample Request": "public/js/sample_request.js",
+	"Delivery Note": "public/js/delivery_note.js",
 }
 
 # Draft / Confirmed / Completed badge on the Sales Order list and form (hk_operations/order_stage.py)
@@ -58,6 +59,7 @@ doctype_list_js = {
 	"Item": "public/js/item_list.js",
 	"Sales Order": "public/js/sales_order_list.js",
 	"Sample Request": "public/js/sample_request_list.js",
+	"Delivery Note": "public/js/delivery_note_list.js",
 	"Leave Allocation": "public/js/leave_allocation_list.js",
 }
 

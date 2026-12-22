@@ -7,6 +7,11 @@
 # to list the strings that still need a translation here.
 
 ZH_TW = {
+	"Customer PO {0}": "客戶採購單 {0}",
+	"Customer reference": "客戶參考編號",
+	"Print delivery note": "列印送貨單",
+	"Sales order {0}": "銷售訂單 {0}",
+	"Source records": "來源記錄",
 	"Couldn't load the roster. Reload the page to try again.": "無法載入更表。請重新載入頁面再試。",
 	"Daily overview": "每日概覽",
 	"For review only. This does not mark an absence.": "僅供檢視，不會記錄為缺勤。",
@@ -1890,6 +1895,7 @@ ZH_TW = {
 # Left to Frappe / ERPNext's own translation, or never translated (unit symbols).
 # Overriding these would change them everywhere in ERPNext.
 LEAVE_AS_IS = {
+	"To Bill",
 	"Line",
 	"Net",
 	"days",
