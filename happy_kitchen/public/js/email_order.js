@@ -8,22 +8,37 @@ function hk_eo_esc(s) {
 }
 
 const HK_EO_CSS = `<style>
-.hk-eo { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+.hk-eo { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; color: #203047; }
 .hk-eo-left, .hk-eo-right { min-width: 0; }
-.hk-eo-left iframe { width: 100%; height: 70vh; border: 1px solid var(--border-color); border-radius: 6px; margin-top: 4px; background: #fff; }
-.hk-eo-page { border: 1px solid var(--border-color); border-radius: 6px; margin-bottom: 12px; overflow: hidden; background: var(--card-bg, #fff); }
-.hk-eo-page-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; padding: 8px 10px; background: var(--control-bg); }
-.hk-eo-page table { width: 100%; table-layout: fixed; margin: 0; }
-.hk-eo-page th, .hk-eo-page td { overflow-wrap: anywhere; vertical-align: top; }
-.hk-eo-page th:nth-child(2), .hk-eo-page td:nth-child(2) { width: 56px; text-align: right; }
-.hk-eo-page th:nth-child(4), .hk-eo-page td:nth-child(4) { width: 110px; }
-.hk-eo-open td { background: var(--yellow-highlight-color, #fff8e1); }
-.hk-eo-price { font-size: 11px; margin-top: 2px; }
-.hk-eo-price-warn { color: var(--orange-600, #c05621); font-weight: 600; }
+.hk-eo-card { background: #fff; border: 1px solid #e5e6e8; border-radius: 14px; padding: 20px 24px; margin-bottom: 16px; }
+.hk-eo-card h4 { font-size: 20px; font-weight: 600; margin: 0 0 4px; color: #203047; }
+.hk-eo-card .sub { color: #657080; font-size: 14px; margin-bottom: 12px; }
+.hk-eo-key { display: flex; gap: 16px; margin: 8px 0 12px; }
+.hk-eo-key > div { flex: 1; min-width: 0; }
+.hk-eo-key small { display: block; font-size: 11px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: #657080; }
+.hk-eo-key b { font-size: 18px; font-weight: 600; }
+.hk-eo-left iframe { width: 100%; height: 70vh; border: 1px solid #e5e6e8; border-radius: 8px; margin-top: 4px; background: #fff; }
+.hk-eo-line { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 12px 0; border-top: 1px solid #e5e6e8; }
+.hk-eo-line .what { flex: 1 1 220px; min-width: 0; overflow-wrap: anywhere; }
+.hk-eo-line .what b { font-size: 16px; font-weight: 600; }
+.hk-eo-line .what .sub { margin: 2px 0 0; font-size: 14px; }
+.hk-eo-pill { display: inline-flex; border-radius: 6px; padding: 5px 8px; font-size: 12px; font-weight: 600; background: #f6f5f2; color: #657080; white-space: nowrap; }
+.hk-eo-pill.ok { background: #e7f1ea; color: #295c45; }
+.hk-eo-pill.check { background: #f8efdc; color: #745019; }
+.hk-eo-btn { min-height: 36px; padding: 6px 14px; border: 1px solid #e5e6e8; border-radius: 8px; background: #fff; color: #203047; font-size: 13px; font-weight: 600; cursor: pointer; }
+.hk-eo-btn:hover { background: #f8ece6; }
+.hk-eo-btn:disabled { opacity: .5; cursor: default; }
+.hk-eo-btn.primary { background: #a43422; border-color: #a43422; color: #fff; }
+.hk-eo-btn.primary:hover { background: #8a2818; }
+.hk-eo-btn.change { border-style: dashed; }
+.hk-eo-price { font-size: 12px; margin-top: 2px; }
+.hk-eo-price-warn { color: #a43422; font-weight: 600; }
+.hk-eo-po-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+.hk-eo-why { color: #657080; font-size: 14px; margin: 0 0 8px; padding-left: 18px; }
 @media (min-width: 1000px) {
-	.hk-eo { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
+	.hk-eo { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: start; }
 	.hk-eo-left { position: sticky; top: 70px; align-self: start; }
-	.hk-eo-left iframe { height: calc(100vh - 230px); }
+	.hk-eo-left iframe { height: calc(100vh - 330px); }
 }
 </style>`;
 
@@ -53,9 +68,9 @@ function hk_eo_render(frm, d) {
 		const link = `<a href="${hk_eo_esc(f.file_url)}" target="_blank">${hk_eo_esc(f.file_name)}</a>`;
 		return pdf ? `<div style="margin-bottom:8px">${link}<iframe src="${hk_eo_esc(f.file_url)}"></iframe></div>` : `<div>${link}</div>`;
 	}).join("");
-	const left = `<h6>${__("What was sent")}</h6>${files || ""}
+	const left = `<div class="hk-eo-card"><h4>${__("What was sent")}</h4><div class="hk-eo-key"><div><small>${__("Customer")}</small><b>${hk_eo_esc(d.customer || "-")}</b></div></div>${files || ""}
 		<details${files ? "" : " open"}><summary class="text-muted small">${__("Email text")}</summary>${pre(d.email_text || __("(empty)"))}</details>
-		${d.pdf_text ? `<details><summary class="text-muted small">${__("What the reader got from the PDFs")}</summary>${pre(d.pdf_text)}</details>` : ""}`;
+		${d.pdf_text ? `<details><summary class="text-muted small">${__("What the reader got from the PDFs")}</summary>${pre(d.pdf_text)}</details>` : ""}</div>`;
 
 	const canEdit = frappe.user.has_role("Sales Manager") || frappe.user.has_role("System Manager");
 	const groups = [];
@@ -69,29 +84,28 @@ function hk_eo_render(frm, d) {
 	const pages = groups.map((g) => {
 		const open = g.lines.filter((l) => l.item && !l.item_confirmed).length;
 		const sos = [...new Set(g.lines.map((l) => l.sales_order).filter(Boolean))].join(", ");
-		const dates = [...new Set(g.lines.map((l) => l.delivery_date).filter(Boolean))].join(", ");
+		const dates = [...new Set(g.lines.map((l) => l.delivery_date).filter(Boolean))].map((x) => frappe.datetime.str_to_user(x)).join(", ");
 		const rows = g.lines.map((l) => {
-			const state = !l.item ? __("No product") : l.item_confirmed ? __("Item confirmed") : l.item_created ? __("New product made") : __("Matched by the reader");
+			const state = !l.item ? [__("No product"), "check"] : l.item_confirmed ? [__("Confirmed"), "ok"] : l.item_created ? [__("New product made"), "check"] : [__("Matched"), "ok"];
 			const price = hk_eo_price(l);
-			const change = canEdit && l.item ? `<button class="btn btn-xs btn-default hk-eo-change" data-idx="${l.idx}">${__("Change item")}</button>` : "";
-			return `<tr${l.item && l.item_confirmed ? "" : ' class="hk-eo-open"'}>
-				<td>${hk_eo_esc(l.external_sku)}<div class="small">${hk_eo_esc(l.description)}</div>${price}</td>
-				<td class="text-right">${hk_eo_esc(l.qty)}</td>
-				<td>${hk_eo_esc(l.item)} ${hk_eo_esc(l.item_name)}<div class="text-muted small">${state}</div></td>
-				<td>${change}</td></tr>`;
+			const confirm = canEdit && l.item && !l.item_confirmed ? `<button class="hk-eo-btn hk-eo-confirm" data-idx="${l.idx}">${__("Confirm item")}</button>` : "";
+			const change = canEdit && l.item ? `<button class="hk-eo-btn change hk-eo-change" data-idx="${l.idx}">${__("Change item")}</button>` : "";
+			return `<div class="hk-eo-line">
+				<div class="what"><b>${hk_eo_esc(l.external_sku)} &rarr; ${hk_eo_esc(l.item_name || l.item || __("No product"))}</b>
+					<div class="sub">${hk_eo_esc(l.description)} &middot; ${hk_eo_esc(l.qty)}</div>${price}</div>
+				<span class="hk-eo-pill ${state[1]}">${hk_eo_esc(state[0])}</span>${confirm}${change}</div>`;
 		}).join("");
 		const title = g.po ? __("PO {0}", [g.po]) : __("Lines without a PO number");
-		const btn = canEdit && open ? `<button class="btn btn-xs btn-primary hk-eo-po" data-po="${hk_eo_esc(g.po)}">${__("Confirm PO items")}</button>` : (open ? "" : `<span class="text-success">&#10003; ${__("PO confirmed")}</span>`);
-		return `<div class="hk-eo-page">
-			<div class="hk-eo-page-head">
-				<div><b>${hk_eo_esc(title)}</b><span class="text-muted small"> ${dates ? hk_eo_esc(dates) : ""} ${sos ? "&middot; " + hk_eo_esc(sos) : ""}</span></div>${btn}</div>
-			<table class="table table-sm"><thead><tr><th>${__("Code")} / ${__("Description")}</th><th class="text-right">${__("Qty")}</th><th>${__("Suggested item")}</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>`;
+		const btn = canEdit && open ? `<button class="hk-eo-btn primary hk-eo-po" data-po="${hk_eo_esc(g.po)}">${__("Confirm PO items")}</button>` : (open ? "" : `<span class="hk-eo-pill ok">&#10003; ${__("PO confirmed")}</span>`);
+		return `<div class="hk-eo-card">
+			<h4>${hk_eo_esc(title)}</h4><div class="sub">${dates ? hk_eo_esc(dates) : ""} ${sos ? "&middot; " + hk_eo_esc(sos) : ""}</div>
+			${rows}<div class="hk-eo-po-head"><span></span>${btn}</div></div>`;
 	}).join("");
 	const unread = d.unparsed.length ? `<div class="text-danger small">${__("Lines it could not read")}</div>${pre(d.unparsed.join("\n"))}` : "";
 	const err = d.error ? `<div class="text-danger small">${__("Error")}</div>${pre(d.error)}` : "";
 	const why = d.reasons.map((r) => `<li>${hk_eo_esc(r)}</li>`).join("");
-	const progress = total ? `<div class="small" style="margin-bottom:8px"><b>${__("{0} of {1} lines confirmed", [done, total])}</b></div>` : "";
-	const right = `<h6>${__("What the system understood")}</h6><ul>${why}</ul>${progress}
+	const progress = total ? `<div class="sub"><b>${__("{0} of {1} lines confirmed", [done, total])}</b></div>` : "";
+	const right = `<div class="hk-eo-card"><h4>${__("Review PO items")}</h4>${progress}<ul class="hk-eo-why">${why}</ul></div>
 		${pages || `<p class="text-muted">${__("No order lines were read.")}</p>`}${unread}${err}`;
 	frm.get_field("review_html").$wrapper.html(
 		`${HK_EO_CSS}<div class="hk-eo"><div class="hk-eo-left">${left}</div><div class="hk-eo-right">${right}</div></div>`);
@@ -99,6 +113,11 @@ function hk_eo_render(frm, d) {
 	const w = frm.get_field("review_html").$wrapper;
 	w.find(".hk-eo-po").on("click", async (e) => {
 		await frappe.xcall(HK_EO + "confirm_po", { name: frm.doc.name, po_no: $(e.currentTarget).data("po") || "" });
+		frm.reload_doc();
+	});
+	w.find(".hk-eo-confirm").on("click", async (e) => {
+		$(e.currentTarget).prop("disabled", true); // one write at a time; the form reloads from the saved record
+		await frappe.xcall(HK_EO + "confirm_line_item", { name: frm.doc.name, idx: $(e.currentTarget).data("idx") });
 		frm.reload_doc();
 	});
 	w.find(".hk-eo-change").on("click", (e) => {

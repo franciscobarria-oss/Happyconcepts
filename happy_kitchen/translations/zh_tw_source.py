@@ -1137,6 +1137,14 @@ ZH_TW = {
 	"some already on order": "部分已訂購",
 	"{0} of {1} made": "已製作 {0} / {1}",
 	"Updated {0}": "更新於 {0}",
+	"Matched": "已配對",
+	"Order handoff": "訂單交接",
+	"Order progress": "訂單進度",
+	"Order total": "訂單總額",
+	"Proposed, not applied to the order": "建議修改，尚未套用到訂單",
+	"Revised total": "修訂後總額",
+	"Revision checked": "修訂已檢查",
+	"Review PO items": "檢視訂單項目",
 	"in since {0}": "{0} 上班",
 	"out at {0}": "{0} 下班",
 	"due today": "今日到期",
@@ -1890,6 +1898,9 @@ ZH_TW = {
 # Left to Frappe / ERPNext's own translation, or never translated (unit symbols).
 # Overriding these would change them everywhere in ERPNext.
 LEAVE_AS_IS = {
+	"Before",
+	"After",
+	"Unit price",
 	"Line",
 	"Net",
 	"days",
