@@ -61,6 +61,28 @@ def log_production(entries, posting_date=None, remarks=None) -> dict:
 	}
 
 
+@frappe.whitelist()
+def production_result(name: str) -> dict:
+	"""A saved Recipe Production Log as the kitchen result screen shows it: what was made with its
+	lot and use-by, and the status of each stock entry it made. Read only; nothing here is assumed,
+	a stock entry that does not exist is simply not listed."""
+	log = frappe.get_doc("Recipe Production Log", name)
+	log.check_permission("read")
+	refs = [n for n in [log.stock_entry, *(log.batch_stock_entries or "").split()] if n]
+	status = {0: "Draft", 1: "Submitted", 2: "Cancelled"}
+	entries = [
+		{"name": e.name, "type": e.stock_entry_type, "status": status.get(e.docstatus, "")}
+		for e in frappe.get_all("Stock Entry", filters={"name": ("in", refs or [""])}, fields=["name", "stock_entry_type", "docstatus"])
+	]
+	items = [
+		{"recipe": i.recipe, "recipe_name": i.recipe_name, "batches": i.batches, "units": i.units, "lot_no": i.lot_no,
+		 "use_by": str(i.use_by or ""), "uom": frappe.db.get_value("Recipe", i.recipe, "yield_uom")}
+		for i in log.items
+	]
+	return {"name": log.name, "docstatus": log.docstatus, "posting_date": str(log.posting_date), "warehouse": log.warehouse,
+	        "total_cost": log.total_cost, "items": items, "stock_entries": entries}
+
+
 def _json(value):
 	return json.loads(value) if isinstance(value, str) else (value or [])
 
