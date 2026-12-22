@@ -74,34 +74,43 @@ class HKKReceive {
 	async open(po) {
 		this.po = await frappe.xcall(HKK_API + "purchase_order_lines", { po });
 		const d = this.po;
-		this.$b.html(`<div class="hkk">
-			<div class="hkk-card"><h4 style="margin-top:0">${hkk_esc(d.supplier_name)} <small class="text-muted">${hkk_esc(d.name)}</small></h4>
-				<div class="hkk-bar">
-					<input class="hkk-input hkk-dn" style="flex:1;min-width:220px" placeholder="${__("Supplier delivery note / invoice no.")}">
-					<button class="btn btn-default hkk-all">${__("All arrived as ordered")}</button>
-				</div></div>
-			<div class="hkk-card"><table class="hkk-table">
-				<tr><th>${__("Item")}</th><th class="hkk-r">${__("Ordered")}</th><th class="hkk-r">${__("Received")}</th><th class="hkk-r">${__("Invoice price")}<br><small class="text-muted">${__("only if different")}</small></th><th>${__("Check")}</th></tr>
-				${d.lines.map((l) => `<tr data-l="${hkk_esc(l.po_detail)}"><td><b>${hkk_esc(l.item_name)}</b><br><small class="text-muted">${hkk_esc(l.item)}${l.supplier_sku ? " · " + __("Supplier SKU") + " " + hkk_esc(l.supplier_sku) : ""}</small></td>
-					<td class="hkk-r">${hkk_num(l.pending_qty)} ${hkk_esc(l.uom)}<br><small class="text-muted">@ ${format_currency(l.rate, d.currency, 4)}</small></td>
-					<td class="hkk-r"><input class="hkk-input hkk-num hkk-qty" type="number" inputmode="decimal" step="any" min="0" value="${l.pending_qty}"></td>
-					<td class="hkk-r"><input class="hkk-input hkk-num hkk-rate" type="number" inputmode="decimal" step="any" min="0" placeholder="${__("same")}"></td>
-					<td class="hkk-flags"></td></tr>`).join("")}
-			</table></div>
-			<input class="hkk-input hkk-notes" style="width:100%" placeholder="${__("Notes, e.g. damaged box")}">
+		// Layout follows the Figma "Receiving" frame; the checks and the receipt are the same server calls.
+		const lbl = 'style="display:block;font-size:14px;font-weight:600;margin:12px 0 6px"';
+		this.$b.html(`<div class="hkk" style="max-width:1024px">
+			<div style="font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#657080">${__("Suppliers")}</div>
+			<h3 style="font-size:30px;font-weight:600;margin:4px 0">${__("Receive delivery")}</h3>
+			<div style="color:#657080;margin-bottom:14px">${hkk_esc(d.name)} · ${hkk_esc(d.supplier_name)}${d.schedule_date ? " · " + frappe.datetime.str_to_user(d.schedule_date) : ""}</div>
 			<div class="hkk-summary"></div>
-			<button class="btn btn-primary hkk-big hkk-receive">${__("Receive into stock")}</button>
-			<button class="btn btn-default hkk-big hkk-back">${__("Back to orders")}</button>
+			<div class="hkk-card" style="border-radius:14px;padding:18px 20px">
+				<div class="hkk-bar" style="margin:0">
+					<input class="hkk-input hkk-dn" style="flex:1;min-width:220px" placeholder="${__("Supplier delivery note / invoice no.")}">
+					<button class="btn btn-default hkk-all" style="min-height:48px">${__("All arrived as ordered")}</button>
+				</div></div>
+			${d.lines.map((l) => `<div class="hkk-card" data-l="${hkk_esc(l.po_detail)}" style="border-radius:14px;padding:18px 20px">
+				<div style="font-size:20px;font-weight:600">${hkk_esc(l.item_name)}</div>
+				<div style="color:#657080">${__("Ordered")}: ${hkk_num(l.pending_qty)} ${hkk_esc(l.uom)} · ${__("PO price")} ${format_currency(l.rate, d.currency, 4)}${l.supplier_sku ? " · " + __("Supplier SKU") + " " + hkk_esc(l.supplier_sku) : ""}</div>
+				<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+					<div><label ${lbl}>${__("Received quantity")}</label><input class="hkk-input hkk-qty" style="width:100%;min-height:48px" type="number" inputmode="decimal" step="any" min="0" value="${l.pending_qty}"></div>
+					<div><label ${lbl}>${__("Invoice price")} <small class="text-muted">(${__("only if different")})</small></label><input class="hkk-input hkk-rate" style="width:100%;min-height:48px" type="number" inputmode="decimal" step="any" min="0" placeholder="${__("same")}"></div>
+				</div>
+				<div class="hkk-flags" style="margin-top:8px"></div></div>`).join("")}
+			<div class="hkk-card" style="border-radius:14px;padding:18px 20px">
+				<div style="font-size:20px;font-weight:600">${__("Receiving note")}</div>
+				<label ${lbl}>${__("Notes")}</label>
+				<input class="hkk-input hkk-notes" style="width:100%" placeholder="${__("Notes, e.g. damaged box")}">
+				<button class="btn btn-primary hkk-receive" style="margin-top:14px;min-height:48px;background:#a43422;border-color:#a43422">${__("Receive into stock")}</button>
+				<button class="btn btn-default hkk-back" style="margin-top:14px;min-height:48px">${__("Back to orders")}</button>
+			</div>
 		</div>`);
 		this.$b.find(".hkk-qty, .hkk-rate").on("input", () => this.check());
-		this.$b.find(".hkk-all").on("click", () => { this.$b.find("tr[data-l]").each((_, tr) => {
+		this.$b.find(".hkk-all").on("click", () => { this.$b.find("[data-l]").each((_, tr) => {
 			const l = d.lines.find((x) => x.po_detail === $(tr).data("l")); $(tr).find(".hkk-qty").val(l.pending_qty); $(tr).find(".hkk-rate").val(""); }); this.check(); });
 		this.$b.find(".hkk-receive").on("click", () => this.receive());
 		this.$b.find(".hkk-back").on("click", () => frappe.set_route("receive-delivery"));
 		this.check();
 	}
 	lines() {
-		return this.$b.find("tr[data-l]").toArray().map((tr) => {
+		return this.$b.find("[data-l]").toArray().map((tr) => {
 			const l = this.po.lines.find((x) => x.po_detail === $(tr).data("l"));
 			return { po_detail: l.po_detail, item: l.item, ordered_qty: l.pending_qty, po_rate: l.rate,
 				received_qty: Number($(tr).find(".hkk-qty").val()) || 0, invoice_rate: Number($(tr).find(".hkk-rate").val()) || 0 };
@@ -112,10 +121,12 @@ class HKKReceive {
 		this.t = setTimeout(async () => {
 			const lines = this.lines();
 			const s = await frappe.xcall(HKK_API + "check_delivery", { lines });
-			this.$b.find("tr[data-l]").each((k, tr) => $(tr).find(".hkk-flags").html(
-				s.lines[k].flags.length ? s.lines[k].flags.map((f) => `<span class="hkk-flag">${hkk_esc(f)}</span>`).join("") : `<span class="hkk-ok">✓</span>`));
+			this.$b.find("[data-l]").each((k, tr) => $(tr).find(".hkk-flags").html(
+				s.lines[k].flags.length ? s.lines[k].flags.map((f) => `<span class="hkk-flag">${hkk_esc(f)}</span>`).join("") : `<span class="hkk-ok">✓ ${__("Matches the order")}</span>`));
 			this.$b.find(".hkk-summary").html(s.has_discrepancy
-				? `<div class="hkk-banner warn">${__("{0} line(s) differ from the order. Stock is received at the ordered price; the differences are flagged on the receipt for the office.", [s.flagged_lines])}</div>`
+				? `<div style="background:#f8efdc;border-radius:10px;padding:14px 18px;margin-bottom:14px"><div style="font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#745019">${__("Check before continuing")}</div>
+					<div style="font-size:18px;font-weight:600;margin:4px 0">${__("{0} line(s) differ from the order", [s.flagged_lines])}</div>
+					<div>${__("Stock is received at the ordered price; the differences are flagged on the receipt for the office.")}</div></div>`
 				: `<div class="hkk-banner ok">${__("Everything matches the order.")}</div>`);
 		}, 250);
 	}
